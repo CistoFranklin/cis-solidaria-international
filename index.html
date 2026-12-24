@@ -6,299 +6,542 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CIS SOLIDÁRIA INTERNATIONAL</title>
 <meta name="description" content="Uma iniciativa internacional de solidariedade, esperança e transformação social.">
+
 <style>
 :root {
   --navy:#10243d;
-  --gold:#d5aa55;
-  --light:#f5f7fa;
+  --blue:#183c60;
+  --gold:#d9ad55;
+  --light:#f4f7fa;
   --white:#ffffff;
+  --text:#263548;
 }
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:#263445;
- line-height:1.7;
- background:var(--light);
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  line-height:1.7;
+  background:var(--white);
 }
-header{
- background:var(--navy);
- color:white;
- padding:16px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:12px;
- position:sticky;
- top:0;
- z-index:10;
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
 }
-.logo{font-size:19px;font-weight:bold;color:var(--gold)}
-nav{display:flex;gap:14px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:13px}
-select{padding:9px;border-radius:5px}
-.hero{
- background:linear-gradient(135deg,#10243d,#24476a);
- color:white;
- text-align:center;
- padding:90px 20px;
+.logo {
+  font-size:21px;
+  font-weight:bold;
+  color:var(--gold);
+  letter-spacing:1px;
 }
-.hero h1{font-size:34px;color:var(--gold)}
-.hero p{max-width:700px;margin:20px auto}
-.btn{
- display:inline-block;
- background:var(--gold);
- color:#10243d;
- padding:12px 23px;
- border-radius:5px;
- text-decoration:none;
- font-weight:bold;
- margin:8px;
- border:0;
- cursor:pointer;
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+  align-items:center;
 }
-section{padding:55px 7%;max-width:1150px;margin:auto}
-h2{color:var(--navy);text-align:center}
-.gold{color:#b58b3f}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
 }
-.card{
- background:white;
- padding:24px;
- border-radius:9px;
- box-shadow:0 3px 14px #00000010;
+nav a:hover {color:var(--gold)}
+select {
+  padding:8px;
+  border-radius:5px;
+  border:none;
 }
-.card h3{color:var(--navy)}
-.founder{
- background:white;
- border-left:5px solid var(--gold);
- padding:25px;
- margin-top:20px;
+.hero {
+  background:linear-gradient(120deg,#10243d,#24527b);
+  color:white;
+  text-align:center;
+  padding:95px 20px;
 }
-.call{
- background:var(--navy);
- color:white;
- text-align:center;
- padding:45px 20px;
+.hero h1 {
+  color:var(--gold);
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.2;
+  margin-bottom:20px;
 }
-.call h2{color:var(--gold)}
-form{
- max-width:600px;
- margin:20px auto;
- display:grid;
- gap:12px;
+.hero p {
+  max-width:750px;
+  margin:0 auto 28px;
+  font-size:18px;
 }
-input,textarea{
- width:100%;
- padding:13px;
- border:1px solid #ccc;
- border-radius:5px;
- font:inherit;
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  padding:13px 25px;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:bold;
 }
-footer{
- background:#0b192a;
- color:white;
- text-align:center;
- padding:30px 15px;
- font-size:13px;
+.btn:hover {background:white}
+section {padding:65px 7%}
+.section-title {
+  text-align:center;
+  color:var(--navy);
+  font-size:30px;
+  margin-bottom:15px;
 }
-footer a{color:var(--gold)}
+.subtitle {
+  text-align:center;
+  max-width:750px;
+  margin:0 auto 35px;
+  color:#647386;
+}
+.about {
+  max-width:950px;
+  margin:auto;
+  text-align:center;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card {
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 18px rgba(0,0,0,.07);
+  border-bottom:3px solid var(--gold);
+}
+.card h3 {
+  color:var(--navy);
+  margin-bottom:10px;
+}
+.icon {
+  font-size:34px;
+  margin-bottom:12px;
+}
+.light {background:var(--light)}
+.founder {
+  max-width:850px;
+  margin:auto;
+  text-align:center;
+}
+.founder strong {color:var(--navy)}
+.model {
+  background:var(--navy);
+  color:white;
+}
+.model .section-title {color:var(--gold)}
+.model .subtitle {color:#e0e8f0}
+.model .card {color:var(--text)}
+.model .card h3 {color:var(--navy)}
+.location {
+  text-align:center;
+  background:#edf2f7;
+}
+.location h3 {color:var(--navy)}
+.cta {
+  text-align:center;
+  background:linear-gradient(120deg,#183c60,#10243d);
+  color:white;
+}
+.cta h2 {color:var(--gold);margin-bottom:15px}
+footer {
+  background:#091827;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  font-size:14px;
+}
+footer strong {color:var(--gold)}
+@media(max-width:650px) {
+  header {justify-content:center;text-align:center}
+  nav {justify-content:center}
+  .hero {padding:70px 18px}
+  section {padding:48px 6%}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">CIS SOLIDÁRIA INTERNATIONAL</div>
- <nav>
-  <a href="#inicio" data-pt="Início" data-en="Home" data-fr="Accueil" data-es="Inicio">Início</a>
-  <a href="#sobre" data-pt="Quem somos" data-en="About us" data-fr="Qui sommes-nous" data-es="Quiénes somos">Quem somos</a>
-  <a href="#missao" data-pt="Missão" data-en="Mission" data-fr="Mission" data-es="Misión">Missão</a>
-  <a href="#iniciativas" data-pt="Iniciativas" data-en="Initiatives" data-fr="Initiatives" data-es="Iniciativas">Iniciativas</a>
-  <a href="#participar" data-pt="Participar" data-en="Participate" data-fr="Participer" data-es="Participar">Participar</a>
-  <a href="#contacto" data-pt="Contacto" data-en="Contact" data-fr="Contact" data-es="Contacto">Contacto</a>
- </nav>
- <select id="language" onchange="changeLanguage(this.value)">
-  <option value="pt">Português</option>
-  <option value="en">English</option>
-  <option value="fr">Français</option>
-  <option value="es">Español</option>
- </select>
+  <div class="logo">CIS SOLIDÁRIA INTERNATIONAL</div>
+  <nav>
+    <a href="#inicio" data-i="nav1">Início</a>
+    <a href="#sobre" data-i="nav2">Sobre nós</a>
+    <a href="#missao" data-i="nav3">Missão</a>
+    <a href="#iniciativas" data-i="nav4">Iniciativas</a>
+    <a href="#participar" data-i="nav5">Participar</a>
+    <select id="language" aria-label="Selecionar idioma">
+      <option value="pt">Português</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+    </select>
+  </nav>
 </header>
 
-<div class="hero" id="inicio">
- <h1>CIS SOLIDÁRIA INTERNATIONAL</h1>
- <p data-pt="Juntos podemos transformar vidas, construir esperança e levar solidariedade a todas as partes do mundo."
- data-en="Together we can transform lives, build hope and bring solidarity to every part of the world."
- data-fr="Ensemble, nous pouvons transformer des vies, construire l'espoir et apporter la solidarité partout dans le monde."
- data-es="Juntos podemos transformar vidas, construir esperanza y llevar solidaridad a todas partes del mundo.">
- Juntos podemos transformar vidas, construir esperança e levar solidariedade a todas as partes do mundo.
- </p>
- <a href="#participar" class="btn" data-pt="Junte-se a nós" data-en="Join us" data-fr="Rejoignez-nous" data-es="Únete a nosotros">Junte-se a nós</a>
-</div>
+<main>
 
-<section id="sobre">
- <h2 data-pt="Quem somos" data-en="Who we are" data-fr="Qui sommes-nous" data-es="Quiénes somos">Quem somos</h2>
- <p data-pt="A CIS SOLIDÁRIA INTERNATIONAL é uma iniciativa de solidariedade com visão internacional, criada para aproximar pessoas, comunidades, organizações e parceiros comprometidos com a ajuda humanitária e o desenvolvimento social."
- data-en="CIS SOLIDÁRIA INTERNATIONAL is a solidarity initiative with an international vision, created to connect people, communities, organizations and partners committed to humanitarian assistance and social development."
- data-fr="CIS SOLIDÁRIA INTERNATIONAL est une initiative de solidarité à vocation internationale, créée pour rapprocher les personnes, les communautés, les organisations et les partenaires engagés dans l'aide humanitaire et le développement social."
- data-es="CIS SOLIDÁRIA INTERNATIONAL es una iniciativa solidaria con visión internacional, creada para conectar personas, comunidades, organizaciones y socios comprometidos con la ayuda humanitaria y el desarrollo social.">
- A CIS SOLIDÁRIA INTERNATIONAL é uma iniciativa de solidariedade com visão internacional, criada para aproximar pessoas, comunidades, organizações e parceiros comprometidos com a ajuda humanitária e o desenvolvimento social.
- </p>
- <div class="founder">
-  <h3 class="gold">Fundador</h3>
-  <p><strong>Joaquim Cisto P. Franklin</strong></p>
-  <p><strong>Sede inicial:</strong> Gabela, Cuanza Sul, Angola.</p>
- </div>
+<section class="hero" id="inicio">
+  <h1 data-i="heroTitle">Juntos podemos transformar vidas</h1>
+  <p data-i="heroText">
+    Uma iniciativa internacional de solidariedade, esperança,
+    dignidade humana e transformação social.
+  </p>
+  <a href="#participar" class="btn" data-i="heroButton">
+    Faça parte desta missão
+  </a>
 </section>
 
-<section id="missao">
- <h2 data-pt="Missão, visão e valores" data-en="Mission, vision and values" data-fr="Mission, vision et valeurs" data-es="Misión, visión y valores">Missão, visão e valores</h2>
- <div class="cards">
-  <div class="card">
-   <h3 data-pt="Nossa missão" data-en="Our mission" data-fr="Notre mission" data-es="Nuestra misión">Nossa missão</h3>
-   <p data-pt="Promover a solidariedade, apoiar pessoas e organizações com necessidades legítimas e contribuir para uma sociedade mais justa."
-   data-en="Promote solidarity, support people and organizations with legitimate needs and contribute to a fairer society."
-   data-fr="Promouvoir la solidarité, soutenir les personnes et organisations ayant des besoins légitimes et contribuer à une société plus juste."
-   data-es="Promover la solidaridad, apoyar a personas y organizaciones con necesidades legítimas y contribuir a una sociedad más justa.">Promover a solidariedade, apoiar pessoas e organizações com necessidades legítimas e contribuir para uma sociedade mais justa.</p>
+<section id="sobre">
+  <h2 class="section-title" data-i="aboutTitle">Quem somos</h2>
+  <div class="about">
+    <p data-i="aboutText">
+      A CIS SOLIDÁRIA INTERNATIONAL é uma iniciativa de solidariedade
+      com visão internacional, criada para mobilizar pessoas,
+      instituições e organizações em favor de comunidades e
+      indivíduos em situação de necessidade.
+      Acreditamos que a solidariedade não tem fronteiras e que
+      cada contribuição pode representar uma nova oportunidade.
+    </p>
   </div>
-  <div class="card">
-   <h3 data-pt="Nossa visão" data-en="Our vision" data-fr="Notre vision" data-es="Nuestra visión">Nossa visão</h3>
-   <p data-pt="Construir uma rede internacional de solidariedade, confiança, cooperação e transformação social."
-   data-en="Build an international network of solidarity, trust, cooperation and social transformation."
-   data-fr="Construire un réseau international de solidarité, de confiance, de coopération et de transformation sociale."
-   data-es="Construir una red internacional de solidaridad, confianza, cooperación y transformación social.">Construir uma rede internacional de solidariedade, confiança, cooperação e transformação social.</p>
+</section>
+
+<section class="light" id="missao">
+  <h2 class="section-title" data-i="missionTitle">Missão, visão e valores</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">❤️</div>
+      <h3 data-i="mission">Missão</h3>
+      <p data-i="missionText">
+        Promover a solidariedade, apoiar pessoas vulneráveis
+        e contribuir para uma sociedade mais justa e humana.
+      </p>
+    </div>
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3 data-i="vision">Visão</h3>
+      <p data-i="visionText">
+        Construir uma rede internacional de solidariedade,
+        unindo pessoas e organizações em todo o mundo.
+      </p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3 data-i="values">Valores</h3>
+      <p data-i="valuesText">
+        Humanidade, transparência, responsabilidade,
+        respeito, união e compromisso social.
+      </p>
+    </div>
   </div>
-  <div class="card">
-   <h3 data-pt="Nossos valores" data-en="Our values" data-fr="Nos valeurs" data-es="Nuestros valores">Nossos valores</h3>
-   <p data-pt="Humanidade, dignidade, transparência, responsabilidade, igualdade e compromisso."
-   data-en="Humanity, dignity, transparency, responsibility, equality and commitment."
-   data-fr="Humanité, dignité, transparence, responsabilité, égalité et engagement."
-   data-es="Humanidad, dignidad, transparencia, responsabilidad, igualdad y compromiso.">Humanidade, dignidade, transparência, responsabilidade, igualdade e compromisso.</p>
-  </div>
- </div>
 </section>
 
 <section id="iniciativas">
- <h2 data-pt="Nossas iniciativas" data-en="Our initiatives" data-fr="Nos initiatives" data-es="Nuestras iniciativas">Nossas iniciativas</h2>
- <div class="cards">
-  <div class="card">
-   <h3>01 — Solidariedade</h3>
-   <p data-pt="Apoio a pessoas e famílias em situação de vulnerabilidade."
-   data-en="Support for vulnerable people and families."
-   data-fr="Soutien aux personnes et familles en situation de vulnérabilité."
-   data-es="Apoyo a personas y familias en situación de vulnerabilidad.">Apoio a pessoas e famílias em situação de vulnerabilidade.</p>
+  <h2 class="section-title" data-i="areasTitle">As nossas áreas de intervenção</h2>
+  <p class="subtitle" data-i="areasSubtitle">
+    Trabalhamos para responder a diferentes necessidades humanas
+    e promover o desenvolvimento das comunidades.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🍚</div>
+      <h3 data-i="area1">Alimentação</h3>
+      <p data-i="area1Text">Apoio alimentar a pessoas e famílias em situação de vulnerabilidade.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">👕</div>
+      <h3 data-i="area2">Vestuário e calçado</h3>
+      <p data-i="area2Text">Distribuição de roupas, calçados e outros bens essenciais.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3 data-i="area3">Educação</h3>
+      <p data-i="area3Text">Material escolar, oportunidades educativas e apoio aos estudantes.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏥</div>
+      <h3 data-i="area4">Saúde e apoio humanitário</h3>
+      <p data-i="area4Text">Mobilização de recursos para necessidades de saúde e emergências humanitárias.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💧</div>
+      <h3 data-i="area5">Água e saneamento</h3>
+      <p data-i="area5Text">Apoio ao acesso à água potável, higiene e saneamento básico.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏘️</div>
+      <h3 data-i="area6">Desenvolvimento comunitário</h3>
+      <p data-i="area6Text">Iniciativas para melhorar as condições de vida das comunidades.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚽</div>
+      <h3 data-i="area7">Desporto e juventude</h3>
+      <p data-i="area7Text">Equipamentos desportivos e oportunidades para crianças e jovens.</p>
+    </div>
   </div>
-  <div class="card">
-   <h3>02 — Educação</h3>
-   <p data-pt="Promoção de oportunidades educativas e desenvolvimento humano."
-   data-en="Promoting educational opportunities and human development."
-   data-fr="Promotion des opportunités éducatives et du développement humain."
-   data-es="Promoción de oportunidades educativas y desarrollo humano.">Promoção de oportunidades educativas e desenvolvimento humano.</p>
-  </div>
-  <div class="card">
-   <h3>03 — Saúde e dignidade</h3>
-   <p data-pt="Iniciativas de apoio humanitário e melhoria das condições de vida."
-   data-en="Humanitarian support initiatives and improved living conditions."
-   data-fr="Initiatives d'aide humanitaire et d'amélioration des conditions de vie."
-   data-es="Iniciativas de ayuda humanitaria y mejora de las condiciones de vida.">Iniciativas de apoio humanitário e melhoria das condições de vida.</p>
-  </div>
-  <div class="card">
-   <h3>04 — Comunidades</h3>
-   <p data-pt="Cooperação para o desenvolvimento das comunidades."
-   data-en="Cooperation for community development."
-   data-fr="Coopération pour le développement des communautés."
-   data-es="Cooperación para el desarrollo de las comunidades.">Cooperação para o desenvolvimento das comunidades.</p>
-  </div>
- </div>
 </section>
 
-<section id="participar">
- <h2 data-pt="Como participar" data-en="How to participate" data-fr="Comment participer" data-es="Cómo participar">Como participar</h2>
- <div class="cards">
-  <div class="card">
-   <h3 data-pt="Campanhas específicas" data-en="Specific campaigns" data-fr="Campagnes spécifiques" data-es="Campañas específicas">Campanhas específicas</h3>
-   <p data-pt="Apoie uma campanha ou uma necessidade identificada e acompanhada pela organização."
-   data-en="Support a campaign or a need identified and monitored by the organization."
-   data-fr="Soutenez une campagne ou un besoin identifié et suivi par l'organisation."
-   data-es="Apoya una campaña o una necesidad identificada y supervisada por la organización.">Apoie uma campanha ou uma necessidade identificada e acompanhada pela organização.</p>
+<section class="model" id="participar">
+  <h2 class="section-title" data-i="modelTitle">Como funciona a solidariedade</h2>
+  <p class="subtitle" data-i="modelSubtitle">
+    Um modelo de contribuição que permite apoiar necessidades específicas
+    ou contribuir para um fundo geral de solidariedade.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h3 data-i="campaignTitle">Campanhas específicas</h3>
+      <p data-i="campaignText">
+        Os doadores podem escolher uma campanha ou necessidade
+        concreta que desejam apoiar.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌟</div>
+      <h3 data-i="fundTitle">Fundo Geral</h3>
+      <p data-i="fundText">
+        Os doadores podem contribuir para um fundo geral,
+        destinado às diferentes necessidades prioritárias.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📋</div>
+      <h3 data-i="managementTitle">Gestão responsável</h3>
+      <p data-i="managementText">
+        As contribuições serão recebidas, registadas,
+        administradas e distribuídas pela organização,
+        com responsabilidade e transparência.
+      </p>
+    </div>
   </div>
-  <div class="card">
-   <h3 data-pt="Fundo Solidário Geral" data-en="General Solidarity Fund" data-fr="Fonds général de solidarité" data-es="Fondo General Solidario">Fundo Solidário Geral</h3>
-   <p data-pt="Contribua para um fundo destinado a apoiar diferentes necessidades, de acordo com critérios e prioridades definidos."
-   data-en="Contribute to a fund intended to support different needs according to established criteria and priorities."
-   data-fr="Contribuez à un fonds destiné à soutenir différents besoins selon des critères et priorités définis."
-   data-es="Contribuye a un fondo destinado a apoyar diferentes necesidades según criterios y prioridades establecidos.">Contribua para um fundo destinado a apoiar diferentes necessidades, de acordo com critérios e prioridades definidos.</p>
-  </div>
-  <div class="card">
-   <h3 data-pt="Voluntariado" data-en="Volunteering" data-fr="Bénévolat" data-es="Voluntariado">Voluntariado</h3>
-   <p data-pt="Participe com o seu tempo, conhecimentos e capacidades."
-   data-en="Contribute your time, knowledge and skills."
-   data-fr="Participez avec votre temps, vos connaissances et vos compétences."
-   data-es="Participa con tu tiempo, conocimientos y habilidades.">Participe com o seu tempo, conhecimentos e capacidades.</p>
-  </div>
-  <div class="card">
-   <h3 data-pt="Parcerias" data-en="Partnerships" data-fr="Partenariats" data-es="Alianzas">Parcerias</h3>
-   <p data-pt="Organizações e instituições podem colaborar na realização dos nossos objetivos."
-   data-en="Organizations and institutions can collaborate in achieving our goals."
-   data-fr="Les organisations et institutions peuvent collaborer à la réalisation de nos objectifs."
-   data-es="Las organizaciones e instituciones pueden colaborar en el logro de nuestros objetivos.">Organizações e instituições podem colaborar na realização dos nossos objetivos.</p>
-  </div>
- </div>
 </section>
 
-<div class="call">
- <h2 data-pt="A solidariedade não tem fronteiras" data-en="Solidarity has no borders" data-fr="La solidarité n'a pas de frontières" data-es="La solidaridad no tiene fronteras">A solidariedade não tem fronteiras</h2>
- <p data-pt="Cada gesto de solidariedade pode transformar uma vida."
- data-en="Every act of solidarity can transform a life."
- data-fr="Chaque geste de solidarité peut transformer une vie."
- data-es="Cada gesto de solidaridad puede transformar una vida.">Cada gesto de solidariedade pode transformar uma vida.</p>
- <a href="#contacto" class="btn" data-pt="Entre em contacto" data-en="Contact us" data-fr="Contactez-nous" data-es="Contáctanos">Entre em contacto</a>
-</div>
-
-<section id="transparencia">
- <h2 data-pt="Transparência e responsabilidade" data-en="Transparency and accountability" data-fr="Transparence et responsabilité" data-es="Transparencia y responsabilidad">Transparência e responsabilidade</h2>
- <p data-pt="A CIS SOLIDÁRIA INTERNATIONAL assume o compromisso de desenvolver mecanismos de registo, acompanhamento e prestação de contas sobre os apoios recebidos e distribuídos. A implementação de contribuições financeiras reais dependerá da formalização institucional e da criação de mecanismos adequados de segurança e controlo."
- data-en="CIS SOLIDÁRIA INTERNATIONAL is committed to developing registration, monitoring and accountability mechanisms for support received and distributed. Real financial contributions will depend on institutional formalization and appropriate security and control mechanisms."
- data-fr="CIS SOLIDÁRIA INTERNATIONAL s'engage à développer des mécanismes d'enregistrement, de suivi et de responsabilité concernant les aides reçues et distribuées. Les contributions financières réelles dépendront de la formalisation institutionnelle et de la mise en place de mécanismes de sécurité et de contrôle appropriés."
- data-es="CIS SOLIDÁRIA INTERNATIONAL se compromete a desarrollar mecanismos de registro, seguimiento y rendición de cuentas sobre las ayudas recibidas y distribuidas. Las contribuciones financieras reales dependerán de la formalización institucional y de mecanismos adecuados de seguridad y control.">
- A CIS SOLIDÁRIA INTERNATIONAL assume o compromisso de desenvolver mecanismos de registo, acompanhamento e prestação de contas sobre os apoios recebidos e distribuídos. A implementação de contribuições financeiras reais dependerá da formalização institucional e da criação de mecanismos adequados de segurança e controlo.
- </p>
+<section>
+  <div class="founder">
+    <h2 class="section-title" data-i="founderTitle">Mensagem do fundador</h2>
+    <p data-i="founderText">
+      A CIS SOLIDÁRIA INTERNATIONAL nasce da convicção de que
+      ninguém deve ser indiferente à necessidade do próximo.
+      Queremos construir uma iniciativa que transforme a
+      solidariedade numa força real de esperança e mudança.
+    </p>
+    <br>
+    <strong>Joaquim Cisto P. Franklin</strong>
+    <p data-i="founderRole">Fundador — CIS SOLIDÁRIA INTERNATIONAL</p>
+  </div>
 </section>
 
-<section id="contacto">
- <h2 data-pt="Contacto" data-en="Contact" data-fr="Contact" data-es="Contacto">Contacto</h2>
- <p style="text-align:center" data-pt="Entre em contacto connosco para apresentar uma iniciativa, propor uma parceria ou obter informações."
- data-en="Contact us to present an initiative, propose a partnership or request information."
- data-fr="Contactez-nous pour présenter une initiative, proposer un partenariat ou obtenir des informations."
- data-es="Contáctanos para presentar una iniciativa, proponer una alianza u obtener información.">Entre em contacto connosco para apresentar uma iniciativa, propor uma parceria ou obter informações.</p>
- <form onsubmit="event.preventDefault();alert('Este formulário é apenas demonstrativo. O envio de mensagens será ativado numa próxima fase.');">
-  <input type="text" placeholder="Nome completo" required>
-  <input type="email" placeholder="Endereço de e-mail" required>
-  <input type="text" placeholder="Assunto">
-  <textarea rows="5" placeholder="Escreva a sua mensagem" required></textarea>
-  <button class="btn" type="submit">Enviar mensagem</button>
- </form>
- <p style="text-align:center"><strong>Sede inicial:</strong> Gabela, Cuanza Sul, Angola.</p>
+<section class="location">
+  <h2 class="section-title" data-i="headquartersTitle">Sede inicial</h2>
+  <h3>Gabela — Cuanza Sul — Angola</h3>
+  <p data-i="headquartersText">
+    Angola será o ponto de partida desta iniciativa,
+    com uma visão de expansão internacional progressiva.
+  </p>
 </section>
+
+<section class="cta">
+  <h2 data-i="joinTitle">A solidariedade não tem fronteiras</h2>
+  <p data-i="joinText">
+    Cada pessoa pode fazer parte de uma mudança.
+    Juntos podemos construir um futuro melhor.
+  </p>
+  <br>
+  <a href="mailto:" class="btn" data-i="joinButton">
+    Entre em contacto
+  </a>
+</section>
+
+</main>
 
 <footer>
- <p><strong class="gold">CIS SOLIDÁRIA INTERNATIONAL</strong></p>
- <p>Solidariedade • Humanidade • Esperança</p>
- <p>© 2026 CIS SOLIDÁRIA INTERNATIONAL. Todos os direitos reservados.</p>
- <p>Gabela — Angola</p>
+  <strong>CIS SOLIDÁRIA INTERNATIONAL</strong>
+  <p data-i="footerText">Solidariedade • Humanidade • Esperança</p>
+  <p>© 2026 CIS SOLIDÁRIA INTERNATIONAL</p>
+  <p data-i="footerLocation">Gabela, Cuanza Sul, Angola</p>
 </footer>
 
 <script>
-function changeLanguage(lang){
- document.documentElement.lang=lang;
- document.querySelectorAll('[data-'+lang+']').forEach(el=>{
-  el.textContent=el.getAttribute('data-'+lang);
- });
+const translations = {
+pt: {
+nav1:"Início",nav2:"Sobre nós",nav3:"Missão",nav4:"Iniciativas",nav5:"Participar",
+heroTitle:"Juntos podemos transformar vidas",
+heroText:"Uma iniciativa internacional de solidariedade, esperança, dignidade humana e transformação social.",
+heroButton:"Faça parte desta missão",
+aboutTitle:"Quem somos",
+aboutText:"A CIS SOLIDÁRIA INTERNATIONAL é uma iniciativa de solidariedade com visão internacional, criada para mobilizar pessoas, instituições e organizações em favor de comunidades e indivíduos em situação de necessidade. Acreditamos que a solidariedade não tem fronteiras e que cada contribuição pode representar uma nova oportunidade.",
+missionTitle:"Missão, visão e valores",
+mission:"Missão",missionText:"Promover a solidariedade, apoiar pessoas vulneráveis e contribuir para uma sociedade mais justa e humana.",
+vision:"Visão",visionText:"Construir uma rede internacional de solidariedade, unindo pessoas e organizações em todo o mundo.",
+values:"Valores",valuesText:"Humanidade, transparência, responsabilidade, respeito, união e compromisso social.",
+areasTitle:"As nossas áreas de intervenção",
+areasSubtitle:"Trabalhamos para responder a diferentes necessidades humanas e promover o desenvolvimento das comunidades.",
+area1:"Alimentação",area1Text:"Apoio alimentar a pessoas e famílias em situação de vulnerabilidade.",
+area2:"Vestuário e calçado",area2Text:"Distribuição de roupas, calçados e outros bens essenciais.",
+area3:"Educação",area3Text:"Material escolar, oportunidades educativas e apoio aos estudantes.",
+area4:"Saúde e apoio humanitário",area4Text:"Mobilização de recursos para necessidades de saúde e emergências humanitárias.",
+area5:"Água e saneamento",area5Text:"Apoio ao acesso à água potável, higiene e saneamento básico.",
+area6:"Desenvolvimento comunitário",area6Text:"Iniciativas para melhorar as condições de vida das comunidades.",
+area7:"Desporto e juventude",area7Text:"Equipamentos desportivos e oportunidades para crianças e jovens.",
+modelTitle:"Como funciona a solidariedade",
+modelSubtitle:"Um modelo de contribuição que permite apoiar necessidades específicas ou contribuir para um fundo geral de solidariedade.",
+campaignTitle:"Campanhas específicas",campaignText:"Os doadores podem escolher uma campanha ou necessidade concreta que desejam apoiar.",
+fundTitle:"Fundo Geral",fundText:"Os doadores podem contribuir para um fundo geral, destinado às diferentes necessidades prioritárias.",
+managementTitle:"Gestão responsável",managementText:"As contribuições serão recebidas, registadas, administradas e distribuídas pela organização, com responsabilidade e transparência.",
+founderTitle:"Mensagem do fundador",
+founderText:"A CIS SOLIDÁRIA INTERNATIONAL nasce da convicção de que ninguém deve ser indiferente à necessidade do próximo. Queremos construir uma iniciativa que transforme a solidariedade numa força real de esperança e mudança.",
+founderRole:"Fundador — CIS SOLIDÁRIA INTERNATIONAL",
+headquartersTitle:"Sede inicial",
+headquartersText:"Angola será o ponto de partida desta iniciativa, com uma visão de expansão internacional progressiva.",
+joinTitle:"A solidariedade não tem fronteiras",
+joinText:"Cada pessoa pode fazer parte de uma mudança. Juntos podemos construir um futuro melhor.",
+joinButton:"Entre em contacto",
+footerText:"Solidariedade • Humanidade • Esperança",
+footerLocation:"Gabela, Cuanza Sul, Angola"
+},
+en: {
+nav1:"Home",nav2:"About us",nav3:"Mission",nav4:"Initiatives",nav5:"Participate",
+heroTitle:"Together we can transform lives",
+heroText:"An international initiative for solidarity, hope, human dignity and social transformation.",
+heroButton:"Join this mission",
+aboutTitle:"Who we are",
+aboutText:"CIS SOLIDÁRIA INTERNATIONAL is an initiative with an international vision, created to mobilize people, institutions and organizations in support of communities and individuals in need. We believe solidarity has no borders and every contribution can represent a new opportunity.",
+missionTitle:"Mission, vision and values",
+mission:"Mission",missionText:"Promote solidarity, support vulnerable people and contribute to a fairer and more humane society.",
+vision:"Vision",visionText:"Build an international solidarity network, bringing people and organizations together worldwide.",
+values:"Values",valuesText:"Humanity, transparency, responsibility, respect, unity and social commitment.",
+areasTitle:"Our areas of intervention",
+areasSubtitle:"We work to respond to different human needs and promote community development.",
+area1:"Food",area1Text:"Food assistance for vulnerable people and families.",
+area2:"Clothing and footwear",area2Text:"Distribution of clothing, footwear and essential goods.",
+area3:"Education",area3Text:"School supplies, educational opportunities and student support.",
+area4:"Health and humanitarian aid",area4Text:"Mobilizing resources for health needs and humanitarian emergencies.",
+area5:"Water and sanitation",area5Text:"Supporting access to clean water, hygiene and basic sanitation.",
+area6:"Community development",area6Text:"Initiatives to improve living conditions in communities.",
+area7:"Sports and youth",area7Text:"Sports equipment and opportunities for children and young people.",
+modelTitle:"How solidarity works",
+modelSubtitle:"A contribution model allowing support for specific needs or a general solidarity fund.",
+campaignTitle:"Specific campaigns",campaignText:"Donors can choose a specific campaign or need they wish to support.",
+fundTitle:"General Fund",fundText:"Donors can contribute to a general fund allocated to different priority needs.",
+managementTitle:"Responsible management",managementText:"Contributions will be received, recorded, administered and distributed by the organization responsibly and transparently.",
+founderTitle:"Message from the founder",
+founderText:"CIS SOLIDÁRIA INTERNATIONAL is born from the belief that no one should be indifferent to the needs of others. We want to build an initiative that turns solidarity into a real force for hope and change.",
+founderRole:"Founder — CIS SOLIDÁRIA INTERNATIONAL",
+headquartersTitle:"Initial headquarters",
+headquartersText:"Angola will be the starting point of this initiative, with a vision of progressive international expansion.",
+joinTitle:"Solidarity has no borders",
+joinText:"Everyone can be part of change. Together we can build a better future.",
+joinButton:"Contact us",
+footerText:"Solidarity • Humanity • Hope",
+footerLocation:"Gabela, Cuanza Sul, Angola"
+},
+fr: {
+nav1:"Accueil",nav2:"À propos",nav3:"Mission",nav4:"Initiatives",nav5:"Participer",
+heroTitle:"Ensemble, nous pouvons transformer des vies",
+heroText:"Une initiative internationale de solidarité, d'espoir, de dignité humaine et de transformation sociale.",
+heroButton:"Rejoignez cette mission",
+aboutTitle:"Qui sommes-nous",
+aboutText:"CIS SOLIDÁRIA INTERNATIONAL est une initiative à vision internationale, créée pour mobiliser des personnes, des institutions et des organisations en faveur des communautés et des personnes dans le besoin. Nous croyons que la solidarité n'a pas de frontières et que chaque contribution peut représenter une nouvelle opportunité.",
+missionTitle:"Mission, vision et valeurs",
+mission:"Mission",missionText:"Promouvoir la solidarité, soutenir les personnes vulnérables et contribuer à une société plus juste et humaine.",
+vision:"Vision",visionText:"Construire un réseau international de solidarité réunissant des personnes et des organisations dans le monde entier.",
+values:"Valeurs",valuesText:"Humanité, transparence, responsabilité, respect, union et engagement social.",
+areasTitle:"Nos domaines d'intervention",
+areasSubtitle:"Nous travaillons pour répondre aux différents besoins humains et promouvoir le développement des communautés.",
+area1:"Alimentation",area1Text:"Aide alimentaire aux personnes et familles vulnérables.",
+area2:"Vêtements et chaussures",area2Text:"Distribution de vêtements, chaussures et biens essentiels.",
+area3:"Éducation",area3Text:"Fournitures scolaires, possibilités éducatives et soutien aux élèves.",
+area4:"Santé et aide humanitaire",area4Text:"Mobilisation de ressources pour les besoins de santé et les urgences humanitaires.",
+area5:"Eau et assainissement",area5Text:"Soutien à l'accès à l'eau potable, à l'hygiène et à l'assainissement.",
+area6:"Développement communautaire",area6Text:"Initiatives visant à améliorer les conditions de vie des communautés.",
+area7:"Sport et jeunesse",area7Text:"Équipements sportifs et opportunités pour les enfants et les jeunes.",
+modelTitle:"Comment fonctionne la solidarité",
+modelSubtitle:"Un modèle de contribution permettant de soutenir des besoins spécifiques ou un fonds général de solidarité.",
+campaignTitle:"Campagnes spécifiques",campaignText:"Les donateurs peuvent choisir une campagne ou un besoin précis à soutenir.",
+fundTitle:"Fonds général",fundText:"Les donateurs peuvent contribuer à un fonds général destiné aux différents besoins prioritaires.",
+managementTitle:"Gestion responsable",managementText:"Les contributions seront reçues, enregistrées, administrées et distribuées par l'organisation de manière responsable et transparente.",
+founderTitle:"Message du fondateur",
+founderText:"CIS SOLIDÁRIA INTERNATIONAL est née de la conviction que personne ne doit rester indifférent aux besoins d'autrui. Nous voulons construire une initiative qui transforme la solidarité en une véritable force d'espoir et de changement.",
+founderRole:"Fondateur — CIS SOLIDÁRIA INTERNATIONAL",
+headquartersTitle:"Siège initial",
+headquartersText:"L'Angola sera le point de départ de cette initiative, avec une vision d'expansion internationale progressive.",
+joinTitle:"La solidarité n'a pas de frontières",
+joinText:"Chacun peut participer au changement. Ensemble, nous pouvons construire un avenir meilleur.",
+joinButton:"Nous contacter",
+footerText:"Solidarité • Humanité • Espoir",
+footerLocation:"Gabela, Cuanza Sul, Angola"
+},
+es: {
+nav1:"Inicio",nav2:"Sobre nosotros",nav3:"Misión",nav4:"Iniciativas",nav5:"Participar",
+heroTitle:"Juntos podemos transformar vidas",
+heroText:"Una iniciativa internacional de solidaridad, esperanza, dignidad humana y transformación social.",
+heroButton:"Forma parte de esta misión",
+aboutTitle:"Quiénes somos",
+aboutText:"CIS SOLIDÁRIA INTERNATIONAL es una iniciativa con visión internacional, creada para movilizar personas, instituciones y organizaciones en favor de comunidades e individuos necesitados. Creemos que la solidaridad no tiene fronteras y que cada contribución puede representar una nueva oportunidad.",
+missionTitle:"Misión, visión y valores",
+mission:"Misión",missionText:"Promover la solidaridad, apoyar a las personas vulnerables y contribuir a una sociedad más justa y humana.",
+vision:"Visión",visionText:"Construir una red internacional de solidaridad que una a personas y organizaciones de todo el mundo.",
+values:"Valores",valuesText:"Humanidad, transparencia, responsabilidad, respeto, unión y compromiso social.",
+areasTitle:"Nuestras áreas de intervención",
+areasSubtitle:"Trabajamos para responder a diferentes necesidades humanas y promover el desarrollo comunitario.",
+area1:"Alimentación",area1Text:"Apoyo alimentario a personas y familias vulnerables.",
+area2:"Ropa y calzado",area2Text:"Distribución de ropa, calzado y otros bienes esenciales.",
+area3:"Educación",area3Text:"Material escolar, oportunidades educativas y apoyo a los estudiantes.",
+area4:"Salud y ayuda humanitaria",area4Text:"Movilización de recursos para necesidades de salud y emergencias humanitarias.",
+area5:"Agua y saneamiento",area5Text:"Apoyo al acceso al agua potable, la higiene y el saneamiento básico.",
+area6:"Desarrollo comunitario",area6Text:"Iniciativas para mejorar las condiciones de vida de las comunidades.",
+area7:"Deporte y juventud",area7Text:"Equipamiento deportivo y oportunidades para niños y jóvenes.",
+modelTitle:"Cómo funciona la solidaridad",
+modelSubtitle:"Un modelo de contribución que permite apoyar necesidades específicas o un fondo general de solidaridad.",
+campaignTitle:"Campañas específicas",campaignText:"Los donantes pueden elegir una campaña o necesidad concreta que desean apoyar.",
+fundTitle:"Fondo General",fundText:"Los donantes pueden contribuir a un fondo general destinado a diferentes necesidades prioritarias.",
+managementTitle:"Gestión responsable",managementText:"Las contribuciones serán recibidas, registradas, administradas y distribuidas por la organización con responsabilidad y transparencia.",
+founderTitle:"Mensaje del fundador",
+founderText:"CIS SOLIDÁRIA INTERNATIONAL nace de la convicción de que nadie debe ser indiferente a las necesidades de los demás. Queremos construir una iniciativa que transforme la solidaridad en una verdadera fuerza de esperanza y cambio.",
+founderRole:"Fundador — CIS SOLIDÁRIA INTERNATIONAL",
+headquartersTitle:"Sede inicial",
+headquartersText:"Angola será el punto de partida de esta iniciativa, con una visión de expansión internacional progresiva.",
+joinTitle:"La solidaridad no tiene fronteras",
+joinText:"Cada persona puede formar parte del cambio. Juntos podemos construir un futuro mejor.",
+joinButton:"Contáctenos",
+footerText:"Solidaridad • Humanidad • Esperanza",
+footerLocation:"Gabela, Cuanza Sul, Angola"
 }
+};
+
+const languageSelect = document.getElementById("language");
+
+function changeLanguage(lang) {
+  const words = translations[lang] || translations.pt;
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i]").forEach(element => {
+    const key = element.getAttribute("data-i");
+    if (words[key]) element.textContent = words[key];
+  });
+}
+
+languageSelect.addEventListener("change", function() {
+  changeLanguage(this.value);
+});
+
+changeLanguage("pt");
 </script>
+
 </body>
 </html>
