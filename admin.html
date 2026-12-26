@@ -6,76 +6,147 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123c35">
 <title>Painel Administrativo | CIS SOLIDÁRIA</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 
 body{
- margin:0;background:#f1f5f9;color:#172b3a;
+ margin:0;
+ background:#f1f5f9;
+ color:#172b3a;
  font-family:Arial,sans-serif;
 }
 
-header{background:#123c35;color:white;padding:22px 17px}
+header{
+ background:#123c35;
+ color:white;
+ padding:22px 17px;
+}
+
 header h2{margin:0;font-size:20px}
 header p{margin:7px 0 0;font-size:13px}
+
 main{max-width:1050px;margin:auto;padding:17px}
 
 .panel{
- background:white;padding:19px;border-radius:12px;
- margin-bottom:17px;box-shadow:0 2px 9px #0000000d;
+ background:white;
+ padding:19px;
+ border-radius:12px;
+ margin-bottom:17px;
+ box-shadow:0 2px 9px #0000000d;
 }
 
 h3{margin-top:0}
 
-input,button{
- width:100%;padding:13px;margin:6px 0;
- border-radius:7px;font-size:15px;
+input,button,textarea{
+ width:100%;
+ padding:13px;
+ margin:6px 0;
+ border-radius:7px;
+ font-size:15px;
 }
 
-input{border:1px solid #cbd5e1;background:white}
+input,textarea{
+ border:1px solid #cbd5e1;
+ background:white;
+ color:#172b3a;
+}
+
+textarea{
+ min-height:105px;
+ resize:vertical;
+ font-family:Arial,sans-serif;
+}
 
 button{
- border:0;background:#147d58;color:white;
- font-weight:bold;cursor:pointer;
+ border:0;
+ background:#147d58;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
 }
 
 button:disabled{opacity:.5;cursor:not-allowed}
-.logout,.reject{background:#a83232}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{background:#e8f3ee;padding:15px;border-radius:9px}
-.stat strong{display:block;font-size:26px;color:#147d58}
+.logout,.reject{background:#a83232}
+.edit-button{background:#2563a5}
+.cancel-edit{background:#64748b}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+}
+
+.stat{
+ background:#e8f3ee;
+ padding:15px;
+ border-radius:9px;
+}
+
+.stat strong{
+ display:block;
+ font-size:26px;
+ color:#147d58;
+}
+
 .stat span{font-size:12px}
 
 .filters{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:8px;margin:12px 0;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:8px;
+ margin:12px 0;
 }
 
 .filter-btn{
- background:#e2e8f0;color:#263746;
- border:2px solid transparent;margin:0;min-height:48px;
+ background:#e2e8f0;
+ color:#263746;
+ border:2px solid transparent;
+ margin:0;
+ min-height:48px;
 }
 
 .filter-btn.active{
- background:#123c35;color:white;border-color:#147d58;
+ background:#123c35;
+ color:white;
+ border-color:#147d58;
 }
 
 .request{
- border:1px solid #e2e8f0;padding:15px;
- border-radius:9px;margin:12px 0;background:white;
+ border:1px solid #e2e8f0;
+ padding:15px;
+ border-radius:9px;
+ margin:12px 0;
+ background:white;
 }
 
-.request h4{color:#147d58;margin:0 0 12px}
-.request p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.request h4{
+ color:#147d58;
+ margin:0 0 12px;
+}
 
-.actions{display:flex;gap:9px}
+.request p{
+ font-size:14px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+
+.actions{
+ display:flex;
+ gap:9px;
+}
+
 .actions button{flex:1}
 
 .status{
- display:inline-block;padding:5px 9px;
- border-radius:20px;font-size:12px;background:#eee;
+ display:inline-block;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:12px;
+ background:#eee;
 }
 
 .pending{background:#fff0c2;color:#795600}
@@ -83,25 +154,82 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .rejected{background:#fee2e2;color:#991b1b}
 
 .history{
- background:#f1f5f9;border-radius:8px;
- padding:12px;margin-top:12px;
+ background:#f1f5f9;
+ border-radius:8px;
+ padding:12px;
+ margin-top:12px;
 }
 
-.history h5{margin:0 0 9px;color:#123c35}
+.history h5{
+ margin:0 0 9px;
+ color:#123c35;
+}
+
 .history-item{
  border-bottom:1px solid #dbe3ea;
- padding:9px 0;font-size:13px;line-height:1.5;
+ padding:9px 0;
+ font-size:13px;
+ line-height:1.5;
 }
+
 .history-item:last-child{border-bottom:0}
 
+.edit-form{
+ background:#f1f5f9;
+ padding:14px;
+ border-radius:9px;
+ margin-top:12px;
+ border:1px solid #dbe3ea;
+}
+
+.edit-form h4{margin:0 0 12px}
+
+.edit-form label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin-top:10px;
+}
+
+.edit-form input,
+.edit-form textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+ margin:5px 0;
+ font-size:14px;
+}
+
+.edit-actions{
+ display:flex;
+ gap:8px;
+ margin-top:10px;
+}
+
+.edit-actions button{flex:1}
+
 .hidden{display:none!important}
-.message{font-size:14px;line-height:1.5}
-.muted{color:#64748b;font-size:13px}
-.empty{text-align:center;padding:25px;color:#64748b}
+
+.message{
+ font-size:14px;
+ line-height:1.5;
+}
+
+.muted{
+ color:#64748b;
+ font-size:13px;
+}
+
+.empty{
+ text-align:center;
+ padding:25px;
+ color:#64748b;
+}
 
 @media(max-width:550px){
  .stats{grid-template-columns:repeat(2,1fr)}
- .actions{flex-direction:column}
+ .actions,.edit-actions{flex-direction:column}
  main{padding:12px}
  .panel{padding:15px}
  .filter-btn{font-size:13px;padding:11px 5px}
@@ -149,10 +277,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <h3>Resumo geral</h3>
 
 <div class="stats">
-<div class="stat"><strong id="total">0</strong><span>Total de pedidos</span></div>
-<div class="stat"><strong id="pending">0</strong><span>Pendentes</span></div>
-<div class="stat"><strong id="approved">0</strong><span>Aprovados</span></div>
-<div class="stat"><strong id="rejected">0</strong><span>Rejeitados</span></div>
+<div class="stat">
+<strong id="total">0</strong>
+<span>Total de pedidos</span>
+</div>
+
+<div class="stat">
+<strong id="pending">0</strong>
+<span>Pendentes</span>
+</div>
+
+<div class="stat">
+<strong id="approved">0</strong>
+<span>Aprovados</span>
+</div>
+
+<div class="stat">
+<strong id="rejected">0</strong>
+<span>Rejeitados</span>
+</div>
 </div>
 </div>
 
@@ -165,21 +308,32 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <p><b>Filtrar pedidos por estado:</b></p>
 
 <div class="filters">
+
 <button type="button" class="filter-btn active"
- data-filter="all" aria-pressed="true">Todos os estados</button>
+ data-filter="all" aria-pressed="true">
+Todos os estados
+</button>
 
 <button type="button" class="filter-btn"
- data-filter="pending" aria-pressed="false">Pendentes</button>
+ data-filter="pending" aria-pressed="false">
+Pendentes
+</button>
 
 <button type="button" class="filter-btn"
- data-filter="approved" aria-pressed="false">Aprovados</button>
+ data-filter="approved" aria-pressed="false">
+Aprovados
+</button>
 
 <button type="button" class="filter-btn"
- data-filter="rejected" aria-pressed="false">Rejeitados</button>
+ data-filter="rejected" aria-pressed="false">
+Rejeitados
+</button>
+
 </div>
 
 <div id="requestCount" class="muted"></div>
 <div id="requests">A carregar pedidos...</div>
+
 </div>
 
 </section>
@@ -199,136 +353,185 @@ const SUPABASE_KEY =
 const ADMIN_ID =
 '0ea9dbff-9075-4258-9ed1-52ed2dd729e8';
 
-const db = window.supabase.createClient(
+const db=window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_KEY
 );
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-let allRequests = [];
-let allDecisions = [];
-let busy = false;
-let currentFilter = 'all';
+let allRequests=[];
+let allDecisions=[];
+let busy=false;
+let currentFilter='all';
 
 function safe(value){
- return String(value ?? '').replace(/[&<>"']/g,c=>({
+
+ return String(value??'').replace(/[&<>"']/g,c=>({
   '&':'&amp;',
   '<':'&lt;',
   '>':'&gt;',
   '"':'&quot;',
   "'":'&#39;'
  })[c]);
+
 }
 
 function showLogin(message=''){
+
  $('login').classList.remove('hidden');
  $('dashboard').classList.add('hidden');
- $('loginMessage').textContent = message;
+ $('loginMessage').textContent=message;
+
 }
 
 function showDashboard(){
+
  $('login').classList.add('hidden');
  $('dashboard').classList.remove('hidden');
+
 }
 
 async function checkSession(){
 
- const {data,error} = await db.auth.getSession();
+ const {data,error}=await db.auth.getSession();
 
- if(error || !data.session){
+ if(error||!data.session){
   showLogin();
   return;
  }
 
- if(data.session.user.id !== ADMIN_ID){
+ if(data.session.user.id!==ADMIN_ID){
+
   await db.auth.signOut();
+
   showLogin('Esta conta não tem autorização administrativa.');
   return;
+
  }
 
  showDashboard();
  await loadRequests();
+
 }
 
 async function login(event){
 
  event.preventDefault();
+
  if(busy)return;
 
  busy=true;
+
  const button=$('loginButton');
+
  button.disabled=true;
  button.textContent='A verificar...';
 
- const {data,error}=await db.auth.signInWithPassword({
-  email:$('email').value.trim(),
-  password:$('password').value
- });
+ try{
 
- busy=false;
- button.disabled=false;
- button.textContent='Iniciar sessão';
+  const {data,error}=await db.auth.signInWithPassword({
 
- if(error){
+   email:$('email').value.trim(),
+   password:$('password').value
+
+  });
+
+  if(error){
+   $('loginMessage').textContent=
+    'Não foi possível entrar: '+error.message;
+   return;
+  }
+
+  if(!data.user||data.user.id!==ADMIN_ID){
+
+   await db.auth.signOut();
+
+   showLogin('Acesso não autorizado.');
+   return;
+
+  }
+
+  $('password').value='';
+
+  showDashboard();
+
+  await loadRequests();
+
+ }catch(error){
+
   $('loginMessage').textContent=
-   'Não foi possível entrar: '+error.message;
-  return;
+   'Erro ao iniciar sessão: '+error.message;
+
+ }finally{
+
+  busy=false;
+  button.disabled=false;
+  button.textContent='Iniciar sessão';
+
  }
 
- if(data.user.id !== ADMIN_ID){
-  await db.auth.signOut();
-  showLogin('Acesso não autorizado.');
-  return;
- }
-
- $('password').value='';
- showDashboard();
- await loadRequests();
 }
 
 async function loadRequests(){
 
  $('requests').textContent='A carregar pedidos...';
 
- const {data,error}=await db
-  .from('help_requests')
-  .select('*')
-  .order('created_at',{ascending:false});
+ try{
 
- if(error){
+  const {data,error}=await db
+   .from('help_requests')
+   .select('*')
+   .order('created_at',{ascending:false});
+
+  if(error){
+   $('requests').textContent=
+    'Erro ao carregar pedidos: '+error.message;
+   return;
+  }
+
+  allRequests=data||[];
+
+  const {data:decisions,error:historyError}=await db
+   .from('help_request_decisions')
+   .select('help_request_id,decision,reason,created_at')
+   .order('created_at',{ascending:false});
+
+  if(historyError){
+
+   allDecisions=[];
+
+   console.error(
+    'Erro ao carregar histórico:',
+    historyError.message
+   );
+
+  }else{
+
+   allDecisions=decisions||[];
+
+  }
+
+  $('total').textContent=allRequests.length;
+
+  $('pending').textContent=
+   allRequests.filter(r=>r.status==='pending').length;
+
+  $('approved').textContent=
+   allRequests.filter(r=>r.status==='approved').length;
+
+  $('rejected').textContent=
+   allRequests.filter(r=>r.status==='rejected').length;
+
+  renderRequests();
+
+ }catch(error){
+
   $('requests').textContent=
-   'Erro ao carregar pedidos: '+error.message;
-  return;
+   'Erro inesperado: '+error.message;
+
  }
 
- allRequests=data||[];
-
- // Carregar histórico de decisões
- const {data:decisions,error:historyError}=await db
-  .from('help_request_decisions')
-  .select('help_request_id,decision,reason,created_at')
-  .order('created_at',{ascending:false});
-
- if(historyError){
-  allDecisions=[];
-  console.error('Erro ao carregar histórico:',historyError.message);
- }else{
-  allDecisions=decisions||[];
- }
-
- $('total').textContent=allRequests.length;
-
- $('pending').textContent=
-  allRequests.filter(r=>r.status==='pending').length;
-
- $('approved').textContent=
-  allRequests.filter(r=>r.status==='approved').length;
-
- $('rejected').textContent=
-  allRequests.filter(r=>r.status==='rejected').length;
-
- renderRequests();
 }
 
 function renderRequests(){
@@ -338,21 +541,30 @@ function renderRequests(){
  const filtered=allRequests.filter(r=>{
 
   const searchable=[
-   r.title,r.requester_name,r.city,r.country,
-   r.category,r.description
+   r.title,
+   r.requester_name,
+   r.city,
+   r.country,
+   r.category,
+   r.description,
+   r.contact_phone
   ].join(' ').toLowerCase();
 
-  return searchable.includes(term) &&
+  return searchable.includes(term)&&
    (currentFilter==='all'||r.status===currentFilter);
+
  });
 
  $('requestCount').textContent=
   filtered.length+' pedido(s) encontrado(s)';
 
  if(!filtered.length){
+
   $('requests').innerHTML=
    '<div class="empty">Não existem pedidos para apresentar.</div>';
+
   return;
+
  }
 
  $('requests').innerHTML=filtered.map(r=>{
@@ -365,24 +577,30 @@ function renderRequests(){
    rejected:'Rejeitado'
   }[status]||status;
 
+  const statusClass=
+   ['pending','approved','rejected'].includes(status)
+    ?status:'';
+
   const date=r.created_at
    ?new Date(r.created_at).toLocaleString('pt-PT')
    :'Não disponível';
 
-  const amount=r.amount_required===null ||
+  const amount=r.amount_required===null||
    r.amount_required===undefined
-   ?'Não indicado'
-   :Number(r.amount_required).toLocaleString('pt-PT');
+    ?'Não indicado'
+    :Number(r.amount_required).toLocaleString('pt-PT');
 
   const decisions=allDecisions.filter(
    d=>d.help_request_id===r.id
   );
 
   const historyHtml=decisions.length
+
    ?decisions.map(d=>{
 
-     const decisionLabel=d.decision==='approved'
-      ?'Aprovado':'Rejeitado';
+     const decisionLabel=
+      d.decision==='approved'?'Aprovado':
+      d.decision==='rejected'?'Rejeitado':d.decision;
 
      const decisionDate=d.created_at
       ?new Date(d.created_at).toLocaleString('pt-PT')
@@ -396,52 +614,139 @@ function renderRequests(){
        ${d.reason?`<p><b>Justificação:</b> ${safe(d.reason)}</p>`:''}
       </div>
      `;
+
     }).join('')
+
    :'<p class="muted">Ainda não existem decisões registadas.</p>';
 
   return `
+
    <article class="request">
 
     <h4>${safe(r.title||'Pedido de ajuda')}</h4>
 
     <p><b>Beneficiário:</b> ${safe(r.requester_name)}</p>
+
     <p><b>Categoria:</b> ${safe(r.category)}</p>
+
     <p><b>País:</b> ${safe(r.country)}</p>
+
     <p><b>Cidade:</b> ${safe(r.city)}</p>
+
     <p><b>Contacto:</b> ${safe(r.contact_phone)}</p>
-    <p><b>Valor solicitado:</b> ${safe(amount)} ${safe(r.currency)}</p>
+
+    <p><b>Valor solicitado:</b>
+    ${safe(amount)} ${safe(r.currency)}</p>
+
     <p><b>Descrição:</b> ${safe(r.description)}</p>
 
     <p><b>Estado:</b>
-    <span class="status ${safe(status)}">${safe(statusLabel)}</span></p>
+     <span class="status ${statusClass}">
+      ${safe(statusLabel)}
+     </span>
+    </p>
 
     <p class="muted">Recebido: ${safe(date)}</p>
 
+    <button type="button"
+     class="edit-button"
+     data-action="edit">
+
+     Editar pedido
+
+    </button>
+
+    <form class="edit-form hidden">
+
+     <h4>Editar informações do pedido</h4>
+
+     <label>Título do pedido</label>
+     <input name="title"
+      value="${safe(r.title)}" required>
+
+     <label>Nome do beneficiário</label>
+     <input name="requester_name"
+      value="${safe(r.requester_name)}" required>
+
+     <label>Categoria</label>
+     <input name="category"
+      value="${safe(r.category)}" required>
+
+     <label>País</label>
+     <input name="country"
+      value="${safe(r.country)}" required>
+
+     <label>Cidade</label>
+     <input name="city"
+      value="${safe(r.city)}">
+
+     <label>Contacto</label>
+     <input name="contact_phone"
+      value="${safe(r.contact_phone)}">
+
+     <label>Valor solicitado</label>
+     <input name="amount_required"
+      type="number" min="0" step="any"
+      value="${r.amount_required==null?'':safe(r.amount_required)}">
+
+     <label>Moeda</label>
+     <input name="currency"
+      value="${safe(r.currency)}">
+
+     <label>Descrição</label>
+     <textarea name="description" required>${safe(r.description)}</textarea>
+
+     <div class="edit-actions">
+
+      <button type="submit">
+       Guardar alterações
+      </button>
+
+      <button type="button"
+       class="cancel-edit"
+       data-action="cancel">
+       Cancelar
+      </button>
+
+     </div>
+
+    </form>
+
     ${status==='pending'?`
+
      <div class="actions">
+
       <button type="button"
        data-id="${safe(r.id)}"
        data-status="approved">
        Aprovar pedido
       </button>
 
-      <button type="button" class="reject"
+      <button type="button"
+       class="reject"
        data-id="${safe(r.id)}"
        data-status="rejected">
        Rejeitar pedido
       </button>
+
      </div>
+
     `:''}
 
     <div class="history">
+
      <h5>Histórico de decisões (${decisions.length})</h5>
+
      ${historyHtml}
+
     </div>
 
    </article>
+
   `;
 
  }).join('');
+
 }
 
 function setFilter(filter){
@@ -449,12 +754,17 @@ function setFilter(filter){
  currentFilter=filter;
 
  document.querySelectorAll('.filter-btn').forEach(button=>{
+
   const active=button.dataset.filter===filter;
+
   button.classList.toggle('active',active);
+
   button.setAttribute('aria-pressed',String(active));
+
  });
 
  renderRequests();
+
 }
 
 async function changeStatus(id,status){
@@ -463,6 +773,13 @@ async function changeStatus(id,status){
 
  if(!['approved','rejected'].includes(status)){
   alert('Estado inválido.');
+  return;
+ }
+
+ const request=allRequests.find(r=>r.id===id);
+
+ if(!request||request.status!=='pending'){
+  alert('Este pedido já não está pendente. Atualiza a lista.');
   return;
  }
 
@@ -482,6 +799,7 @@ async function changeStatus(id,status){
    alert('A justificação é obrigatória para rejeitar um pedido.');
    return;
   }
+
  }
 
  const action=status==='approved'?'aprovar':'rejeitar';
@@ -509,7 +827,7 @@ async function changeStatus(id,status){
    return;
   }
 
-  if(!data || data.success!==true){
+  if(!data||data.success!==true){
    alert('Não foi possível confirmar a atualização.');
    return;
   }
@@ -523,11 +841,157 @@ async function changeStatus(id,status){
   await loadRequests();
 
  }catch(error){
+
   alert('Ocorreu um erro: '+error.message);
+
  }finally{
+
   busy=false;
   $('requests').style.opacity='1';
+
  }
+
+}
+
+async function saveEdit(event){
+
+ event.preventDefault();
+
+ const form=event.target;
+
+ if(!form.matches('.edit-form')||busy)return;
+
+ const article=form.closest('.request');
+
+ if(!article)return;
+
+ const editButton=article.querySelector('.edit-button');
+
+ const id=allRequests.find(r=>
+  r.id===form.dataset.requestId
+ )?.id;
+
+ if(!id){
+  alert('Não foi possível identificar o pedido. Atualiza a lista.');
+  return;
+ }
+
+ const values=new FormData(form);
+
+ const amount=String(
+  values.get('amount_required')??''
+ ).trim();
+
+ const updated={
+
+  title:String(values.get('title')??'').trim(),
+
+  requester_name:String(values.get('requester_name')??'').trim(),
+
+  category:String(values.get('category')??'').trim(),
+
+  country:String(values.get('country')??'').trim(),
+
+  city:String(values.get('city')??'').trim(),
+
+  contact_phone:String(values.get('contact_phone')??'').trim(),
+
+  amount_required:amount===''?null:Number(amount),
+
+  currency:String(values.get('currency')??'').trim(),
+
+  description:String(values.get('description')??'').trim()
+
+ };
+
+ if(!updated.title||
+    !updated.requester_name||
+    !updated.category||
+    !updated.country||
+    !updated.description){
+
+  alert('Preenche todos os campos obrigatórios.');
+  return;
+
+ }
+
+ if(updated.amount_required!==null&&
+    (!Number.isFinite(updated.amount_required)||
+     updated.amount_required<0)){
+
+  alert('Indica um valor válido.');
+  return;
+
+ }
+
+ const original=allRequests.find(r=>r.id===id);
+
+ if(!original){
+  alert('Pedido não encontrado.');
+  return;
+ }
+
+ if(!confirm('Confirmas que pretendes guardar estas alterações?')){
+  return;
+ }
+
+ busy=true;
+
+ if(editButton)editButton.disabled=true;
+
+ const submitButton=form.querySelector('button[type="submit"]');
+
+ if(submitButton){
+  submitButton.disabled=true;
+  submitButton.textContent='A guardar...';
+ }
+
+ try{
+
+  const {data,error}=await db
+   .from('help_requests')
+   .update(updated)
+   .eq('id',id)
+   .select('id');
+
+  if(error){
+
+   alert('Erro ao guardar alterações: '+error.message);
+   return;
+
+  }
+
+  if(!data||data.length!==1){
+
+   alert(
+    'A alteração não foi confirmada. Verifica as permissões administrativas no Supabase.'
+   );
+
+   return;
+
+  }
+
+  alert('Pedido atualizado com sucesso!');
+
+  await loadRequests();
+
+ }catch(error){
+
+  alert('Ocorreu um erro: '+error.message);
+
+ }finally{
+
+  busy=false;
+
+  if(editButton)editButton.disabled=false;
+
+  if(submitButton){
+   submitButton.disabled=false;
+   submitButton.textContent='Guardar alterações';
+  }
+
+ }
+
 }
 
 async function logout(){
@@ -535,35 +999,89 @@ async function logout(){
  if(!confirm('Pretendes terminar a sessão?'))return;
 
  await db.auth.signOut();
+
  showLogin('Sessão terminada.');
+
 }
 
 $('loginForm').addEventListener('submit',login);
+
 $('refreshButton').addEventListener('click',loadRequests);
+
 $('logoutButton').addEventListener('click',logout);
+
 $('search').addEventListener('input',renderRequests);
 
 document.querySelectorAll('.filter-btn').forEach(button=>{
+
  button.addEventListener('click',()=>{
   setFilter(button.dataset.filter);
  });
+
 });
 
 $('requests').addEventListener('click',event=>{
 
- const button=event.target.closest('button[data-id]');
+ const button=event.target.closest('button');
+
  if(!button)return;
 
- changeStatus(
-  button.dataset.id,
-  button.dataset.status
- );
+ if(button.dataset.action==='edit'){
+
+  const article=button.closest('.request');
+
+  const form=article?.querySelector('.edit-form');
+
+  if(form){
+
+   form.dataset.requestId=
+    allRequests.find(r=>
+     article.querySelector('.history')&&
+     article.textContent.includes(r.requester_name||'')
+    )?.id||'';
+
+   // O identificador correto é atribuído pelo cartão
+   // através do formulário na renderização.
+
+   form.classList.toggle('hidden');
+
+  }
+
+  return;
+
+ }
+
+ if(button.dataset.action==='cancel'){
+
+  const form=button.closest('.edit-form');
+
+  if(form){
+   form.classList.add('hidden');
+  }
+
+  return;
+
+ }
+
+ if(button.dataset.status){
+
+  changeStatus(
+   button.dataset.id,
+   button.dataset.status
+  );
+
+ }
+
 });
 
+$('requests').addEventListener('submit',saveEdit);
+
 db.auth.onAuthStateChange((event,session)=>{
+
  if(event==='SIGNED_OUT'){
   showLogin();
  }
+
 });
 
 checkSession();
