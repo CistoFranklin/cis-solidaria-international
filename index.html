@@ -1,1 +1,594 @@
-index.html 
+ 
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CIS SOLIDÁRIA INTERNATIONAL — Solidariedade sem fronteiras. Juntos podemos transformar vidas.">
+<meta name="theme-color" content="#10243d">
+<title>CIS SOLIDÁRIA INTERNATIONAL</title>
+
+<style>
+:root{
+ --blue:#174A8B;
+ --green:#218C55;
+ --yellow:#F2C94C;
+ --red:#D94A4A;
+ --navy:#10243d;
+ --light:#f4f7fb;
+ --white:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--navy);
+ background:var(--light);
+ line-height:1.6;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:14px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.brand img{
+ width:55px;height:55px;object-fit:contain;
+}
+.brand strong{font-size:17px;display:block}
+.brand small{color:var(--yellow);letter-spacing:2px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{
+ color:white;text-decoration:none;font-size:13px;
+ font-weight:bold;
+}
+nav a:hover{color:var(--yellow)}
+.language{
+ padding:8px;border-radius:6px;border:0;
+ font-weight:bold;
+}
+.hero{
+ background:linear-gradient(120deg,var(--navy),var(--blue));
+ color:white;text-align:center;
+ padding:85px 20px;
+}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 15px}
+.hero p{max-width:700px;margin:0 auto 25px;font-size:18px}
+.btn{
+ display:inline-block;padding:13px 23px;
+ border-radius:7px;text-decoration:none;
+ font-weight:bold;border:0;cursor:pointer;
+}
+.btn-yellow{background:var(--yellow);color:var(--navy)}
+.btn-green{background:var(--green);color:white}
+.container{width:90%;max-width:1100px;margin:auto}
+section{padding:60px 0}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{color:var(--blue);font-size:30px;margin-bottom:8px}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.card{
+ background:white;padding:25px;border-radius:12px;
+ box-shadow:0 4px 18px #10243d12;
+}
+.card h3{color:var(--green)}
+.icon{font-size:32px}
+.about{background:white}
+.mission{background:#eaf1f8}
+.form-section{background:white}
+.form-box{
+ max-width:700px;margin:auto;background:white;
+ padding:28px;border-radius:12px;
+ box-shadow:0 4px 20px #10243d18;
+}
+label{display:block;font-weight:bold;margin:14px 0 5px}
+input,select,textarea{
+ width:100%;padding:13px;border:1px solid #ccd5df;
+ border-radius:7px;font-size:15px;background:white;
+}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid var(--blue);
+}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal}
+.check input{width:auto;margin-top:6px}
+.submit{
+ width:100%;margin-top:20px;background:var(--green);
+ color:white;padding:15px;border:0;border-radius:7px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+}
+.submit:disabled{opacity:.6;cursor:wait}
+.message{padding:14px;border-radius:7px;margin-top:15px;display:none}
+.success{background:#e4f6eb;color:#176b3c}
+.error{background:#fde9e9;color:#a22222}
+.contact{background:var(--navy);color:white;text-align:center}
+.contact h2{color:var(--yellow)}
+footer{
+ background:#091727;color:#ddd;text-align:center;
+ padding:25px 15px;font-size:13px;
+}
+footer span{color:var(--yellow)}
+@media(max-width:650px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{padding:60px 18px}
+ section{padding:45px 0}
+ .form-box{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">
+  <img src="marca-cis.png" alt="Logótipo CIS"
+       onerror="this.style.display='none'">
+  <div>
+   <strong>CIS SOLIDÁRIA</strong>
+   <small>INTERNATIONAL</small>
+  </div>
+ </div>
+
+ <nav>
+  <a href="#inicio">Início</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#missao">Missão</a>
+  <a href="#campanhas">Iniciativas</a>
+  <a href="#pedir-ajuda">Pedir ajuda</a>
+  <a href="#ajudar">Ajudar</a>
+  <a href="#contacto">Contacto</a>
+ </nav>
+
+ <select class="language" id="language" aria-label="Idioma">
+  <option value="pt">Português</option>
+  <option value="en">English</option>
+  <option value="fr">Français</option>
+  <option value="es">Español</option>
+ </select>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+ <div class="container">
+  <h1 data-i18n="heroTitle">Solidariedade sem fronteiras</h1>
+  <p data-i18n="heroText">
+   Juntos podemos transformar vidas. Uma iniciativa internacional
+   que aproxima pessoas com necessidades legítimas de pessoas
+   dispostas a ajudar.
+  </p>
+  <a href="#pedir-ajuda" class="btn btn-yellow" data-i18n="heroButton">
+   Pedir ajuda
+  </a>
+  <a href="#ajudar" class="btn btn-green" data-i18n="helpButton">
+   Quero ajudar
+  </a>
+ </div>
+</section>
+
+<section class="about" id="sobre">
+ <div class="container">
+  <div class="section-title">
+   <h2 data-i18n="aboutTitle">Quem Somos</h2>
+  </div>
+  <p data-i18n="aboutText">
+   A CIS SOLIDÁRIA INTERNATIONAL é uma iniciativa de solidariedade
+   com visão global, criada para aproximar pessoas, comunidades
+   e organizações que precisam de apoio daqueles que desejam
+   contribuir para transformar vidas.
+  </p>
+  <p data-i18n="aboutText2">
+   A nossa sede inicial está localizada em Gabela, Cuanza Sul,
+   Angola. A nossa visão é construir uma rede internacional
+   de solidariedade, com transparência, dignidade e responsabilidade.
+  </p>
+ </div>
+</section>
+
+<section class="mission" id="missao">
+ <div class="container">
+  <div class="section-title">
+   <h2 data-i18n="missionTitle">A Nossa Missão</h2>
+   <p data-i18n="missionIntro">
+    Trabalhamos para aproximar quem precisa de ajuda de quem pode ajudar.
+   </p>
+  </div>
+  <div class="cards">
+   <div class="card">
+    <div class="icon">🤝</div>
+    <h3 data-i18n="mission1">Solidariedade</h3>
+    <p data-i18n="mission1Text">Promover a união e a ajuda entre pessoas e comunidades.</p>
+   </div>
+   <div class="card">
+    <div class="icon">🌍</div>
+    <h3 data-i18n="mission2">Alcance internacional</h3>
+    <p data-i18n="mission2Text">Construir uma rede de solidariedade sem fronteiras.</p>
+   </div>
+   <div class="card">
+    <div class="icon">🔎</div>
+    <h3 data-i18n="mission3">Transparência</h3>
+    <p data-i18n="mission3Text">Analisar os pedidos com responsabilidade e respeito.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="campanhas">
+ <div class="container">
+  <div class="section-title">
+   <h2 data-i18n="campaignTitle">Iniciativas solidárias</h2>
+   <p data-i18n="campaignText">
+    Queremos apoiar pessoas, famílias, comunidades e organizações
+    com necessidades legítimas.
+   </p>
+  </div>
+  <div class="cards">
+   <div class="card">
+    <div class="icon">🏠</div>
+    <h3 data-i18n="c1">Apoio às famílias</h3>
+    <p data-i18n="c1Text">Apoio a famílias em situações de vulnerabilidade.</p>
+   </div>
+   <div class="card">
+    <div class="icon">📚</div>
+    <h3 data-i18n="c2">Educação</h3>
+    <p data-i18n="c2Text">Incentivar oportunidades de educação e aprendizagem.</p>
+   </div>
+   <div class="card">
+    <div class="icon">🏥</div>
+    <h3 data-i18n="c3">Necessidades essenciais</h3>
+    <p data-i18n="c3Text">Dar visibilidade às necessidades essenciais das comunidades.</p>
+   </div>
+   <div class="card">
+    <div class="icon">🌱</div>
+    <h3 data-i18n="c4">Comunidades</h3>
+    <p data-i18n="c4Text">Apoiar iniciativas comunitárias legítimas.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="form-section" id="pedir-ajuda">
+ <div class="container">
+  <div class="section-title">
+   <h2 data-i18n="formTitle">Pedir ajuda</h2>
+   <p data-i18n="formIntro">
+    Preencha o formulário com informações verdadeiras.
+    O envio não garante apoio financeiro ou material;
+    cada pedido será sujeito a análise.
+   </p>
+  </div>
+
+  <div class="form-box">
+   <form id="helpForm">
+
+    <label for="fullName" data-i18n="nameLabel">Nome completo</label>
+    <input id="fullName" type="text" required maxlength="150">
+
+    <label for="country" data-i18n="countryLabel">País</label>
+    <input id="country" type="text" required maxlength="100">
+
+    <label for="city" data-i18n="cityLabel">Cidade / Município</label>
+    <input id="city" type="text" required maxlength="120">
+
+    <label for="category" data-i18n="categoryLabel">Tipo de necessidade</label>
+    <select id="category" required>
+     <option value="">Selecione</option>
+     <option value="Alimentação">Alimentação</option>
+     <option value="Saúde">Saúde</option>
+     <option value="Educação">Educação</option>
+     <option value="Habitação">Habitação</option>
+     <option value="Apoio financeiro">Apoio financeiro</option>
+     <option value="Apoio comunitário">Apoio comunitário</option>
+     <option value="Outra necessidade">Outra necessidade</option>
+    </select>
+
+    <label for="amount" data-i18n="amountLabel">
+     Valor estimado necessário (opcional)
+    </label>
+    <input id="amount" type="number" min="0" step="0.01"
+           placeholder="Ex.: 50000">
+
+    <label for="description" data-i18n="descriptionLabel">
+     Explique a sua necessidade
+    </label>
+    <textarea id="description" required minlength="20"
+      maxlength="5000"></textarea>
+
+    <label for="phone" data-i18n="phoneLabel">
+     Telefone ou WhatsApp
+    </label>
+    <input id="phone" type="tel" required maxlength="40">
+
+    <label class="check">
+     <input id="consent" type="checkbox" required>
+     <span data-i18n="consentText">
+      Confirmo que as informações prestadas são verdadeiras
+      e autorizo a sua análise.
+     </span>
+    </label>
+
+    <button class="submit" id="submitButton" type="submit"
+      data-i18n="submitButton">Enviar pedido</button>
+
+    <div id="formMessage" class="message" role="status"
+      aria-live="polite"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="ajudar">
+ <div class="container">
+  <div class="section-title">
+   <h2 data-i18n="donateTitle">Seja parte desta missão</h2>
+   <p data-i18n="donateText">
+    A solidariedade começa com a vontade de fazer a diferença.
+    Entre em contacto connosco para colaborar.
+   </p>
+   <a class="btn btn-green"
+      href="https://wa.me/244928584471"
+      target="_blank" rel="noopener">
+    WhatsApp
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contacto">
+ <div class="container">
+  <h2 data-i18n="contactTitle">Contacto</h2>
+  <p>CIS SOLIDÁRIA INTERNATIONAL</p>
+  <p>Gabela, Cuanza Sul, Angola</p>
+  <p>WhatsApp: +244 928 584 471</p>
+  <a class="btn btn-yellow"
+     href="https://wa.me/244928584471"
+     target="_blank" rel="noopener">
+   Falar connosco
+  </a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <p>© <span id="year"></span> CIS SOLIDÁRIA INTERNATIONAL.</p>
+ <p data-i18n="footerText">Solidariedade sem fronteiras. Juntos podemos transformar vidas.</p>
+ <p>Fundador: Joaquim Cisto P. Franklin</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+/* CONFIGURAÇÃO SUPABASE */
+const SUPABASE_URL = "https://vpyowfzinjivwdsvqxah.supabase.co";
+const SUPABASE_KEY = "sb_publishable_m9VB9IsTyVjIDQiagIF0Sg_gQ5iQ2Yk";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* IDIOMAS */
+const translations = {
+pt:{
+ heroTitle:"Solidariedade sem fronteiras",
+ heroText:"Juntos podemos transformar vidas. Uma iniciativa internacional que aproxima pessoas com necessidades legítimas de pessoas dispostas a ajudar.",
+ heroButton:"Pedir ajuda",helpButton:"Quero ajudar",
+ aboutTitle:"Quem Somos",
+ aboutText:"A CIS SOLIDÁRIA INTERNATIONAL é uma iniciativa de solidariedade com visão global, criada para aproximar pessoas, comunidades e organizações que precisam de apoio daqueles que desejam contribuir para transformar vidas.",
+ aboutText2:"A nossa sede inicial está localizada em Gabela, Cuanza Sul, Angola. A nossa visão é construir uma rede internacional de solidariedade, com transparência, dignidade e responsabilidade.",
+ missionTitle:"A Nossa Missão",missionIntro:"Trabalhamos para aproximar quem precisa de ajuda de quem pode ajudar.",
+ mission1:"Solidariedade",mission1Text:"Promover a união e a ajuda entre pessoas e comunidades.",
+ mission2:"Alcance internacional",mission2Text:"Construir uma rede de solidariedade sem fronteiras.",
+ mission3:"Transparência",mission3Text:"Analisar os pedidos com responsabilidade e respeito.",
+ campaignTitle:"Iniciativas solidárias",campaignText:"Queremos apoiar pessoas, famílias, comunidades e organizações com necessidades legítimas.",
+ c1:"Apoio às famílias",c1Text:"Apoio a famílias em situações de vulnerabilidade.",
+ c2:"Educação",c2Text:"Incentivar oportunidades de educação e aprendizagem.",
+ c3:"Necessidades essenciais",c3Text:"Dar visibilidade às necessidades essenciais das comunidades.",
+ c4:"Comunidades",c4Text:"Apoiar iniciativas comunitárias legítimas.",
+ formTitle:"Pedir ajuda",formIntro:"Preencha o formulário com informações verdadeiras. O envio não garante apoio financeiro ou material; cada pedido será sujeito a análise.",
+ nameLabel:"Nome completo",countryLabel:"País",cityLabel:"Cidade / Município",
+ categoryLabel:"Tipo de necessidade",amountLabel:"Valor estimado necessário (opcional)",
+ descriptionLabel:"Explique a sua necessidade",phoneLabel:"Telefone ou WhatsApp",
+ consentText:"Confirmo que as informações prestadas são verdadeiras e autorizo a sua análise.",
+ submitButton:"Enviar pedido",donateTitle:"Seja parte desta missão",
+ donateText:"A solidariedade começa com a vontade de fazer a diferença. Entre em contacto connosco para colaborar.",
+ contactTitle:"Contacto",footerText:"Solidariedade sem fronteiras. Juntos podemos transformar vidas.",
+ sending:"A enviar o seu pedido...",success:"Pedido enviado com sucesso! Obrigado por contactar a CIS SOLIDÁRIA INTERNATIONAL.",
+ error:"Não foi possível enviar o pedido. Verifique a ligação e tente novamente.",
+ invalid:"Verifique os campos e aceite a declaração de veracidade."
+},
+en:{
+ heroTitle:"Solidarity without borders",heroText:"Together we can transform lives. An international initiative connecting people with legitimate needs to those willing to help.",
+ heroButton:"Request help",helpButton:"I want to help",
+ aboutTitle:"Who We Are",aboutText:"CIS SOLIDÁRIA INTERNATIONAL is a global solidarity initiative connecting people, communities and organizations in need with those willing to make a difference.",
+ aboutText2:"Our initial headquarters are in Gabela, Cuanza Sul, Angola. Our vision is to build an international solidarity network based on transparency, dignity and responsibility.",
+ missionTitle:"Our Mission",missionIntro:"We connect those who need help with those who can provide it.",
+ mission1:"Solidarity",mission1Text:"Promote unity and mutual support.",
+ mission2:"International reach",mission2Text:"Build a borderless solidarity network.",
+ mission3:"Transparency",mission3Text:"Review requests responsibly and respectfully.",
+ campaignTitle:"Solidarity initiatives",campaignText:"We aim to support people, families, communities and organizations with legitimate needs.",
+ c1:"Family support",c1Text:"Support families in vulnerable situations.",
+ c2:"Education",c2Text:"Encourage educational opportunities.",
+ c3:"Essential needs",c3Text:"Highlight essential community needs.",
+ c4:"Communities",c4Text:"Support legitimate community initiatives.",
+ formTitle:"Request help",formIntro:"Complete the form with truthful information. Submission does not guarantee financial or material support; each request will be reviewed.",
+ nameLabel:"Full name",countryLabel:"Country",cityLabel:"City / Municipality",
+ categoryLabel:"Type of need",amountLabel:"Estimated amount needed (optional)",
+ descriptionLabel:"Explain your need",phoneLabel:"Phone or WhatsApp",
+ consentText:"I confirm that the information provided is true and authorize its review.",
+ submitButton:"Submit request",donateTitle:"Be part of this mission",
+ donateText:"Solidarity begins with the willingness to make a difference. Contact us to collaborate.",
+ contactTitle:"Contact",footerText:"Solidarity without borders. Together we can transform lives.",
+ sending:"Submitting your request...",success:"Request submitted successfully. Thank you for contacting CIS SOLIDÁRIA INTERNATIONAL.",
+ error:"Unable to submit your request. Check your connection and try again.",
+ invalid:"Please check the fields and confirm the declaration."
+},
+fr:{
+ heroTitle:"La solidarité sans frontières",heroText:"Ensemble, nous pouvons transformer des vies. Une initiative internationale qui rapproche les personnes ayant des besoins légitimes de celles qui souhaitent aider.",
+ heroButton:"Demander de l'aide",helpButton:"Je veux aider",
+ aboutTitle:"Qui sommes-nous",aboutText:"CIS SOLIDÁRIA INTERNATIONAL est une initiative de solidarité à vocation mondiale qui rapproche les personnes, les communautés et les organisations ayant besoin de soutien de celles qui souhaitent contribuer.",
+ aboutText2:"Notre siège initial se trouve à Gabela, Cuanza Sul, en Angola. Notre vision est de construire un réseau international de solidarité fondé sur la transparence, la dignité et la responsabilité.",
+ missionTitle:"Notre mission",missionIntro:"Rapprocher ceux qui ont besoin d'aide de ceux qui peuvent aider.",
+ mission1:"Solidarité",mission1Text:"Promouvoir l'union et l'entraide.",
+ mission2:"Portée internationale",mission2Text:"Construire un réseau de solidarité sans frontières.",
+ mission3:"Transparence",mission3Text:"Examiner les demandes avec responsabilité et respect.",
+ campaignTitle:"Initiatives solidaires",campaignText:"Nous souhaitons soutenir les personnes, les familles, les communautés et les organisations ayant des besoins légitimes.",
+ c1:"Soutien aux familles",c1Text:"Soutenir les familles en situation de vulnérabilité.",
+ c2:"Éducation",c2Text:"Encourager les possibilités d'éducation.",
+ c3:"Besoins essentiels",c3Text:"Mettre en évidence les besoins essentiels des communautés.",
+ c4:"Communautés",c4Text:"Soutenir les initiatives communautaires légitimes.",
+ formTitle:"Demander de l'aide",formIntro:"Remplissez le formulaire avec des informations exactes. L'envoi ne garantit aucune aide financière ou matérielle; chaque demande sera examinée.",
+ nameLabel:"Nom complet",countryLabel:"Pays",cityLabel:"Ville / Municipalité",
+ categoryLabel:"Type de besoin",amountLabel:"Montant estimé nécessaire (facultatif)",
+ descriptionLabel:"Expliquez votre besoin",phoneLabel:"Téléphone ou WhatsApp",
+ consentText:"Je confirme que les informations fournies sont exactes et j'autorise leur examen.",
+ submitButton:"Envoyer la demande",donateTitle:"Participez à cette mission",
+ donateText:"La solidarité commence par la volonté de faire la différence. Contactez-nous pour collaborer.",
+ contactTitle:"Contact",footerText:"La solidarité sans frontières. Ensemble, nous pouvons transformer des vies.",
+ sending:"Envoi de votre demande...",success:"Demande envoyée avec succès. Merci de contacter CIS SOLIDÁRIA INTERNATIONAL.",
+ error:"Impossible d'envoyer la demande. Vérifiez votre connexion et réessayez.",
+ invalid:"Vérifiez les champs et confirmez la déclaration."
+},
+es:{
+ heroTitle:"Solidaridad sin fronteras",heroText:"Juntos podemos transformar vidas. Una iniciativa internacional que conecta a personas con necesidades legítimas con quienes desean ayudar.",
+ heroButton:"Pedir ayuda",helpButton:"Quiero ayudar",
+ aboutTitle:"Quiénes somos",aboutText:"CIS SOLIDÁRIA INTERNATIONAL es una iniciativa de solidaridad con visión global, creada para acercar a personas, comunidades y organizaciones que necesitan apoyo a quienes desean contribuir.",
+ aboutText2:"Nuestra sede inicial está en Gabela, Cuanza Sul, Angola. Nuestra visión es construir una red internacional de solidaridad basada en la transparencia, la dignidad y la responsabilidad.",
+ missionTitle:"Nuestra misión",missionIntro:"Conectamos a quienes necesitan ayuda con quienes pueden ayudar.",
+ mission1:"Solidaridad",mission1Text:"Promover la unión y el apoyo mutuo.",
+ mission2:"Alcance internacional",mission2Text:"Construir una red de solidaridad sin fronteras.",
+ mission3:"Transparencia",mission3Text:"Analizar las solicitudes con responsabilidad y respeto.",
+ campaignTitle:"Iniciativas solidarias",campaignText:"Queremos apoyar a personas, familias, comunidades y organizaciones con necesidades legítimas.",
+ c1:"Apoyo a las familias",c1Text:"Apoyar a familias en situaciones vulnerables.",
+ c2:"Educación",c2Text:"Fomentar oportunidades educativas.",
+ c3:"Necesidades esenciales",c3Text:"Dar visibilidad a las necesidades esenciales de las comunidades.",
+ c4:"Comunidades",c4Text:"Apoyar iniciativas comunitarias legítimas.",
+ formTitle:"Pedir ayuda",formIntro:"Complete el formulario con información verdadera. El envío no garantiza apoyo financiero o material; cada solicitud será revisada.",
+ nameLabel:"Nombre completo",countryLabel:"País",cityLabel:"Ciudad / Municipio",
+ categoryLabel:"Tipo de necesidad",amountLabel:"Importe estimado necesario (opcional)",
+ descriptionLabel:"Explique su necesidad",phoneLabel:"Teléfono o WhatsApp",
+ consentText:"Confirmo que la información proporcionada es verdadera y autorizo su revisión.",
+ submitButton:"Enviar solicitud",donateTitle:"Sea parte de esta misión",
+ donateText:"La solidaridad comienza con la voluntad de marcar la diferencia. Contáctenos para colaborar.",
+ contactTitle:"Contacto",footerText:"Solidaridad sin fronteras. Juntos podemos transformar vidas.",
+ sending:"Enviando su solicitud...",success:"Solicitud enviada correctamente. Gracias por contactar con CIS SOLIDÁRIA INTERNATIONAL.",
+ error:"No se pudo enviar la solicitud. Compruebe su conexión e inténtelo de nuevo.",
+ invalid:"Revise los campos y confirme la declaración."
+}
+};
+
+let currentLanguage = "pt";
+
+function setLanguage(lang){
+ if(!translations[lang]) lang="pt";
+ currentLanguage=lang;
+ document.documentElement.lang=lang;
+
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.getAttribute("data-i18n");
+  if(translations[lang][key]){
+   el.textContent=translations[lang][key];
+  }
+ });
+}
+
+document.getElementById("language").addEventListener("change",e=>{
+ setLanguage(e.target.value);
+});
+
+/* ENVIO REAL PARA A TABELA help_requests */
+const form=document.getElementById("helpForm");
+const button=document.getElementById("submitButton");
+const message=document.getElementById("formMessage");
+
+form.addEventListener("submit",async function(event){
+ event.preventDefault();
+
+ if(!form.reportValidity()){
+  message.className="message error";
+  message.textContent=translations[currentLanguage].invalid;
+  message.style.display="block";
+  return;
+ }
+
+ if(!document.getElementById("consent").checked){
+  return;
+ }
+
+ if(!window.supabase){
+  message.className="message error";
+  message.textContent="Não foi possível carregar o serviço de envio. Atualize a página.";
+  message.style.display="block";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent=translations[currentLanguage].sending;
+ message.style.display="none";
+
+ const name=document.getElementById("fullName").value.trim();
+ const country=document.getElementById("country").value.trim();
+ const city=document.getElementById("city").value.trim();
+ const category=document.getElementById("category").value;
+ const description=document.getElementById("description").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const amount=document.getElementById("amount").value;
+
+ const record={
+  requester_name:name,
+  country:country,
+  city:city,
+  category:category,
+  title:category+" - "+city,
+  description:description,
+  contact_phone:phone,
+  amount_required:amount ? Number(amount) : 0,
+  currency:"AOA"
+ };
+
+ try{
+  const {error}=await client
+   .from("help_requests")
+   .insert([record]);
+
+  if(error) throw error;
+
+  message.className="message success";
+  message.textContent=translations[currentLanguage].success;
+  message.style.display="block";
+  form.reset();
+
+ }catch(error){
+  console.error("Erro Supabase:",error);
+  message.className="message error";
+  message.textContent=translations[currentLanguage].error+
+   " Detalhe: "+(error.message || "Erro desconhecido.");
+  message.style.display="block";
+ }finally{
+  button.disabled=false;
+  button.textContent=translations[currentLanguage].submitButton;
+ }
+});
+</script>
+
+</body>
+</html>
