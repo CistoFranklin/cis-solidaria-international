@@ -362,13 +362,23 @@ form.addEventListener("submit", async function(event){
 
  }catch(error){
 
-  console.error("Erro ao enviar:",error);
+  
+console.error("ERRO COMPLETO SUPABASE:", {
+  message: error.message,
+  code: error.code,
+  details: error.details,
+  hint: error.hint
+});
 
-  showMessage(
-   formMessage,
-   "Não foi possível enviar o pedido. " + error.message,
-   "error"
-  );
+showMessage(
+  formMessage,
+  "Erro: " + error.message +
+  " | Código: " + (error.code || "Não indicado") +
+  " | Detalhes: " + (error.details || "Não indicados") +
+  " | Orientação: " + (error.hint || "Não indicada"),
+  "error"
+);
+
 
  }finally{
 
