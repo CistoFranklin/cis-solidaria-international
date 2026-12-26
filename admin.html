@@ -12,129 +12,87 @@
 *{box-sizing:border-box}
 
 body{
- margin:0;
- background:#f1f5f9;
- color:#172b3a;
+ margin:0;background:#f1f5f9;color:#172b3a;
  font-family:Arial,sans-serif;
 }
 
-header{
- background:#123c35;
- color:white;
- padding:22px 17px;
-}
-
+header{background:#123c35;color:white;padding:22px 17px}
 header h2{margin:0;font-size:20px}
 header p{margin:7px 0 0;font-size:13px}
-
 main{max-width:1050px;margin:auto;padding:17px}
 
 .panel{
- background:white;
- padding:19px;
- border-radius:12px;
- margin-bottom:17px;
- box-shadow:0 2px 9px #0000000d;
+ background:white;padding:19px;border-radius:12px;
+ margin-bottom:17px;box-shadow:0 2px 9px #0000000d;
 }
 
 h3{margin-top:0}
 
 input,button{
- width:100%;
- padding:13px;
- margin:6px 0;
- border-radius:7px;
- font-size:15px;
+ width:100%;padding:13px;margin:6px 0;
+ border-radius:7px;font-size:15px;
 }
 
-input{
- border:1px solid #cbd5e1;
- background:white;
-}
+input{border:1px solid #cbd5e1;background:white}
 
 button{
- border:0;
- background:#147d58;
- color:white;
- font-weight:bold;
- cursor:pointer;
+ border:0;background:#147d58;color:white;
+ font-weight:bold;cursor:pointer;
 }
 
 button:disabled{opacity:.5;cursor:not-allowed}
-
 .logout,.reject{background:#a83232}
 
-.stats{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
-}
-
-.stat{
- background:#e8f3ee;
- padding:15px;
- border-radius:9px;
-}
-
-.stat strong{
- display:block;
- font-size:26px;
- color:#147d58;
-}
-
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#e8f3ee;padding:15px;border-radius:9px}
+.stat strong{display:block;font-size:26px;color:#147d58}
 .stat span{font-size:12px}
 
 .filters{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:8px;
- margin:12px 0;
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:8px;margin:12px 0;
 }
 
 .filter-btn{
- background:#e2e8f0;
- color:#263746;
- border:2px solid transparent;
- margin:0;
- min-height:48px;
+ background:#e2e8f0;color:#263746;
+ border:2px solid transparent;margin:0;min-height:48px;
 }
 
 .filter-btn.active{
- background:#123c35;
- color:white;
- border-color:#147d58;
+ background:#123c35;color:white;border-color:#147d58;
 }
 
 .request{
- border:1px solid #e2e8f0;
- padding:15px;
- border-radius:9px;
- margin:12px 0;
- background:white;
+ border:1px solid #e2e8f0;padding:15px;
+ border-radius:9px;margin:12px 0;background:white;
 }
 
 .request h4{color:#147d58;margin:0 0 12px}
-
-.request p{
- font-size:14px;
- line-height:1.5;
- overflow-wrap:anywhere;
-}
+.request p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 
 .actions{display:flex;gap:9px}
 .actions button{flex:1}
 
 .status{
- display:inline-block;
- padding:5px 9px;
- border-radius:20px;
- font-size:12px;
- background:#eee;
+ display:inline-block;padding:5px 9px;
+ border-radius:20px;font-size:12px;background:#eee;
 }
 
 .pending{background:#fff0c2;color:#795600}
 .approved{background:#d8f5e4;color:#12633b}
 .rejected{background:#fee2e2;color:#991b1b}
+
+.history{
+ background:#f1f5f9;border-radius:8px;
+ padding:12px;margin-top:12px;
+}
+
+.history h5{margin:0 0 9px;color:#123c35}
+.history-item{
+ border-bottom:1px solid #dbe3ea;
+ padding:9px 0;font-size:13px;line-height:1.5;
+}
+.history-item:last-child{border-bottom:0}
 
 .hidden{display:none!important}
 .message{font-size:14px;line-height:1.5}
@@ -171,9 +129,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <input id="password" type="password"
  placeholder="Palavra-passe" required>
 
-<button id="loginButton" type="submit">
-Iniciar sessão
-</button>
+<button id="loginButton" type="submit">Iniciar sessão</button>
 </form>
 
 <div id="loginMessage" class="message"></div>
@@ -185,45 +141,22 @@ Iniciar sessão
 <h3>Bem-vindo à administração!</h3>
 <p class="muted">Gestão dos pedidos de solidariedade.</p>
 
-<button id="refreshButton" type="button">
-Atualizar pedidos
-</button>
-
-<button id="logoutButton" class="logout" type="button">
-Terminar sessão
-</button>
+<button id="refreshButton" type="button">Atualizar pedidos</button>
+<button id="logoutButton" class="logout" type="button">Terminar sessão</button>
 </div>
 
 <div class="panel">
 <h3>Resumo geral</h3>
 
 <div class="stats">
-
-<div class="stat">
-<strong id="total">0</strong>
-<span>Total de pedidos</span>
-</div>
-
-<div class="stat">
-<strong id="pending">0</strong>
-<span>Pendentes</span>
-</div>
-
-<div class="stat">
-<strong id="approved">0</strong>
-<span>Aprovados</span>
-</div>
-
-<div class="stat">
-<strong id="rejected">0</strong>
-<span>Rejeitados</span>
-</div>
-
+<div class="stat"><strong id="total">0</strong><span>Total de pedidos</span></div>
+<div class="stat"><strong id="pending">0</strong><span>Pendentes</span></div>
+<div class="stat"><strong id="approved">0</strong><span>Aprovados</span></div>
+<div class="stat"><strong id="rejected">0</strong><span>Rejeitados</span></div>
 </div>
 </div>
 
 <div class="panel">
-
 <h3>Consultar pedidos</h3>
 
 <input id="search" type="search"
@@ -232,33 +165,23 @@ Terminar sessão
 <p><b>Filtrar pedidos por estado:</b></p>
 
 <div class="filters">
-
 <button type="button" class="filter-btn active"
- data-filter="all" aria-pressed="true">
-Todos os estados
-</button>
+ data-filter="all" aria-pressed="true">Todos os estados</button>
 
 <button type="button" class="filter-btn"
- data-filter="pending" aria-pressed="false">
-Pendentes
-</button>
+ data-filter="pending" aria-pressed="false">Pendentes</button>
 
 <button type="button" class="filter-btn"
- data-filter="approved" aria-pressed="false">
-Aprovados
-</button>
+ data-filter="approved" aria-pressed="false">Aprovados</button>
 
 <button type="button" class="filter-btn"
- data-filter="rejected" aria-pressed="false">
-Rejeitados
-</button>
-
+ data-filter="rejected" aria-pressed="false">Rejeitados</button>
 </div>
 
 <div id="requestCount" class="muted"></div>
 <div id="requests">A carregar pedidos...</div>
-
 </div>
+
 </section>
 </main>
 
@@ -284,6 +207,7 @@ const db = window.supabase.createClient(
 const $ = id => document.getElementById(id);
 
 let allRequests = [];
+let allDecisions = [];
 let busy = false;
 let currentFilter = 'all';
 
@@ -330,10 +254,9 @@ async function checkSession(){
 async function login(event){
 
  event.preventDefault();
-
  if(busy)return;
- busy=true;
 
+ busy=true;
  const button=$('loginButton');
  button.disabled=true;
  button.textContent='A verificar...';
@@ -375,11 +298,24 @@ async function loadRequests(){
 
  if(error){
   $('requests').textContent=
-   'Erro ao carregar: '+error.message;
+   'Erro ao carregar pedidos: '+error.message;
   return;
  }
 
  allRequests=data||[];
+
+ // Carregar histórico de decisões
+ const {data:decisions,error:historyError}=await db
+  .from('help_request_decisions')
+  .select('help_request_id,decision,reason,created_at')
+  .order('created_at',{ascending:false});
+
+ if(historyError){
+  allDecisions=[];
+  console.error('Erro ao carregar histórico:',historyError.message);
+ }else{
+  allDecisions=decisions||[];
+ }
 
  $('total').textContent=allRequests.length;
 
@@ -402,12 +338,8 @@ function renderRequests(){
  const filtered=allRequests.filter(r=>{
 
   const searchable=[
-   r.title,
-   r.requester_name,
-   r.city,
-   r.country,
-   r.category,
-   r.description
+   r.title,r.requester_name,r.city,r.country,
+   r.category,r.description
   ].join(' ').toLowerCase();
 
   return searchable.includes(term) &&
@@ -442,6 +374,31 @@ function renderRequests(){
    ?'Não indicado'
    :Number(r.amount_required).toLocaleString('pt-PT');
 
+  const decisions=allDecisions.filter(
+   d=>d.help_request_id===r.id
+  );
+
+  const historyHtml=decisions.length
+   ?decisions.map(d=>{
+
+     const decisionLabel=d.decision==='approved'
+      ?'Aprovado':'Rejeitado';
+
+     const decisionDate=d.created_at
+      ?new Date(d.created_at).toLocaleString('pt-PT')
+      :'Data não disponível';
+
+     return `
+      <div class="history-item">
+       <b>${safe(decisionLabel)}</b>
+       <br>
+       <span class="muted">${safe(decisionDate)}</span>
+       ${d.reason?`<p><b>Justificação:</b> ${safe(d.reason)}</p>`:''}
+      </div>
+     `;
+    }).join('')
+   :'<p class="muted">Ainda não existem decisões registadas.</p>';
+
   return `
    <article class="request">
 
@@ -452,22 +409,16 @@ function renderRequests(){
     <p><b>País:</b> ${safe(r.country)}</p>
     <p><b>Cidade:</b> ${safe(r.city)}</p>
     <p><b>Contacto:</b> ${safe(r.contact_phone)}</p>
-
-    <p><b>Valor solicitado:</b>
-    ${safe(amount)} ${safe(r.currency)}</p>
-
+    <p><b>Valor solicitado:</b> ${safe(amount)} ${safe(r.currency)}</p>
     <p><b>Descrição:</b> ${safe(r.description)}</p>
 
     <p><b>Estado:</b>
-    <span class="status ${safe(status)}">
-    ${safe(statusLabel)}
-    </span></p>
+    <span class="status ${safe(status)}">${safe(statusLabel)}</span></p>
 
     <p class="muted">Recebido: ${safe(date)}</p>
 
     ${status==='pending'?`
      <div class="actions">
-
       <button type="button"
        data-id="${safe(r.id)}"
        data-status="approved">
@@ -479,9 +430,13 @@ function renderRequests(){
        data-status="rejected">
        Rejeitar pedido
       </button>
-
      </div>
     `:''}
+
+    <div class="history">
+     <h5>Histórico de decisões (${decisions.length})</h5>
+     ${historyHtml}
+    </div>
 
    </article>
   `;
@@ -494,12 +449,9 @@ function setFilter(filter){
  currentFilter=filter;
 
  document.querySelectorAll('.filter-btn').forEach(button=>{
-
   const active=button.dataset.filter===filter;
-
   button.classList.toggle('active',active);
   button.setAttribute('aria-pressed',String(active));
-
  });
 
  renderRequests();
@@ -514,6 +466,24 @@ async function changeStatus(id,status){
   return;
  }
 
+ let reason=null;
+
+ if(status==='rejected'){
+
+  reason=window.prompt(
+   'Indica a justificação para rejeitar este pedido:'
+  );
+
+  if(reason===null)return;
+
+  reason=reason.trim();
+
+  if(!reason){
+   alert('A justificação é obrigatória para rejeitar um pedido.');
+   return;
+  }
+ }
+
  const action=status==='approved'?'aprovar':'rejeitar';
 
  if(!confirm('Confirmas que pretendes '+action+' este pedido?')){
@@ -523,30 +493,41 @@ async function changeStatus(id,status){
  busy=true;
  $('requests').style.opacity='.5';
 
- const {data,error}=await db.rpc(
-  'admin_update_request_status',
-  {
-   p_request_id:id,
-   p_new_status:status
+ try{
+
+  const {data,error}=await db.rpc(
+   'admin_update_request_status',
+   {
+    p_request_id:id,
+    p_new_status:status,
+    p_reason:reason
+   }
+  );
+
+  if(error){
+   alert('Não foi possível atualizar o pedido: '+error.message);
+   return;
   }
- );
 
- busy=false;
- $('requests').style.opacity='1';
+  if(!data || data.success!==true){
+   alert('Não foi possível confirmar a atualização.');
+   return;
+  }
 
- if(error){
-  alert('Não foi possível atualizar o pedido: '+error.message);
-  return;
+  alert(
+   status==='approved'
+    ?'Pedido aprovado e decisão registada com sucesso!'
+    :'Pedido rejeitado e justificação registada com sucesso!'
+  );
+
+  await loadRequests();
+
+ }catch(error){
+  alert('Ocorreu um erro: '+error.message);
+ }finally{
+  busy=false;
+  $('requests').style.opacity='1';
  }
-
- if(!data || data.success!==true){
-  alert('Não foi possível confirmar a atualização.');
-  return;
- }
-
- alert('Estado do pedido atualizado com sucesso!');
-
- await loadRequests();
 }
 
 async function logout(){
@@ -558,40 +539,31 @@ async function logout(){
 }
 
 $('loginForm').addEventListener('submit',login);
-
 $('refreshButton').addEventListener('click',loadRequests);
-
 $('logoutButton').addEventListener('click',logout);
-
 $('search').addEventListener('input',renderRequests);
 
 document.querySelectorAll('.filter-btn').forEach(button=>{
-
  button.addEventListener('click',()=>{
   setFilter(button.dataset.filter);
  });
-
 });
 
 $('requests').addEventListener('click',event=>{
 
  const button=event.target.closest('button[data-id]');
-
  if(!button)return;
 
  changeStatus(
   button.dataset.id,
   button.dataset.status
  );
-
 });
 
 db.auth.onAuthStateChange((event,session)=>{
-
  if(event==='SIGNED_OUT'){
   showLogin();
  }
-
 });
 
 checkSession();
