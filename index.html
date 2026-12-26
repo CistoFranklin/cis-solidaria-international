@@ -3,328 +3,182 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administração | CIS SOLIDÁRIA INTERNATIONAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CIS SOLIDÁRIA INTERNATIONAL — Solidariedade sem fronteiras. Juntos podemos transformar vidas.">
+<meta name="theme-color" content="#102b46">
+<title>CIS SOLIDÁRIA INTERNATIONAL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5f9;color:#10243d;font-family:Arial,sans-serif}
-header{background:#10243d;color:white;padding:22px;text-align:center}
-header h2{margin:0;color:#f2c94c}
-.container{max-width:1100px;margin:25px auto;padding:15px}
-.box{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 15px #0001}
-input,button,select{padding:12px;border-radius:6px;font-size:15px}
-input{width:100%;border:1px solid #ccd5df;margin:8px 0}
-button{border:0;background:#174a8b;color:white;cursor:pointer;font-weight:bold}
-button:disabled{opacity:.5}
-.green{background:#218c55}
-.red{background:#c0392b}
-.yellow{background:#dba900;color:#10243d}
-.hidden{display:none}
-.card{border:1px solid #ddd;padding:18px;border-radius:9px;margin:14px 0}
-.card h3{margin-top:0;color:#174a8b}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.actions button{flex:1}
-.status{font-weight:bold}
-small{color:#667}
-#message{padding:12px;margin-top:12px;border-radius:6px}
-.error{background:#fde9e9;color:#a22}
-.success{background:#e4f6eb;color:#176b3c}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-@media(max-width:600px){.container{padding:10px}.box{padding:15px}}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#243447;line-height:1.6}
+header{background:#102b46;color:white;text-align:center;padding:35px 15px}
+.logo{font-size:30px;font-weight:bold;letter-spacing:2px;color:#e6bd65}
+header h1{font-size:23px;margin:5px}
+header p{margin:8px 0;color:#e5edf5}
+nav{background:#173c5c;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+main{max-width:850px;margin:30px auto;padding:0 15px}
+section{background:white;padding:25px;margin-bottom:22px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
+h2{color:#173c5c}
+.intro{text-align:center}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 16px;border:1px solid #ccd5df;border-radius:7px;font-size:15px}
+label{font-weight:bold}
+button{background:#173c5c;color:white;border:0;padding:14px 22px;border-radius:7px;font-size:16px;cursor:pointer;width:100%}
+button:disabled{opacity:.6;cursor:wait}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:normal;margin:12px 0}
+.consent input{width:auto;margin-top:6px}
+#message{margin-top:15px;padding:12px;border-radius:7px;display:none}
+.success{background:#e5f7e9;color:#17632b}
+.error{background:#fde8e8;color:#a51f1f}
+footer{text-align:center;background:#102b46;color:white;padding:25px 12px;font-size:14px}
+.small{font-size:13px;color:#667788}
 </style>
 </head>
 <body>
 
 <header>
-<h2>CIS SOLIDÁRIA INTERNATIONAL</h2>
-<p>Painel de Administração</p>
+<div class="logo">CIS</div>
+<h1>CIS SOLIDÁRIA INTERNATIONAL</h1>
+<p>Solidariedade sem fronteiras. Juntos podemos transformar vidas.</p>
 </header>
 
-<div class="container">
+<nav>
+<a href="#sobre">Sobre</a>
+<a href="#missao">Missão</a>
+<a href="#ajuda">Pedir ajuda</a>
+</nav>
 
-<div class="box" id="loginBox">
-<h2>Acesso administrativo</h2>
-<p>Entre com a conta autorizada no Supabase.</p>
+<main>
+<section class="intro" id="sobre">
+<h2>Uma rede de solidariedade sem fronteiras</h2>
+<p>A CIS SOLIDÁRIA INTERNATIONAL é uma iniciativa dedicada a aproximar pessoas e organizações que precisam de ajuda de pessoas dispostas a contribuir.</p>
+<p>Acreditamos que a solidariedade não tem fronteiras e que cada gesto pode transformar uma vida.</p>
+</section>
 
-<form id="loginForm">
-<label>Email</label>
-<input type="email" id="email" required>
+<section id="missao">
+<h2>A nossa missão</h2>
+<p>Dar visibilidade às necessidades legítimas de pessoas e organizações, promovendo transparência, responsabilidade e ligação direta entre beneficiários e doadores.</p>
+<p>Os pedidos submetidos serão analisados. O envio de um pedido não garante a atribuição de apoio.</p>
+</section>
 
-<label>Palavra-passe</label>
-<input type="password" id="password" required>
+<section id="ajuda">
+<h2>Pedir ajuda</h2>
+<p>Preencha o formulário com informações verdadeiras. O envio não garante apoio financeiro ou material; cada pedido será sujeito a análise.</p>
 
-<button type="submit" id="loginButton">Entrar</button>
-</form>
-<div id="loginMessage"></div>
-</div>
+<form id="helpForm">
+<label for="full_name">Nome completo</label>
+<input id="full_name" name="full_name" required maxlength="150" placeholder="O seu nome completo">
 
-<div id="dashboard" class="hidden">
+<label for="country">País</label>
+<input id="country" name="country" required maxlength="100" placeholder="Ex.: Angola">
 
-<div class="box">
-<div class="top">
-<div>
-<h2>Gestão de pedidos</h2>
-<p>Pedidos recebidos pela CIS SOLIDÁRIA.</p>
-</div>
-<button id="logoutButton" class="red">Terminar sessão</button>
-</div>
+<label for="city">Cidade / Município</label>
+<input id="city" name="city" required maxlength="120" placeholder="Ex.: Gabela">
 
-<div class="top">
-<h3>Pedidos recebidos: <span id="total">0</span></h3>
-<button id="refreshButton">Atualizar pedidos</button>
-</div>
-
-<label>Filtrar pedidos</label>
-<select id="filter">
-<option value="all">Todos os pedidos</option>
-<option value="pending">Pendentes</option>
-<option value="approved">Aprovados</option>
-<option value="rejected">Rejeitados</option>
+<label for="need_type">Tipo de necessidade</label>
+<select id="need_type" name="need_type" required>
+<option value="">Selecione</option>
+<option value="Alimentação">Alimentação</option>
+<option value="Saúde">Saúde</option>
+<option value="Educação">Educação</option>
+<option value="Habitação">Habitação</option>
+<option value="Vestuário">Vestuário</option>
+<option value="Apoio financeiro">Apoio financeiro</option>
+<option value="Apoio a organização">Apoio a organização</option>
+<option value="Outra necessidade">Outra necessidade</option>
 </select>
 
-<div id="requestList"></div>
-<div id="dashboardMessage"></div>
-</div>
-</div>
+<label for="description">Explique a sua necessidade</label>
+<textarea id="description" name="description" rows="5" required maxlength="5000" placeholder="Descreva a situação e o tipo de ajuda de que necessita"></textarea>
 
-</div>
+<label for="phone">Telefone ou WhatsApp</label>
+<input id="phone" name="phone" required maxlength="40" placeholder="Ex.: +244 9XX XXX XXX">
+
+<label class="consent">
+<input type="checkbox" id="consent" required>
+<span>Confirmo que as informações prestadas são verdadeiras e autorizo a sua análise.</span>
+</label>
+
+<button type="submit" id="submitBtn">Enviar pedido de ajuda</button>
+<div id="message" role="status" aria-live="polite"></div>
+</form>
+</section>
+
+<section>
+<h2>Transparência e responsabilidade</h2>
+<p>Todos os pedidos recebidos serão sujeitos a análise. A CIS SOLIDÁRIA INTERNATIONAL pretende promover a ligação direta entre quem necessita de apoio e quem deseja ajudar.</p>
+<p class="small">Sede inicial: Gabela, Cuanza Sul, Angola.</p>
+</section>
+
+<section>
+<h2>Fundador</h2>
+<p><strong>Joaquim Cisto P. Franklin</strong></p>
+<p>Fundador da CIS SOLIDÁRIA INTERNATIONAL.</p>
+</section>
+</main>
+
+<footer>
+<strong>CIS SOLIDÁRIA INTERNATIONAL</strong>
+<p>Solidariedade sem fronteiras.</p>
+<p>© 2026 CIS SOLIDÁRIA INTERNATIONAL. Todos os direitos reservados.</p>
+</footer>
 
 <script>
-"use strict";
+const SUPABASE_URL = "https://vpyowfzinjivwdsvqxah.supabase.co";
+const SUPABASE_KEY = "sb_publishable_m9VB9IsTyVjIDQiagIF0Sg_gQ5iQ2Yk";
 
-const SUPABASE_URL =
-"https://vpyowfzinjivwdsvqxah.supabase.co";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const SUPABASE_KEY =
-"sb_publishable_m9VB9IsTyVjIDQiagIF0Sg_gQ5iQ2Yk";
+const form = document.getElementById("helpForm");
+const button = document.getElementById("submitBtn");
+const message = document.getElementById("message");
 
-const client = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-const loginBox = document.getElementById("loginBox");
-const dashboard = document.getElementById("dashboard");
-const loginForm = document.getElementById("loginForm");
-const loginMessage = document.getElementById("loginMessage");
-const dashboardMessage = document.getElementById("dashboardMessage");
-const requestList = document.getElementById("requestList");
+  if (!document.getElementById("consent").checked) {
+    showMessage("É necessário confirmar a veracidade das informações.", false);
+    return;
+  }
 
-let requests = [];
+  button.disabled = true;
+  button.textContent = "A enviar...";
+  message.style.display = "none";
 
-function showMessage(element,text,type){
- element.className=type;
- element.textContent=text;
-}
+  const requestData = {
+    full_name: document.getElementById("full_name").value.trim(),
+    country: document.getElementById("country").value.trim(),
+    city: document.getElementById("city").value.trim(),
+    need_type: document.getElementById("need_type").value,
+    description: document.getElementById("description").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    consent: true
+  };
 
-function showDashboard(){
- loginBox.classList.add("hidden");
- dashboard.classList.remove("hidden");
- loadRequests();
-}
+  try {
+    const { data, error } = await db
+      .from("help_requests")
+      .insert([requestData]);
 
-function showLogin(){
- dashboard.classList.add("hidden");
- loginBox.classList.remove("hidden");
-}
+    if (error) throw error;
 
-async function checkSession(){
- const {data,error}=await client.auth.getSession();
+    showMessage("Pedido enviado com sucesso! Obrigado por contactar a CIS SOLIDÁRIA INTERNATIONAL.", true);
+    form.reset();
 
- if(error){
- showMessage(loginMessage,error.message,"error");
- return;
- }
-
- if(data.session){
- showDashboard();
- }else{
- showLogin();
- }
-}
-
-loginForm.addEventListener("submit",async function(e){
- e.preventDefault();
-
- const button=document.getElementById("loginButton");
- button.disabled=true;
- button.textContent="A entrar...";
-
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- try{
- const {data,error}=await client.auth.signInWithPassword({
- email,password
- });
-
- if(error) throw error;
-
- if(!data.session) throw new Error("Sessão não iniciada.");
-
- showDashboard();
-
- }catch(error){
- showMessage(loginMessage,
- "Falha no acesso: "+error.message,"error");
- }finally{
- button.disabled=false;
- button.textContent="Entrar";
- }
+  } catch (error) {
+    console.error("Erro Supabase:", error);
+    showMessage("Não foi possível enviar o pedido. Verifique a ligação e tente novamente. Detalhe: " + error.message, false);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Enviar pedido de ajuda";
+  }
 });
 
-async function loadRequests(){
-
- requestList.textContent="A carregar pedidos...";
- dashboardMessage.textContent="";
-
- try{
- const {data,error}=await client
- .from("help_requests")
- .select("*")
- .order("created_at",{ascending:false});
-
- if(error) throw error;
-
- requests=data||[];
- document.getElementById("total").textContent=requests.length;
-
- renderRequests();
-
- }catch(error){
- requestList.textContent="";
- showMessage(dashboardMessage,
- "Erro ao consultar pedidos: "+error.message,"error");
- }
+function showMessage(text, success) {
+  message.textContent = text;
+  message.className = success ? "success" : "error";
+  message.style.display = "block";
 }
-
-function makeElement(tag,text,className){
- const el=document.createElement(tag);
- el.textContent=text||"";
- if(className) el.className=className;
- return el;
-}
-
-function renderRequests(){
-
- requestList.textContent="";
-
- const filter=document.getElementById("filter").value;
-
- const filtered=requests.filter(item=>{
- const status=item.status||"pending";
- return filter==="all"||status===filter;
- });
-
- if(filtered.length===0){
- requestList.appendChild(
- makeElement("p","Não existem pedidos nesta categoria.")
- );
- return;
- }
-
- filtered.forEach(item=>{
-
- const card=makeElement("div","","card");
-
- card.appendChild(makeElement("h3",
- item.requester_name||"Sem nome"));
-
- card.appendChild(makeElement("p",
- "País: "+(item.country||"Não indicado")));
-
- card.appendChild(makeElement("p",
- "Cidade: "+(item.city||"Não indicada")));
-
- card.appendChild(makeElement("p",
- "Categoria: "+(item.category||"Não indicada")));
-
- card.appendChild(makeElement("p",
- "Valor solicitado: "+
- (item.amount_required??0)+" "+
- (item.currency||"AOA")));
-
- card.appendChild(makeElement("p",
- "Telefone: "+(item.contact_phone||"Não indicado")));
-
- card.appendChild(makeElement("p",
- "Descrição: "+(item.description||"")));
-
- card.appendChild(makeElement("p",
- "Estado: "+(item.status||"pending"),
- "status"));
-
- card.appendChild(makeElement("small",
- "Recebido: "+(item.created_at?
- new Date(item.created_at).toLocaleString("pt-PT"):
- "Data não disponível")));
-
- const actions=makeElement("div","","actions");
-
- const approve=makeElement("button","Aprovar","green");
- approve.addEventListener("click",()=>updateStatus(item.id,"approved"));
-
- const reject=makeElement("button","Rejeitar","red");
- reject.addEventListener("click",()=>updateStatus(item.id,"rejected"));
-
- const pending=makeElement("button","Pendente","yellow");
- pending.addEventListener("click",()=>updateStatus(item.id,"pending"));
-
- actions.append(approve,reject,pending);
- card.appendChild(actions);
-
- requestList.appendChild(card);
- });
-}
-
-async function updateStatus(id,status){
-
- if(!confirm("Deseja alterar o estado deste pedido?"))return;
-
- try{
- const {error}=await client
- .from("help_requests")
- .update({status:status})
- .eq("id",id);
-
- if(error)throw error;
-
- showMessage(dashboardMessage,
- "Estado atualizado com sucesso.","success");
-
- await loadRequests();
-
- }catch(error){
- showMessage(dashboardMessage,
- "Não foi possível atualizar: "+error.message,"error");
- }
-}
-
-document.getElementById("filter").addEventListener(
- "change",renderRequests
-);
-
-document.getElementById("refreshButton").addEventListener(
- "click",loadRequests
-);
-
-document.getElementById("logoutButton").addEventListener(
- "click",async function(){
-
- const {error}=await client.auth.signOut();
-
- if(error){
- showMessage(dashboardMessage,error.message,"error");
- return;
- }
-
- showLogin();
- }
-);
-
-checkSession();
-
 </script>
 </body>
 </html>
