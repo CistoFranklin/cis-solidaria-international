@@ -3,68 +3,105 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Administração | CIS SOLIDÁRIA INTERNATIONAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c35">
+<title>Painel Administrativo | CIS SOLIDÁRIA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172b3a}
-header{background:#123c35;color:white;padding:22px 16px}
+body{
+ margin:0;background:#f1f5f9;color:#172b3a;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#123c35;color:white;padding:22px 17px
+}
 header h2{margin:0;font-size:20px}
 header p{margin:7px 0 0;font-size:13px}
-main{max-width:1050px;margin:auto;padding:18px}
-.panel{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 9px #0000000d}
+main{max-width:1050px;margin:auto;padding:17px}
+.panel{
+ background:white;padding:19px;border-radius:12px;
+ margin-bottom:17px;box-shadow:0 2px 9px #0000000d
+}
 h3{margin-top:0}
-input,button{width:100%;padding:13px;margin:7px 0;border-radius:7px;font-size:15px}
-input{border:1px solid #cbd5e1}
-button{border:0;background:#147d58;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.logout{background:#a83232}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+input,select,button{
+ width:100%;padding:13px;margin:6px 0;
+ border-radius:7px;font-size:15px
+}
+input,select{border:1px solid #cbd5e1;background:white}
+button{
+ border:0;background:#147d58;color:white;
+ font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.logout,.reject{background:#a83232}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px
+}
 .stat{background:#e8f3ee;padding:15px;border-radius:9px}
-.stat strong{display:block;font-size:25px;color:#147d58}
+.stat strong{
+ display:block;font-size:26px;color:#147d58
+}
 .stat span{font-size:12px}
-.request{border:1px solid #e2e8f0;padding:15px;border-radius:9px;margin:12px 0}
-.request h4{margin:0 0 10px;color:#147d58}
+.request{
+ border:1px solid #e2e8f0;padding:15px;
+ border-radius:9px;margin:12px 0
+}
+.request h4{color:#147d58;margin:0 0 12px}
 .request p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-.actions{display:flex;gap:8px}
+.actions{display:flex;gap:9px}
 .actions button{flex:1}
-.reject{background:#a83232}
-small{color:#64748b}
-#message{padding:10px;font-size:14px}
-.hidden{display:none}
-@media(max-width:500px){
-.stats{grid-template-columns:1fr}
-.actions{flex-direction:column}
+.status{
+ display:inline-block;padding:5px 9px;
+ border-radius:20px;font-size:12px;background:#eee
+}
+.pending{background:#fff0c2;color:#795600}
+.approved{background:#d8f5e4;color:#12633b}
+.rejected{background:#fee2e2;color:#991b1b}
+.hidden{display:none!important}
+.message{font-size:14px;line-height:1.5}
+.muted{color:#64748b;font-size:13px}
+.empty{text-align:center;padding:25px;color:#64748b}
+@media(max-width:550px){
+ .stats{grid-template-columns:1fr}
+ .actions{flex-direction:column}
+ main{padding:12px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <h2>CIS SOLIDÁRIA INTERNATIONAL</h2>
-<p>Painel de Administração</p>
+<p>Solidariedade sem fronteiras. Juntos podemos transformar vidas.</p>
 </header>
 
 <main>
 
 <section id="login" class="panel">
-<h3>Entrar na administração</h3>
-<p>Área reservada ao administrador autorizado.</p>
+<h3>Área administrativa</h3>
+<p>Entra com a tua conta de administrador.</p>
 <form id="loginForm">
-<input id="email" type="email" placeholder="E-mail do administrador" required>
-<input id="password" type="password" placeholder="Palavra-passe" required>
-<button type="submit">Iniciar sessão</button>
+<input id="email" type="email"
+ placeholder="E-mail do administrador" required>
+<input id="password" type="password"
+ placeholder="Palavra-passe" required>
+<button id="loginButton" type="submit">Iniciar sessão</button>
 </form>
-<div id="loginMessage"></div>
+<div id="loginMessage" class="message"></div>
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="panel">
 <h3>Bem-vindo à administração!</h3>
-<p>Gestão dos pedidos de solidariedade.</p>
-<button onclick="loadRequests()">Atualizar pedidos</button>
-<button class="logout" onclick="logout()">Terminar sessão</button>
+<p class="muted">Gestão dos pedidos de solidariedade.</p>
+<button id="refreshButton" type="button">Atualizar pedidos</button>
+<button id="logoutButton" class="logout" type="button">
+Terminar sessão
+</button>
 </div>
 
 <div class="panel">
@@ -86,14 +123,30 @@ small{color:#64748b}
 </div>
 
 <div class="panel">
-<h3>Pedidos de ajuda recebidos</h3>
+<h3>Consultar pedidos</h3>
+<input id="search" type="search"
+ placeholder="Pesquisar beneficiário, cidade ou categoria...">
+
+<select id="statusFilter">
+<option value="all">Todos os estados</option>
+<option value="pending">Pendentes</option>
+<option value="approved">Aprovados</option>
+<option value="rejected">Rejeitados</option>
+</select>
+
+<div id="requestCount" class="muted"></div>
 <div id="requests">A carregar pedidos...</div>
 </div>
+
 </section>
 
 </main>
 
 <script>
+(function(){
+
+'use strict';
+
 const SUPABASE_URL =
 'https://vpyowfzinjivwdsvqxah.supabase.co';
 
@@ -104,165 +157,263 @@ const ADMIN_ID =
 '0ea9dbff-9075-4258-9ed1-52ed2dd729e8';
 
 const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
 
-const loginBox = document.getElementById('login');
-const dashboard = document.getElementById('dashboard');
+const $ = id => document.getElementById(id);
 
-function safe(value) {
-return String(value ?? '').replace(/[&<>"']/g, c => ({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
+let allRequests = [];
+let busy = false;
+
+function safe(value){
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[c]);
 }
 
-async function checkSession() {
-const {data:{session}} = await db.auth.getSession();
-
-if (!session) {
-loginBox.classList.remove('hidden');
-dashboard.classList.add('hidden');
-return;
+function showLogin(message=''){
+ $('login').classList.remove('hidden');
+ $('dashboard').classList.add('hidden');
+ $('loginMessage').textContent = message;
 }
 
-if (session.user.id !== ADMIN_ID) {
-await db.auth.signOut();
-loginBox.classList.remove('hidden');
-dashboard.classList.add('hidden');
-document.getElementById('loginMessage').textContent =
-'Conta sem autorização administrativa.';
-return;
+function showDashboard(){
+ $('login').classList.add('hidden');
+ $('dashboard').classList.remove('hidden');
 }
 
-loginBox.classList.add('hidden');
-dashboard.classList.remove('hidden');
-loadRequests();
+async function checkSession(){
+ const {data,error} = await db.auth.getSession();
+
+ if(error || !data.session){
+  showLogin();
+  return;
+ }
+
+ if(data.session.user.id !== ADMIN_ID){
+  await db.auth.signOut();
+  showLogin('Esta conta não tem autorização administrativa.');
+  return;
+ }
+
+ showDashboard();
+ await loadRequests();
 }
 
-document.getElementById('loginForm')
-.addEventListener('submit', async function(e) {
-e.preventDefault();
+async function login(event){
+ event.preventDefault();
 
-const email = document.getElementById('email').value;
-const password = document.getElementById('password').value;
-const message = document.getElementById('loginMessage');
+ if(busy)return;
+ busy=true;
 
-message.textContent = 'A verificar acesso...';
+ const button=$('loginButton');
+ button.disabled=true;
+ button.textContent='A verificar...';
 
-const {data,error} = await db.auth.signInWithPassword({
-email,
-password
+ const {data,error}=await db.auth.signInWithPassword({
+  email:$('email').value.trim(),
+  password:$('password').value
+ });
+
+ busy=false;
+ button.disabled=false;
+ button.textContent='Iniciar sessão';
+
+ if(error){
+  $('loginMessage').textContent='Não foi possível entrar: '+error.message;
+  return;
+ }
+
+ if(data.user.id !== ADMIN_ID){
+  await db.auth.signOut();
+  showLogin('Acesso não autorizado.');
+  return;
+ }
+
+ $('password').value='';
+ showDashboard();
+ await loadRequests();
+}
+
+async function loadRequests(){
+ $('requests').textContent='A carregar pedidos...';
+
+ const {data,error}=await db
+  .from('help_requests')
+  .select('*')
+  .order('created_at',{ascending:false});
+
+ if(error){
+  $('requests').textContent='Erro ao carregar: '+error.message;
+  return;
+ }
+
+ allRequests=data||[];
+
+ $('total').textContent=allRequests.length;
+ $('pending').textContent=
+  allRequests.filter(r=>r.status==='pending').length;
+ $('approved').textContent=
+  allRequests.filter(r=>r.status==='approved').length;
+
+ renderRequests();
+}
+
+function renderRequests(){
+ const term=$('search').value.trim().toLowerCase();
+ const filter=$('statusFilter').value;
+
+ const filtered=allRequests.filter(r=>{
+  const searchable=[
+   r.title,r.requester_name,r.city,
+   r.country,r.category,r.description
+  ].join(' ').toLowerCase();
+
+  return searchable.includes(term) &&
+   (filter==='all'||r.status===filter);
+ });
+
+ $('requestCount').textContent=
+  filtered.length+' pedido(s) encontrado(s)';
+
+ if(!filtered.length){
+  $('requests').innerHTML=
+   '<div class="empty">Não existem pedidos para apresentar.</div>';
+  return;
+ }
+
+ $('requests').innerHTML=filtered.map(r=>{
+  const status=r.status||'pending';
+  const statusLabel={
+   pending:'Pendente',
+   approved:'Aprovado',
+   rejected:'Rejeitado'
+  }[status]||status;
+
+  const date=r.created_at
+   ?new Date(r.created_at).toLocaleString('pt-PT')
+   :'Não disponível';
+
+  const amount=r.amount_required===null
+   ?'Não indicado'
+   :Number(r.amount_required).toLocaleString('pt-PT');
+
+  return `
+   <article class="request">
+    <h4>${safe(r.title||'Pedido de ajuda')}</h4>
+
+    <p><b>Beneficiário:</b> ${safe(r.requester_name)}</p>
+    <p><b>Categoria:</b> ${safe(r.category)}</p>
+    <p><b>País:</b> ${safe(r.country)}</p>
+    <p><b>Cidade:</b> ${safe(r.city)}</p>
+    <p><b>Contacto:</b> ${safe(r.contact_phone)}</p>
+    <p><b>Valor solicitado:</b>
+    ${safe(amount)} ${safe(r.currency)}</p>
+    <p><b>Descrição:</b> ${safe(r.description)}</p>
+    <p><b>Estado:</b>
+    <span class="status ${safe(status)}">${safe(statusLabel)}</span>
+    </p>
+    <p class="muted">Recebido: ${safe(date)}</p>
+
+    ${status==='pending'?`
+     <div class="actions">
+      <button type="button"
+       data-id="${safe(r.id)}"
+       data-status="approved">
+       Aprovar pedido
+      </button>
+      <button type="button" class="reject"
+       data-id="${safe(r.id)}"
+       data-status="rejected">
+       Rejeitar pedido
+      </button>
+     </div>
+    `:''}
+   </article>
+  `;
+ }).join('');
+}
+
+async function changeStatus(id,status){
+ if(busy)return;
+
+ if(!['approved','rejected'].includes(status)){
+  alert('Estado inválido.');
+  return;
+ }
+
+ const action=status==='approved'?'aprovar':'rejeitar';
+
+ if(!confirm('Confirmas que pretendes '+action+' este pedido?')){
+  return;
+ }
+
+ busy=true;
+ $('requests').style.opacity='.5';
+
+ const {data,error}=await db.rpc(
+  'admin_update_request_status',
+  {
+   p_request_id:id,
+   p_new_status:status
+  }
+ );
+
+ busy=false;
+ $('requests').style.opacity='1';
+
+ if(error){
+  alert('Não foi possível atualizar o pedido: '+error.message);
+  return;
+ }
+
+ if(!data || data.success!==true){
+  alert('Não foi possível confirmar a atualização.');
+  return;
+ }
+
+ alert('Estado do pedido atualizado com sucesso!');
+ await loadRequests();
+}
+
+async function logout(){
+ if(!confirm('Pretendes terminar a sessão?'))return;
+
+ await db.auth.signOut();
+ showLogin('Sessão terminada.');
+}
+
+$('loginForm').addEventListener('submit',login);
+$('refreshButton').addEventListener('click',loadRequests);
+$('logoutButton').addEventListener('click',logout);
+$('search').addEventListener('input',renderRequests);
+$('statusFilter').addEventListener('change',renderRequests);
+
+$('requests').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-id]');
+ if(!button)return;
+
+ changeStatus(
+  button.dataset.id,
+  button.dataset.status
+ );
 });
 
-if (error) {
-message.textContent = 'Erro: ' + error.message;
-return;
-}
-
-if (data.user.id !== ADMIN_ID) {
-await db.auth.signOut();
-message.textContent = 'Acesso não autorizado.';
-return;
-}
-
-message.textContent = '';
-checkSession();
-});
-
-async function loadRequests() {
-const area = document.getElementById('requests');
-area.textContent = 'A carregar...';
-
-const {data,error} = await db
-.from('help_requests')
-.select('*')
-.order('created_at', {ascending:false});
-
-if (error) {
-area.textContent = 'Erro ao carregar pedidos: ' + error.message;
-return;
-}
-
-const rows = data || [];
-
-document.getElementById('total').textContent = rows.length;
-document.getElementById('pending').textContent =
-rows.filter(r => r.status === 'pending').length;
-document.getElementById('approved').textContent =
-rows.filter(r => r.status === 'approved').length;
-
-if (!rows.length) {
-area.textContent = 'Ainda não existem pedidos de ajuda.';
-return;
-}
-
-area.innerHTML = rows.map(r => `
-<div class="request">
-<h4>${safe(r.title)}</h4>
-<p><b>Beneficiário:</b> ${safe(r.requester_name)}</p>
-<p><b>Categoria:</b> ${safe(r.category)}</p>
-<p><b>País:</b> ${safe(r.country)}</p>
-<p><b>Cidade:</b> ${safe(r.city)}</p>
-<p><b>Contacto:</b> ${safe(r.contact_phone)}</p>
-<p><b>Valor solicitado:</b>
-${safe(r.amount_required)} ${safe(r.currency)}</p>
-<p><b>Descrição:</b> ${safe(r.description)}</p>
-<p><b>Estado:</b> ${safe(r.status)}</p>
-<p><small>Recebido: ${safe(r.created_at ?
-new Date(r.created_at).toLocaleString('pt-PT') : '')}</small></p>
-${r.status === 'pending' ? `
-<div class="actions">
-<button onclick="changeStatus('${r.id}','approved')">
-Aprovar pedido
-</button>
-<button class="reject"
-onclick="changeStatus('${r.id}','rejected')">
-Rejeitar pedido
-</button>
-</div>` : ''}
-</div>
-`).join('');
-}
-
-async function changeStatus(id,status) {
-const action = status === 'approved' ? 'aprovar' : 'rejeitar';
-
-if (!confirm('Tens a certeza de que pretendes ' + action + ' este pedido?')) {
-return;
-}
-
-const {error} = await db
-.from('help_requests')
-.update({status:status})
-.eq('id',id);
-
-if (error) {
-alert('Não foi possível atualizar: ' + error.message);
-return;
-}
-
-alert('Estado do pedido atualizado com sucesso.');
-loadRequests();
-}
-
-async function logout() {
-await db.auth.signOut();
-checkSession();
-}
-
-db.auth.onAuthStateChange((event,session) => {
-if (event === 'SIGNED_OUT') {
-loginBox.classList.remove('hidden');
-dashboard.classList.add('hidden');
-}
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'){
+  showLogin();
+ }
 });
 
 checkSession();
+
+})();
 </script>
+
 </body>
 </html>
