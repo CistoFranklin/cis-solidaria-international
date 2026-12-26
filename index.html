@@ -4,36 +4,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CIS SOLIDÁRIA INTERNATIONAL — Solidariedade sem fronteiras. Juntos podemos transformar vidas.">
+<meta name="description" content="CIS SOLIDÁRIA INTERNATIONAL — Solidariedade sem fronteiras.">
 <meta name="theme-color" content="#102b46">
 <title>CIS SOLIDÁRIA INTERNATIONAL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#243447;line-height:1.6}
-header{background:#102b46;color:white;text-align:center;padding:35px 15px}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f3f6fa;color:#243447;line-height:1.6
+}
+header{
+ background:#102b46;color:white;text-align:center;padding:35px 15px
+}
 .logo{font-size:30px;font-weight:bold;letter-spacing:2px;color:#e6bd65}
 header h1{font-size:23px;margin:5px}
 header p{margin:8px 0;color:#e5edf5}
 nav{background:#173c5c;padding:12px;text-align:center}
 nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
 main{max-width:850px;margin:30px auto;padding:0 15px}
-section{background:white;padding:25px;margin-bottom:22px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
+section{
+ background:white;padding:25px;margin-bottom:22px;
+ border-radius:12px;box-shadow:0 3px 12px #0000000c
+}
 h2{color:#173c5c}
 .intro{text-align:center}
-input,select,textarea{width:100%;padding:13px;margin:7px 0 16px;border:1px solid #ccd5df;border-radius:7px;font-size:15px}
+input,select,textarea{
+ width:100%;padding:13px;margin:7px 0 16px;
+ border:1px solid #ccd5df;border-radius:7px;font-size:15px
+}
 label{font-weight:bold}
-button{background:#173c5c;color:white;border:0;padding:14px 22px;border-radius:7px;font-size:16px;cursor:pointer;width:100%}
+button{
+ background:#173c5c;color:white;border:0;padding:14px 22px;
+ border-radius:7px;font-size:16px;cursor:pointer;width:100%;
+ margin-top:5px
+}
 button:disabled{opacity:.6;cursor:wait}
-.consent{display:flex;gap:10px;align-items:flex-start;font-weight:normal;margin:12px 0}
+.secondary{background:#526779}
+.consent{
+ display:flex;gap:10px;align-items:flex-start;
+ font-weight:normal;margin:12px 0
+}
 .consent input{width:auto;margin-top:6px}
-#message{margin-top:15px;padding:12px;border-radius:7px;display:none}
+.message{
+ margin-top:15px;padding:12px;border-radius:7px;display:none;
+ overflow-wrap:anywhere
+}
 .success{background:#e5f7e9;color:#17632b}
 .error{background:#fde8e8;color:#a51f1f}
-footer{text-align:center;background:#102b46;color:white;padding:25px 12px;font-size:14px}
+.info{background:#e8f1fb;color:#173c5c}
+.result{
+ margin-top:18px;padding:18px;background:#f3f6fa;
+ border-radius:9px;display:none;overflow-wrap:anywhere
+}
+.result p{margin:8px 0}
+.reason{
+ background:#fff4df;border-left:4px solid #d49b32;
+ padding:13px;margin-top:12px;border-radius:5px
+}
+.history{
+ border-bottom:1px solid #ddd;padding:12px 0
+}
+.code{
+ background:#e8f1fb;padding:15px;border-radius:8px;
+ font-size:20px;font-weight:bold;letter-spacing:2px;
+ text-align:center;overflow-wrap:anywhere;color:#173c5c
+}
 .small{font-size:13px;color:#667788}
+footer{
+ text-align:center;background:#102b46;color:white;
+ padding:25px 12px;font-size:14px
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -46,9 +91,11 @@ footer{text-align:center;background:#102b46;color:white;padding:25px 12px;font-s
 <a href="#sobre">Sobre</a>
 <a href="#missao">Missão</a>
 <a href="#ajuda">Pedir ajuda</a>
+<a href="#consulta">Consultar pedido</a>
 </nav>
 
 <main>
+
 <section class="intro" id="sobre">
 <h2>Uma rede de solidariedade sem fronteiras</h2>
 <p>A CIS SOLIDÁRIA INTERNATIONAL é uma iniciativa dedicada a aproximar pessoas e organizações que precisam de ajuda de pessoas dispostas a contribuir.</p>
@@ -63,36 +110,41 @@ footer{text-align:center;background:#102b46;color:white;padding:25px 12px;font-s
 
 <section id="ajuda">
 <h2>Pedir ajuda</h2>
-<p>Preencha o formulário com informações verdadeiras. O envio não garante apoio financeiro ou material; cada pedido será sujeito a análise.</p>
+<p>Preencha o formulário com informações verdadeiras. Cada pedido será sujeito a análise.</p>
 
 <form id="helpForm">
+
 <label for="full_name">Nome completo</label>
-<input id="full_name" name="full_name" required maxlength="150" placeholder="O seu nome completo">
+<input id="full_name" required maxlength="150" placeholder="O seu nome completo">
 
 <label for="country">País</label>
-<input id="country" name="country" required maxlength="100" placeholder="Ex.: Angola">
+<input id="country" required maxlength="100" placeholder="Ex.: Angola">
 
 <label for="city">Cidade / Município</label>
-<input id="city" name="city" required maxlength="120" placeholder="Ex.: Gabela">
+<input id="city" required maxlength="120" placeholder="Ex.: Gabela">
 
 <label for="need_type">Tipo de necessidade</label>
-<select id="need_type" name="need_type" required>
+<select id="need_type" required>
 <option value="">Selecione</option>
-<option value="Alimentação">Alimentação</option>
-<option value="Saúde">Saúde</option>
-<option value="Educação">Educação</option>
-<option value="Habitação">Habitação</option>
-<option value="Vestuário">Vestuário</option>
-<option value="Apoio financeiro">Apoio financeiro</option>
-<option value="Apoio a organização">Apoio a organização</option>
-<option value="Outra necessidade">Outra necessidade</option>
+<option>Alimentação</option>
+<option>Saúde</option>
+<option>Educação</option>
+<option>Habitação</option>
+<option>Vestuário</option>
+<option>Apoio financeiro</option>
+<option>Apoio a organização</option>
+<option>Outra necessidade</option>
 </select>
 
+<label for="amount">Valor solicitado (opcional)</label>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="Ex.: 500">
+
 <label for="description">Explique a sua necessidade</label>
-<textarea id="description" name="description" rows="5" required maxlength="5000" placeholder="Descreva a situação e o tipo de ajuda de que necessita"></textarea>
+<textarea id="description" rows="5" required maxlength="5000"
+placeholder="Descreva a situação e o tipo de ajuda de que necessita"></textarea>
 
 <label for="phone">Telefone ou WhatsApp</label>
-<input id="phone" name="phone" required maxlength="40" placeholder="Ex.: +244 9XX XXX XXX">
+<input id="phone" required maxlength="40" placeholder="Ex.: +244 9XX XXX XXX">
 
 <label class="consent">
 <input type="checkbox" id="consent" required>
@@ -100,8 +152,43 @@ footer{text-align:center;background:#102b46;color:white;padding:25px 12px;font-s
 </label>
 
 <button type="submit" id="submitBtn">Enviar pedido de ajuda</button>
-<div id="message" role="status" aria-live="polite"></div>
+
+<div id="formMessage" class="message" role="status" aria-live="polite"></div>
 </form>
+
+<div id="trackingSuccess" class="result">
+<h3>Pedido enviado com sucesso!</h3>
+<p>Guarde cuidadosamente o seu código privado. Será necessário para consultar o pedido.</p>
+<div class="code" id="generatedCode"></div>
+<button type="button" id="copyCode" class="secondary">Copiar código</button>
+<p class="small">A CIS SOLIDÁRIA INTERNATIONAL não consegue recuperar o código privado se o perder. Guarde-o num local seguro.</p>
+</div>
+
+</section>
+
+<!-- CONSULTA DE PEDIDOS -->
+
+<section id="consulta">
+<h2>Consultar o meu pedido</h2>
+
+<p>Introduza o código privado que recebeu quando enviou o seu pedido.</p>
+
+<form id="trackingForm">
+<label for="trackingCode">Código de acompanhamento</label>
+<input id="trackingCode" required placeholder="Introduza o seu código privado">
+
+<button type="submit" id="trackingBtn">Consultar pedido</button>
+</form>
+
+<div id="trackingMessage" class="message" role="status" aria-live="polite"></div>
+
+<div id="trackingResult" class="result" aria-live="polite">
+<h3>Resultado da consulta</h3>
+<div id="requestDetails"></div>
+<h3>Histórico de decisões</h3>
+<div id="decisionHistory"></div>
+</div>
+
 </section>
 
 <section>
@@ -115,6 +202,7 @@ footer{text-align:center;background:#102b46;color:white;padding:25px 12px;font-s
 <p><strong>Joaquim Cisto P. Franklin</strong></p>
 <p>Fundador da CIS SOLIDÁRIA INTERNATIONAL.</p>
 </section>
+
 </main>
 
 <footer>
@@ -124,61 +212,410 @@ footer{text-align:center;background:#102b46;color:white;padding:25px 12px;font-s
 </footer>
 
 <script>
+/* CONFIGURAÇÃO SUPABASE */
+
 const SUPABASE_URL = "https://vpyowfzinjivwdsvqxah.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_m9VB9IsTyVjIDQiagIF0Sg_gQ5iQ2Yk";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+/* ELEMENTOS */
 
 const form = document.getElementById("helpForm");
 const button = document.getElementById("submitBtn");
-const message = document.getElementById("message");
+const formMessage = document.getElementById("formMessage");
 
-form.addEventListener("submit", async function(event) {
-  event.preventDefault();
+const trackingForm = document.getElementById("trackingForm");
+const trackingBtn = document.getElementById("trackingBtn");
+const trackingMessage = document.getElementById("trackingMessage");
 
-  if (!document.getElementById("consent").checked) {
-    showMessage("É necessário confirmar a veracidade das informações.", false);
-    return;
+let currentCode = "";
+
+/* MENSAGENS */
+
+function showMessage(element, text, type){
+ element.textContent = text;
+ element.className = "message " + type;
+ element.style.display = "block";
+}
+
+/* GERAR CÓDIGO PRIVADO */
+
+function generateTrackingCode(){
+
+ const bytes = new Uint8Array(24);
+
+ crypto.getRandomValues(bytes);
+
+ const random = Array.from(bytes)
+ .map(b => b.toString(16).padStart(2,"0"))
+ .join("");
+
+ return "CIS-" + random;
+}
+
+/* CRIAR HASH SHA-256 */
+
+async function hashCode(code){
+
+ const normalized = code.trim().toLowerCase();
+
+ const encoded = new TextEncoder().encode(normalized);
+
+ const hash = await crypto.subtle.digest(
+  "SHA-256",
+  encoded
+ );
+
+ return Array.from(new Uint8Array(hash))
+ .map(b => b.toString(16).padStart(2,"0"))
+ .join("");
+}
+
+/* ENVIAR PEDIDO */
+
+form.addEventListener("submit", async function(event){
+
+ event.preventDefault();
+
+ if(!document.getElementById("consent").checked){
+  showMessage(formMessage,
+   "É necessário confirmar a veracidade das informações.",
+   "error");
+  return;
+ }
+
+ if(!window.crypto || !crypto.subtle){
+  showMessage(formMessage,
+   "Não foi possível gerar o código seguro. Abra a página através de HTTPS.",
+   "error");
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "A enviar...";
+
+ formMessage.style.display = "none";
+ document.getElementById("trackingSuccess").style.display = "none";
+
+ try{
+
+  const code = generateTrackingCode();
+  const codeHash = await hashCode(code);
+
+  const name = document.getElementById("full_name").value.trim();
+  const country = document.getElementById("country").value.trim();
+  const city = document.getElementById("city").value.trim();
+  const category = document.getElementById("need_type").value;
+  const description = document.getElementById("description").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+
+  const amountValue = document.getElementById("amount").value.trim();
+
+  const amount = amountValue === ""
+   ? null
+   : Number(amountValue);
+
+  if(amount !== null && (!Number.isFinite(amount) || amount <= 0)){
+   throw new Error("Introduza um valor válido.");
   }
-
-  button.disabled = true;
-  button.textContent = "A enviar...";
-  message.style.display = "none";
 
   const requestData = {
-    full_name: document.getElementById("full_name").value.trim(),
-    country: document.getElementById("country").value.trim(),
-    city: document.getElementById("city").value.trim(),
-    need_type: document.getElementById("need_type").value,
-    description: document.getElementById("description").value.trim(),
-    phone: document.getElementById("phone").value.trim(),
-    consent: true
+   title: category + " - " + city,
+   requester_name: name,
+   category: category,
+   country: country,
+   city: city,
+   contact_phone: phone,
+   description: description,
+   amount_required: amount,
+   currency: "AOA",
+   tracking_code_hash: codeHash
   };
 
-  try {
-    const { data, error } = await db
-      .from("help_requests")
-      .insert([requestData]);
+  const { error } = await db
+   .from("help_requests")
+   .insert([requestData]);
 
-    if (error) throw error;
+  if(error) throw error;
 
-    showMessage("Pedido enviado com sucesso! Obrigado por contactar a CIS SOLIDÁRIA INTERNATIONAL.", true);
-    form.reset();
+  currentCode = code;
 
-  } catch (error) {
-    console.error("Erro Supabase:", error);
-    showMessage("Não foi possível enviar o pedido. Verifique a ligação e tente novamente. Detalhe: " + error.message, false);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Enviar pedido de ajuda";
-  }
+  document.getElementById("generatedCode").textContent = code;
+
+  document.getElementById("trackingSuccess").style.display = "block";
+
+  showMessage(
+   formMessage,
+   "Pedido enviado com sucesso! Guarde o seu código privado.",
+   "success"
+  );
+
+  form.reset();
+
+  document.getElementById("trackingSuccess")
+   .scrollIntoView({behavior:"smooth",block:"center"});
+
+ }catch(error){
+
+  console.error("Erro ao enviar:",error);
+
+  showMessage(
+   formMessage,
+   "Não foi possível enviar o pedido. " + error.message,
+   "error"
+  );
+
+ }finally{
+
+  button.disabled = false;
+  button.textContent = "Enviar pedido de ajuda";
+
+ }
+
 });
 
-function showMessage(text, success) {
-  message.textContent = text;
-  message.className = success ? "success" : "error";
-  message.style.display = "block";
+/* COPIAR CÓDIGO */
+
+document.getElementById("copyCode").addEventListener("click",async function(){
+
+ try{
+
+  await navigator.clipboard.writeText(currentCode);
+
+  this.textContent = "Código copiado!";
+
+ }catch(error){
+
+  showMessage(
+   formMessage,
+   "Não foi possível copiar automaticamente. Selecione e copie o código manualmente.",
+   "error"
+  );
+
+ }
+
+});
+
+/* TRADUZIR ESTADOS */
+
+function translateStatus(status){
+
+ const states = {
+  pending:"Pendente",
+  approved:"Aprovado",
+  rejected:"Rejeitado",
+  pendente:"Pendente",
+  aprovado:"Aprovado",
+  rejeitado:"Rejeitado"
+ };
+
+ return states[String(status || "").toLowerCase()] || status || "Não indicado";
+}
+
+/* FORMATAR DATA */
+
+function formatDate(date){
+
+ if(!date) return "Não indicada";
+
+ const parsed = new Date(date);
+
+ if(Number.isNaN(parsed.getTime())) return "Não indicada";
+
+ return parsed.toLocaleString("pt-PT",{
+  dateStyle:"short",
+  timeStyle:"medium"
+ });
+
+}
+
+/* CONSULTAR PEDIDO */
+
+trackingForm.addEventListener("submit",async function(event){
+
+ event.preventDefault();
+
+ trackingBtn.disabled = true;
+ trackingBtn.textContent = "A consultar...";
+
+ document.getElementById("trackingResult").style.display = "none";
+ trackingMessage.style.display = "none";
+
+ try{
+
+  const code = document.getElementById("trackingCode").value.trim();
+
+  if(code.length < 20){
+   throw new Error("O código introduzido não é válido.");
+  }
+
+  const {data,error} = await db.rpc(
+   "track_help_request",
+   {p_code:code}
+  );
+
+  if(error) throw error;
+
+  if(!data){
+
+   showMessage(
+    trackingMessage,
+    "Não encontrámos nenhum pedido com esse código. Verifique se o introduziu corretamente.",
+    "error"
+   );
+
+   return;
+  }
+
+  displayRequest(data);
+
+  document.getElementById("trackingResult").style.display = "block";
+
+  showMessage(
+   trackingMessage,
+   "Pedido encontrado com sucesso.",
+   "success"
+  );
+
+  document.getElementById("trackingResult")
+   .scrollIntoView({behavior:"smooth",block:"start"});
+
+ }catch(error){
+
+  console.error("Erro na consulta:",error);
+
+  showMessage(
+   trackingMessage,
+   "Não foi possível consultar o pedido. " + error.message,
+   "error"
+  );
+
+ }finally{
+
+  trackingBtn.disabled = false;
+  trackingBtn.textContent = "Consultar pedido";
+
+ }
+
+});
+
+/* APRESENTAR RESULTADO */
+
+function displayRequest(data){
+
+ const details = document.getElementById("requestDetails");
+ const history = document.getElementById("decisionHistory");
+
+ details.replaceChildren();
+ history.replaceChildren();
+
+ const status = String(data.status || "").toLowerCase();
+
+ const fields = [
+  ["Pedido",data.title],
+  ["Estado",translateStatus(data.status)],
+  ["Recebido",formatDate(data.created_at)]
+ ];
+
+ fields.forEach(([label,value])=>{
+
+  const p = document.createElement("p");
+  const strong = document.createElement("strong");
+
+  strong.textContent = label + ": ";
+
+  p.append(strong,document.createTextNode(value || "Não indicado"));
+
+  details.appendChild(p);
+
+ });
+
+ if(status === "rejected" || status === "rejeitado"){
+
+  const warning = document.createElement("div");
+  warning.className = "reason";
+
+  const heading = document.createElement("strong");
+  heading.textContent = "Motivo da rejeição";
+
+  warning.appendChild(heading);
+
+  const rejectedDecision = (data.decisions || []).find(d =>
+   ["rejected","rejeitado"].includes(
+    String(d.decision || "").toLowerCase()
+   )
+  );
+
+  const reason = document.createElement("p");
+
+  reason.textContent =
+   rejectedDecision && rejectedDecision.reason
+    ? rejectedDecision.reason
+    : "Não foi indicada uma justificação para esta decisão.";
+
+  warning.appendChild(reason);
+
+  if(rejectedDecision && rejectedDecision.created_at){
+
+   const date = document.createElement("p");
+   date.className = "small";
+   date.textContent = "Data da decisão: " + formatDate(rejectedDecision.created_at);
+
+   warning.appendChild(date);
+
+  }
+
+  details.appendChild(warning);
+
+ }
+
+ const decisions = Array.isArray(data.decisions)
+  ? data.decisions
+  : [];
+
+ if(decisions.length === 0){
+
+  history.textContent = "Ainda não existem decisões registadas.";
+
+ }else{
+
+  decisions.forEach(decision=>{
+
+   const item = document.createElement("div");
+   item.className = "history";
+
+   const heading = document.createElement("strong");
+
+   heading.textContent = translateStatus(decision.decision);
+
+   const date = document.createElement("p");
+   date.className = "small";
+   date.textContent = formatDate(decision.created_at);
+
+   item.append(heading,date);
+
+   if(decision.reason){
+
+    const reason = document.createElement("p");
+    reason.textContent = "Justificação: " + decision.reason;
+
+    item.appendChild(reason);
+
+   }
+
+   history.appendChild(item);
+
+  });
+
+ }
+
 }
 </script>
+
 </body>
 </html>
