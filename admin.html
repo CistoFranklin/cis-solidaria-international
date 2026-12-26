@@ -651,12 +651,11 @@ function renderRequests(){
     <button type="button"
      class="edit-button"
      data-action="edit">
-
      Editar pedido
-
     </button>
 
-    <form class="edit-form hidden">
+    <form class="edit-form hidden"
+     data-request-id="${safe(r.id)}">
 
      <h4>Editar informações do pedido</h4>
 
@@ -867,11 +866,10 @@ async function saveEdit(event){
 
  const editButton=article.querySelector('.edit-button');
 
- const id=allRequests.find(r=>
-  r.id===form.dataset.requestId
- )?.id;
+ // O ID vem diretamente do formulário do pedido.
+ const id=form.dataset.requestId;
 
- if(!id){
+ if(!id||!allRequests.some(r=>r.id===id)){
   alert('Não foi possível identificar o pedido. Atualiza a lista.');
   return;
  }
@@ -1028,23 +1026,11 @@ $('requests').addEventListener('click',event=>{
 
  if(button.dataset.action==='edit'){
 
-  const article=button.closest('.request');
-
-  const form=article?.querySelector('.edit-form');
+  const form=button.closest('.request')
+   ?.querySelector('.edit-form');
 
   if(form){
-
-   form.dataset.requestId=
-    allRequests.find(r=>
-     article.querySelector('.history')&&
-     article.textContent.includes(r.requester_name||'')
-    )?.id||'';
-
-   // O identificador correto é atribuído pelo cartão
-   // através do formulário na renderização.
-
    form.classList.toggle('hidden');
-
   }
 
   return;
