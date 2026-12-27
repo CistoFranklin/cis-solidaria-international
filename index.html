@@ -7,74 +7,169 @@
 <meta name="description" content="CIS SOLIDÁRIA INTERNATIONAL — Solidariedade sem fronteiras.">
 <meta name="theme-color" content="#102b46">
 <title>CIS SOLIDÁRIA INTERNATIONAL</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;font-family:Arial,sans-serif;
- background:#f3f6fa;color:#243447;line-height:1.6
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fa;
+ color:#243447;
+ line-height:1.6
 }
+
 header{
- background:#102b46;color:white;text-align:center;padding:35px 15px
+ background:#102b46;
+ color:white;
+ text-align:center;
+ padding:35px 15px
 }
-.logo{font-size:30px;font-weight:bold;letter-spacing:2px;color:#e6bd65}
+
+.logo{
+ font-size:30px;
+ font-weight:bold;
+ letter-spacing:2px;
+ color:#e6bd65
+}
+
 header h1{font-size:23px;margin:5px}
 header p{margin:8px 0;color:#e5edf5}
-nav{background:#173c5c;padding:12px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
-main{max-width:850px;margin:30px auto;padding:0 15px}
+
+nav{
+ background:#173c5c;
+ padding:12px;
+ text-align:center
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 10px;
+ font-size:14px
+}
+
+main{
+ max-width:850px;
+ margin:30px auto;
+ padding:0 15px
+}
+
 section{
- background:white;padding:25px;margin-bottom:22px;
- border-radius:12px;box-shadow:0 3px 12px #0000000c
+ background:white;
+ padding:25px;
+ margin-bottom:22px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #0000000c
 }
+
 h2{color:#173c5c}
+
 .intro{text-align:center}
+
 input,select,textarea{
- width:100%;padding:13px;margin:7px 0 16px;
- border:1px solid #ccd5df;border-radius:7px;font-size:15px
+ width:100%;
+ padding:13px;
+ margin:7px 0 16px;
+ border:1px solid #ccd5df;
+ border-radius:7px;
+ font-size:15px
 }
+
 label{font-weight:bold}
+
 button{
- background:#173c5c;color:white;border:0;padding:14px 22px;
- border-radius:7px;font-size:16px;cursor:pointer;width:100%;
+ background:#173c5c;
+ color:white;
+ border:0;
+ padding:14px 22px;
+ border-radius:7px;
+ font-size:16px;
+ cursor:pointer;
+ width:100%;
  margin-top:5px
 }
+
 button:disabled{opacity:.6;cursor:wait}
 .secondary{background:#526779}
+
 .consent{
- display:flex;gap:10px;align-items:flex-start;
- font-weight:normal;margin:12px 0
+ display:flex;
+ gap:10px;
+ align-items:flex-start;
+ font-weight:normal;
+ margin:12px 0
 }
-.consent input{width:auto;margin-top:6px}
+
+.consent input{
+ width:auto;
+ margin-top:6px
+}
+
 .message{
- margin-top:15px;padding:12px;border-radius:7px;display:none;
+ margin-top:15px;
+ padding:12px;
+ border-radius:7px;
+ display:none;
  overflow-wrap:anywhere
 }
+
 .success{background:#e5f7e9;color:#17632b}
 .error{background:#fde8e8;color:#a51f1f}
 .info{background:#e8f1fb;color:#173c5c}
+
 .result{
- margin-top:18px;padding:18px;background:#f3f6fa;
- border-radius:9px;display:none;overflow-wrap:anywhere
+ margin-top:18px;
+ padding:18px;
+ background:#f3f6fa;
+ border-radius:9px;
+ display:none;
+ overflow-wrap:anywhere
 }
+
 .result p{margin:8px 0}
+
 .reason{
- background:#fff4df;border-left:4px solid #d49b32;
- padding:13px;margin-top:12px;border-radius:5px
+ background:#fff4df;
+ border-left:4px solid #d49b32;
+ padding:13px;
+ margin-top:12px;
+ border-radius:5px
 }
+
 .history{
- border-bottom:1px solid #ddd;padding:12px 0
+ border-bottom:1px solid #ddd;
+ padding:12px 0
 }
+
 .code{
- background:#e8f1fb;padding:15px;border-radius:8px;
- font-size:20px;font-weight:bold;letter-spacing:2px;
- text-align:center;overflow-wrap:anywhere;color:#173c5c
+ background:#e8f1fb;
+ padding:15px;
+ border-radius:8px;
+ font-size:20px;
+ font-weight:bold;
+ letter-spacing:2px;
+ text-align:center;
+ overflow-wrap:anywhere;
+ color:#173c5c
 }
+
 .small{font-size:13px;color:#667788}
+
 footer{
- text-align:center;background:#102b46;color:white;
- padding:25px 12px;font-size:14px
+ text-align:center;
+ background:#102b46;
+ color:white;
+ padding:25px 12px;
+ font-size:14px
+}
+
+@media(max-width:600px){
+ header h1{font-size:20px}
+ nav a{display:inline-block;margin:5px}
+ section{padding:19px}
 }
 </style>
 </head>
@@ -98,18 +193,23 @@ footer{
 
 <section class="intro" id="sobre">
 <h2>Uma rede de solidariedade sem fronteiras</h2>
+
 <p>A CIS SOLIDÁRIA INTERNATIONAL é uma iniciativa dedicada a aproximar pessoas e organizações que precisam de ajuda de pessoas dispostas a contribuir.</p>
+
 <p>Acreditamos que a solidariedade não tem fronteiras e que cada gesto pode transformar uma vida.</p>
 </section>
 
 <section id="missao">
 <h2>A nossa missão</h2>
+
 <p>Dar visibilidade às necessidades legítimas de pessoas e organizações, promovendo transparência, responsabilidade e ligação direta entre beneficiários e doadores.</p>
+
 <p>Os pedidos submetidos serão analisados. O envio de um pedido não garante a atribuição de apoio.</p>
 </section>
 
 <section id="ajuda">
 <h2>Pedir ajuda</h2>
+
 <p>Preencha o formulário com informações verdadeiras. Cada pedido será sujeito a análise.</p>
 
 <form id="helpForm">
@@ -124,6 +224,7 @@ footer{
 <input id="city" required maxlength="120" placeholder="Ex.: Gabela">
 
 <label for="need_type">Tipo de necessidade</label>
+
 <select id="need_type" required>
 <option value="">Selecione</option>
 <option>Alimentação</option>
@@ -154,93 +255,136 @@ placeholder="Descreva a situação e o tipo de ajuda de que necessita"></textare
 <button type="submit" id="submitBtn">Enviar pedido de ajuda</button>
 
 <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
 </form>
 
 <div id="trackingSuccess" class="result">
-<h3>Pedido enviado com sucesso!</h3>
-<p>Guarde cuidadosamente o seu código privado. Será necessário para consultar o pedido.</p>
-<div class="code" id="generatedCode"></div>
-<button type="button" id="copyCode" class="secondary">Copiar código</button>
-<p class="small">A CIS SOLIDÁRIA INTERNATIONAL não consegue recuperar o código privado se o perder. Guarde-o num local seguro.</p>
-</div>
 
+<h3>Pedido enviado com sucesso!</h3>
+
+<p>Guarde cuidadosamente o seu código privado. Será necessário para consultar o pedido.</p>
+
+<div class="code" id="generatedCode"></div>
+
+<button type="button" id="copyCode" class="secondary">Copiar código</button>
+
+<p class="small">A CIS SOLIDÁRIA INTERNATIONAL não consegue recuperar o código privado se o perder. Guarde-o num local seguro.</p>
+
+</div>
 </section>
 
-<!-- CONSULTA DE PEDIDOS -->
-
 <section id="consulta">
+
 <h2>Consultar o meu pedido</h2>
 
 <p>Introduza o código privado que recebeu quando enviou o seu pedido.</p>
 
 <form id="trackingForm">
+
 <label for="trackingCode">Código de acompanhamento</label>
+
 <input id="trackingCode" required placeholder="Introduza o seu código privado">
 
 <button type="submit" id="trackingBtn">Consultar pedido</button>
+
 </form>
 
 <div id="trackingMessage" class="message" role="status" aria-live="polite"></div>
 
 <div id="trackingResult" class="result" aria-live="polite">
-<h3>Resultado da consulta</h3>
-<div id="requestDetails"></div>
-<h3>Histórico de decisões</h3>
-<div id="decisionHistory"></div>
-</div>
 
+<h3>Resultado da consulta</h3>
+
+<div id="requestDetails"></div>
+
+<h3>Histórico de decisões</h3>
+
+<div id="decisionHistory"></div>
+
+</div>
 </section>
 
 <section>
 <h2>Transparência e responsabilidade</h2>
+
 <p>Todos os pedidos recebidos serão sujeitos a análise. A CIS SOLIDÁRIA INTERNATIONAL pretende promover a ligação direta entre quem necessita de apoio e quem deseja ajudar.</p>
+
 <p class="small">Sede inicial: Gabela, Cuanza Sul, Angola.</p>
 </section>
 
 <section>
 <h2>Fundador</h2>
+
 <p><strong>Joaquim Cisto P. Franklin</strong></p>
+
 <p>Fundador da CIS SOLIDÁRIA INTERNATIONAL.</p>
 </section>
 
 </main>
 
 <footer>
+
 <strong>CIS SOLIDÁRIA INTERNATIONAL</strong>
+
 <p>Solidariedade sem fronteiras.</p>
+
 <p>© 2026 CIS SOLIDÁRIA INTERNATIONAL. Todos os direitos reservados.</p>
+
 </footer>
 
 <script>
+
 /* CONFIGURAÇÃO SUPABASE */
 
 const SUPABASE_URL = "https://vpyowfzinjivwdsvqxah.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_m9VB9IsTyVjIDQiagIF0Sg_gQ5iQ2Yk";
 
+/*
+ CLIENTE PÚBLICO INDEPENDENTE
+
+ Não reutiliza a sessão do painel administrativo.
+ Não guarda sessões autenticadas.
+*/
+
 const db = window.supabase.createClient(
  SUPABASE_URL,
- SUPABASE_KEY
+ SUPABASE_KEY,
+ {
+  auth:{
+   persistSession:false,
+   autoRefreshToken:false,
+   detectSessionInUrl:false
+  }
+ }
 );
 
 /* ELEMENTOS */
 
 const form = document.getElementById("helpForm");
+
 const button = document.getElementById("submitBtn");
+
 const formMessage = document.getElementById("formMessage");
 
 const trackingForm = document.getElementById("trackingForm");
+
 const trackingBtn = document.getElementById("trackingBtn");
+
 const trackingMessage = document.getElementById("trackingMessage");
 
 let currentCode = "";
 
 /* MENSAGENS */
 
-function showMessage(element, text, type){
+function showMessage(element,text,type){
+
  element.textContent = text;
+
  element.className = "message " + type;
+
  element.style.display = "block";
+
 }
 
 /* GERAR CÓDIGO PRIVADO */
@@ -256,9 +400,10 @@ function generateTrackingCode(){
  .join("");
 
  return "CIS-" + random;
+
 }
 
-/* CRIAR HASH SHA-256 */
+/* HASH SHA-256 */
 
 async function hashCode(code){
 
@@ -274,44 +419,61 @@ async function hashCode(code){
  return Array.from(new Uint8Array(hash))
  .map(b => b.toString(16).padStart(2,"0"))
  .join("");
+
 }
 
 /* ENVIAR PEDIDO */
 
-form.addEventListener("submit", async function(event){
+form.addEventListener("submit",async function(event){
 
  event.preventDefault();
 
  if(!document.getElementById("consent").checked){
-  showMessage(formMessage,
+
+  showMessage(
+   formMessage,
    "É necessário confirmar a veracidade das informações.",
-   "error");
+   "error"
+  );
+
   return;
  }
 
  if(!window.crypto || !crypto.subtle){
-  showMessage(formMessage,
+
+  showMessage(
+   formMessage,
    "Não foi possível gerar o código seguro. Abra a página através de HTTPS.",
-   "error");
+   "error"
+  );
+
   return;
  }
 
  button.disabled = true;
+
  button.textContent = "A enviar...";
 
  formMessage.style.display = "none";
+
  document.getElementById("trackingSuccess").style.display = "none";
 
  try{
 
   const code = generateTrackingCode();
+
   const codeHash = await hashCode(code);
 
   const name = document.getElementById("full_name").value.trim();
+
   const country = document.getElementById("country").value.trim();
+
   const city = document.getElementById("city").value.trim();
+
   const category = document.getElementById("need_type").value;
+
   const description = document.getElementById("description").value.trim();
+
   const phone = document.getElementById("phone").value.trim();
 
   const amountValue = document.getElementById("amount").value.trim();
@@ -321,27 +483,48 @@ form.addEventListener("submit", async function(event){
    : Number(amountValue);
 
   if(amount !== null && (!Number.isFinite(amount) || amount <= 0)){
+
    throw new Error("Introduza um valor válido.");
+
   }
 
   const requestData = {
-   title: category + " - " + city,
-   requester_name: name,
-   category: category,
-   country: country,
-   city: city,
-   contact_phone: phone,
-   description: description,
-   amount_required: amount,
-   currency: "AOA",
-   tracking_code_hash: codeHash
+
+   title:category + " - " + city,
+
+   requester_name:name,
+
+   category:category,
+
+   country:country,
+
+   city:city,
+
+   contact_phone:phone,
+
+   description:description,
+
+   amount_required:amount,
+
+   currency:"AOA",
+
+   tracking_code_hash:codeHash
+
   };
 
-  const { error } = await db
+  const {data,error} = await db
    .from("help_requests")
-   .insert([requestData]);
+   .insert([requestData])
+   .select("id")
+   .single();
 
   if(error) throw error;
+
+  if(!data || !data.id){
+
+   throw new Error("Não foi possível confirmar o registo do pedido.");
+
+  }
 
   currentCode = code;
 
@@ -362,27 +545,26 @@ form.addEventListener("submit", async function(event){
 
  }catch(error){
 
-  
-console.error("ERRO COMPLETO SUPABASE:", {
-  message: error.message,
-  code: error.code,
-  details: error.details,
-  hint: error.hint
-});
+  console.error("ERRO COMPLETO SUPABASE:",{
+   message:error.message,
+   code:error.code,
+   details:error.details,
+   hint:error.hint
+  });
 
-showMessage(
-  formMessage,
-  "Erro: " + error.message +
-  " | Código: " + (error.code || "Não indicado") +
-  " | Detalhes: " + (error.details || "Não indicados") +
-  " | Orientação: " + (error.hint || "Não indicada"),
-  "error"
-);
-
+  showMessage(
+   formMessage,
+   "Erro: " + error.message +
+   " | Código: " + (error.code || "Não indicado") +
+   " | Detalhes: " + (error.details || "Não indicados") +
+   " | Orientação: " + (error.hint || "Não indicada"),
+   "error"
+  );
 
  }finally{
 
   button.disabled = false;
+
   button.textContent = "Enviar pedido de ajuda";
 
  }
@@ -416,15 +598,18 @@ document.getElementById("copyCode").addEventListener("click",async function(){
 function translateStatus(status){
 
  const states = {
+
   pending:"Pendente",
   approved:"Aprovado",
   rejected:"Rejeitado",
   pendente:"Pendente",
   aprovado:"Aprovado",
   rejeitado:"Rejeitado"
+
  };
 
  return states[String(status || "").toLowerCase()] || status || "Não indicado";
+
 }
 
 /* FORMATAR DATA */
@@ -451,9 +636,11 @@ trackingForm.addEventListener("submit",async function(event){
  event.preventDefault();
 
  trackingBtn.disabled = true;
+
  trackingBtn.textContent = "A consultar...";
 
  document.getElementById("trackingResult").style.display = "none";
+
  trackingMessage.style.display = "none";
 
  try{
@@ -461,7 +648,9 @@ trackingForm.addEventListener("submit",async function(event){
   const code = document.getElementById("trackingCode").value.trim();
 
   if(code.length < 20){
+
    throw new Error("O código introduzido não é válido.");
+
   }
 
   const {data,error} = await db.rpc(
@@ -508,6 +697,7 @@ trackingForm.addEventListener("submit",async function(event){
  }finally{
 
   trackingBtn.disabled = false;
+
   trackingBtn.textContent = "Consultar pedido";
 
  }
@@ -519,22 +709,29 @@ trackingForm.addEventListener("submit",async function(event){
 function displayRequest(data){
 
  const details = document.getElementById("requestDetails");
+
  const history = document.getElementById("decisionHistory");
 
  details.replaceChildren();
+
  history.replaceChildren();
 
  const status = String(data.status || "").toLowerCase();
 
  const fields = [
+
   ["Pedido",data.title],
+
   ["Estado",translateStatus(data.status)],
+
   ["Recebido",formatDate(data.created_at)]
+
  ];
 
  fields.forEach(([label,value])=>{
 
   const p = document.createElement("p");
+
   const strong = document.createElement("strong");
 
   strong.textContent = label + ": ";
@@ -548,14 +745,16 @@ function displayRequest(data){
  if(status === "rejected" || status === "rejeitado"){
 
   const warning = document.createElement("div");
+
   warning.className = "reason";
 
   const heading = document.createElement("strong");
+
   heading.textContent = "Motivo da rejeição";
 
   warning.appendChild(heading);
 
-  const rejectedDecision = (data.decisions || []).find(d =>
+  const rejectedDecision = (data.decisions || []).find(d=>
    ["rejected","rejeitado"].includes(
     String(d.decision || "").toLowerCase()
    )
@@ -573,7 +772,9 @@ function displayRequest(data){
   if(rejectedDecision && rejectedDecision.created_at){
 
    const date = document.createElement("p");
+
    date.className = "small";
+
    date.textContent = "Data da decisão: " + formatDate(rejectedDecision.created_at);
 
    warning.appendChild(date);
@@ -597,6 +798,7 @@ function displayRequest(data){
   decisions.forEach(decision=>{
 
    const item = document.createElement("div");
+
    item.className = "history";
 
    const heading = document.createElement("strong");
@@ -604,7 +806,9 @@ function displayRequest(data){
    heading.textContent = translateStatus(decision.decision);
 
    const date = document.createElement("p");
+
    date.className = "small";
+
    date.textContent = formatDate(decision.created_at);
 
    item.append(heading,date);
@@ -612,6 +816,7 @@ function displayRequest(data){
    if(decision.reason){
 
     const reason = document.createElement("p");
+
     reason.textContent = "Justificação: " + decision.reason;
 
     item.appendChild(reason);
@@ -625,6 +830,7 @@ function displayRequest(data){
  }
 
 }
+
 </script>
 
 </body>
