@@ -104,6 +104,7 @@ h3{color:var(--navy)}
 }
 .button:hover{filter:brightness(.95)}
 .button-blue{background:var(--navy);color:white}
+.button:disabled{opacity:.6;cursor:not-allowed}
 label{
  display:block;
  font-weight:bold;
@@ -469,12 +470,15 @@ helpForm.addEventListener("submit",async event=>{
   const codeHash = await hashCode(code);
 
   const amountValue = document.getElementById("amount").value.trim();
+  const categoryValue = document.getElementById("category").value;
+  const cityValue = document.getElementById("city").value.trim();
 
   const requestData = {
+   title: categoryValue + " - " + cityValue,
    requester_name:document.getElementById("requester_name").value.trim(),
    country:document.getElementById("country").value.trim(),
-   city:document.getElementById("city").value.trim(),
-   category:document.getElementById("category").value,
+   city:cityValue,
+   category:categoryValue,
    campaign_id:campaignId,
    amount_required:amountValue === "" ? null : Number(amountValue),
    currency:"AOA",
@@ -490,10 +494,9 @@ helpForm.addEventListener("submit",async event=>{
   }
 
   /*
-   * IMPORTANTE:
    * Não adicionar .select(), .single() ou consulta pública
-   * depois deste INSERT. A tabela help_requests não deve
-   * permitir SELECT ao utilizador anónimo.
+   * depois deste INSERT.
+   * A tabela help_requests não deve permitir SELECT anónimo.
    */
   const {error} = await db
    .from("help_requests")
