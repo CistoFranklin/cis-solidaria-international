@@ -75,7 +75,8 @@ input,select,textarea{
  margin:7px 0 16px;
  border:1px solid #ccd5df;
  border-radius:7px;
- font-size:15px
+ font-size:15px;
+ background:white
 }
 
 label{font-weight:bold}
@@ -158,6 +159,14 @@ button:disabled{opacity:.6;cursor:wait}
 
 .small{font-size:13px;color:#667788}
 
+.campaign-info{
+ background:#e8f1fb;
+ padding:12px;
+ border-radius:7px;
+ margin:10px 0 16px;
+ font-size:14px
+}
+
 footer{
  text-align:center;
  background:#102b46;
@@ -202,7 +211,7 @@ footer{
 <section id="missao">
 <h2>A nossa missão</h2>
 
-<p>Dar visibilidade às necessidades legítimas de pessoas e organizações, promovendo transparência, responsabilidade e ligação direta entre beneficiários e doadores.</p>
+<p>Dar visibilidade às necessidades legítimas de pessoas e organizações, promovendo transparência, responsabilidade e ligação entre beneficiários e doadores.</p>
 
 <p>Os pedidos submetidos serão analisados. O envio de um pedido não garante a atribuição de apoio.</p>
 </section>
@@ -224,7 +233,6 @@ footer{
 <input id="city" required maxlength="120" placeholder="Ex.: Gabela">
 
 <label for="need_type">Tipo de necessidade</label>
-
 <select id="need_type" required>
 <option value="">Selecione</option>
 <option>Alimentação</option>
@@ -236,6 +244,17 @@ footer{
 <option>Apoio a organização</option>
 <option>Outra necessidade</option>
 </select>
+
+<label for="campaign">Campanha que pretende apoiar</label>
+<select id="campaign" required disabled>
+<option value="">A carregar campanhas...</option>
+</select>
+
+<div id="campaignInfo" class="campaign-info">
+As campanhas disponíveis serão apresentadas aqui.
+</div>
+
+<div id="campaignMessage" class="message" role="status" aria-live="polite"></div>
 
 <label for="amount">Valor solicitado (opcional)</label>
 <input id="amount" type="number" min="0.01" step="0.01" placeholder="Ex.: 500">
@@ -252,7 +271,9 @@ placeholder="Descreva a situação e o tipo de ajuda de que necessita"></textare
 <span>Confirmo que as informações prestadas são verdadeiras e autorizo a sua análise.</span>
 </label>
 
-<button type="submit" id="submitBtn">Enviar pedido de ajuda</button>
+<button type="submit" id="submitBtn" disabled>
+A carregar campanhas...
+</button>
 
 <div id="formMessage" class="message" role="status" aria-live="polite"></div>
 
@@ -282,7 +303,6 @@ placeholder="Descreva a situação e o tipo de ajuda de que necessita"></textare
 <form id="trackingForm">
 
 <label for="trackingCode">Código de acompanhamento</label>
-
 <input id="trackingCode" required placeholder="Introduza o seu código privado">
 
 <button type="submit" id="trackingBtn">Consultar pedido</button>
@@ -307,29 +327,24 @@ placeholder="Descreva a situação e o tipo de ajuda de que necessita"></textare
 <section>
 <h2>Transparência e responsabilidade</h2>
 
-<p>Todos os pedidos recebidos serão sujeitos a análise. A CIS SOLIDÁRIA INTERNATIONAL pretende promover a ligação direta entre quem necessita de apoio e quem deseja ajudar.</p>
+<p>Todos os pedidos recebidos serão sujeitos a análise. A CIS SOLIDÁRIA INTERNATIONAL pretende promover uma ligação responsável entre quem necessita de apoio e quem deseja ajudar.</p>
 
 <p class="small">Sede inicial: Gabela, Cuanza Sul, Angola.</p>
 </section>
 
 <section>
 <h2>Fundador</h2>
-
 <p><strong>Joaquim Cisto P. Franklin</strong></p>
-
 <p>Fundador da CIS SOLIDÁRIA INTERNATIONAL.</p>
 </section>
 
 </main>
 
 <footer>
-
 <strong>CIS SOLIDÁRIA INTERNATIONAL</strong>
-
 <p>Solidariedade sem fronteiras.</p>
-
+<p>Solidariedade • Humanidade • Esperança</p>
 <p>© 2026 CIS SOLIDÁRIA INTERNATIONAL. Todos os direitos reservados.</p>
-
 </footer>
 
 <script>
@@ -340,12 +355,7 @@ const SUPABASE_URL = "https://vpyowfzinjivwdsvqxah.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_m9VB9IsTyVjIDQiagIF0Sg_gQ5iQ2Yk";
 
-/*
- CLIENTE PÚBLICO INDEPENDENTE
-
- Não reutiliza a sessão do painel administrativo.
- Não guarda sessões autenticadas.
-*/
+/* CLIENTE PÚBLICO */
 
 const db = window.supabase.createClient(
  SUPABASE_URL,
@@ -362,45 +372,173 @@ const db = window.supabase.createClient(
 /* ELEMENTOS */
 
 const form = document.getElementById("helpForm");
-
 const button = document.getElementById("submitBtn");
-
 const formMessage = document.getElementById("formMessage");
 
+const campaignSelect = document.getElementById("campaign");
+const campaignInfo = document.getElementById("campaignInfo");
+const campaignMessage = document.getElementById("campaignMessage");
+
 const trackingForm = document.getElementById("trackingForm");
-
 const trackingBtn = document.getElementById("trackingBtn");
-
 const trackingMessage = document.getElementById("trackingMessage");
 
 let currentCode = "";
+let campaignsLoaded = false;
 
 /* MENSAGENS */
 
 function showMessage(element,text,type){
-
  element.textContent = text;
-
  element.className = "message " + type;
-
  element.style.display = "block";
+}
+
+function hideMessage(element){
+ element.style.display = "none";
+}
+
+/* CARREGAR CAMPANHAS ATIVAS */
+
+async function loadCampaigns(){
+
+ campaignSelect.disabled = true;
+ button.disabled = true;
+
+ campaignSelect.replaceChildren();
+
+ const loadingOption = document.createElement("option");
+ loadingOption.value = "";
+ loadingOption.textContent = "A carregar campanhas...";
+ campaignSelect.appendChild(loadingOption);
+
+ try{
+
+  const {data,error} = await db
+   .from("campaigns")
+   .select("id,title,description")
+   .eq("status","active")
+   .order("title");
+
+  if(error) throw error;
+
+  campaignSelect.replaceChildren();
+
+  if(!data || data.length === 0){
+
+   const option = document.createElement("option");
+   option.value = "";
+   option.textContent = "Não existem campanhas disponíveis";
+   campaignSelect.appendChild(option);
+
+   campaignInfo.textContent =
+    "Neste momento não existem campanhas abertas para receber pedidos.";
+
+   showMessage(
+    campaignMessage,
+    "Não existem campanhas ativas disponíveis neste momento.",
+    "info"
+   );
+
+   button.textContent = "Pedidos temporariamente indisponíveis";
+   return;
+  }
+
+  const firstOption = document.createElement("option");
+  firstOption.value = "";
+  firstOption.textContent = "Selecione uma campanha";
+  campaignSelect.appendChild(firstOption);
+
+  data.forEach(campaign=>{
+
+   const option = document.createElement("option");
+   option.value = campaign.id;
+   option.textContent = campaign.title;
+
+   campaignSelect.appendChild(option);
+
+  });
+
+  campaignSelect.disabled = false;
+  campaignsLoaded = true;
+
+  campaignInfo.textContent =
+   "Escolha a campanha relacionada com a sua necessidade. A CIS analisará o pedido antes de qualquer decisão de apoio.";
+
+  hideMessage(campaignMessage);
+
+  button.disabled = false;
+  button.textContent = "Enviar pedido de ajuda";
+
+ }catch(error){
+
+  console.error("Erro ao carregar campanhas:",error);
+
+  campaignSelect.replaceChildren();
+
+  const option = document.createElement("option");
+  option.value = "";
+  option.textContent = "Não foi possível carregar as campanhas";
+  campaignSelect.appendChild(option);
+
+  campaignInfo.textContent =
+   "Não foi possível consultar as campanhas. Tente novamente mais tarde.";
+
+  showMessage(
+   campaignMessage,
+   "Erro ao carregar campanhas. " + error.message,
+   "error"
+  );
+
+  button.disabled = true;
+  button.textContent = "Envio temporariamente indisponível";
+
+ }
 
 }
+
+/* DESCRIÇÃO DA CAMPANHA ESCOLHIDA */
+
+campaignSelect.addEventListener("change",async function(){
+
+ const selectedId = this.value;
+
+ if(!selectedId){
+  campaignInfo.textContent =
+   "Escolha a campanha relacionada com a sua necessidade.";
+  return;
+ }
+
+ const {data,error} = await db
+  .from("campaigns")
+  .select("title,description")
+  .eq("id",selectedId)
+  .eq("status","active")
+  .maybeSingle();
+
+ if(error || !data){
+  campaignInfo.textContent =
+   "Não foi possível carregar a descrição desta campanha.";
+  return;
+ }
+
+ campaignInfo.textContent =
+  data.description || "Campanha de solidariedade da CIS SOLIDÁRIA INTERNATIONAL.";
+
+});
 
 /* GERAR CÓDIGO PRIVADO */
 
 function generateTrackingCode(){
 
  const bytes = new Uint8Array(24);
-
  crypto.getRandomValues(bytes);
 
  const random = Array.from(bytes)
- .map(b => b.toString(16).padStart(2,"0"))
- .join("");
+  .map(b=>b.toString(16).padStart(2,"0"))
+  .join("");
 
  return "CIS-" + random;
-
 }
 
 /* HASH SHA-256 */
@@ -408,7 +546,6 @@ function generateTrackingCode(){
 async function hashCode(code){
 
  const normalized = code.trim().toLowerCase();
-
  const encoded = new TextEncoder().encode(normalized);
 
  const hash = await crypto.subtle.digest(
@@ -417,8 +554,8 @@ async function hashCode(code){
  );
 
  return Array.from(new Uint8Array(hash))
- .map(b => b.toString(16).padStart(2,"0"))
- .join("");
+  .map(b=>b.toString(16).padStart(2,"0"))
+  .join("");
 
 }
 
@@ -428,53 +565,60 @@ form.addEventListener("submit",async function(event){
 
  event.preventDefault();
 
- if(!document.getElementById("consent").checked){
+ if(!campaignsLoaded){
+  showMessage(
+   formMessage,
+   "As campanhas ainda não estão disponíveis. Tente novamente mais tarde.",
+   "error"
+  );
+  return;
+ }
 
+ if(!campaignSelect.value){
+  showMessage(
+   formMessage,
+   "Selecione uma campanha antes de enviar o pedido.",
+   "error"
+  );
+  return;
+ }
+
+ if(!document.getElementById("consent").checked){
   showMessage(
    formMessage,
    "É necessário confirmar a veracidade das informações.",
    "error"
   );
-
   return;
  }
 
  if(!window.crypto || !crypto.subtle){
-
   showMessage(
    formMessage,
    "Não foi possível gerar o código seguro. Abra a página através de HTTPS.",
    "error"
   );
-
   return;
  }
 
  button.disabled = true;
-
  button.textContent = "A enviar...";
-
- formMessage.style.display = "none";
+ hideMessage(formMessage);
 
  document.getElementById("trackingSuccess").style.display = "none";
 
  try{
 
   const code = generateTrackingCode();
-
   const codeHash = await hashCode(code);
 
   const name = document.getElementById("full_name").value.trim();
-
   const country = document.getElementById("country").value.trim();
-
   const city = document.getElementById("city").value.trim();
-
   const category = document.getElementById("need_type").value;
-
   const description = document.getElementById("description").value.trim();
-
   const phone = document.getElementById("phone").value.trim();
+  const campaignId = campaignSelect.value;
 
   const amountValue = document.getElementById("amount").value.trim();
 
@@ -483,9 +627,7 @@ form.addEventListener("submit",async function(event){
    : Number(amountValue);
 
   if(amount !== null && (!Number.isFinite(amount) || amount <= 0)){
-
    throw new Error("Introduza um valor válido.");
-
   }
 
   const requestData = {
@@ -508,7 +650,9 @@ form.addEventListener("submit",async function(event){
 
    currency:"AOA",
 
-   tracking_code_hash:codeHash
+   tracking_code_hash:codeHash,
+
+   campaign_id:campaignId
 
   };
 
@@ -521,15 +665,12 @@ form.addEventListener("submit",async function(event){
   if(error) throw error;
 
   if(!data || !data.id){
-
    throw new Error("Não foi possível confirmar o registo do pedido.");
-
   }
 
   currentCode = code;
 
   document.getElementById("generatedCode").textContent = code;
-
   document.getElementById("trackingSuccess").style.display = "block";
 
   showMessage(
@@ -539,6 +680,9 @@ form.addEventListener("submit",async function(event){
   );
 
   form.reset();
+
+  campaignInfo.textContent =
+   "Escolha a campanha relacionada com a sua necessidade.";
 
   document.getElementById("trackingSuccess")
    .scrollIntoView({behavior:"smooth",block:"center"});
@@ -554,7 +698,7 @@ form.addEventListener("submit",async function(event){
 
   showMessage(
    formMessage,
-   "Erro: " + error.message +
+   "Não foi possível enviar o pedido. " + error.message +
    " | Código: " + (error.code || "Não indicado") +
    " | Detalhes: " + (error.details || "Não indicados") +
    " | Orientação: " + (error.hint || "Não indicada"),
@@ -563,9 +707,10 @@ form.addEventListener("submit",async function(event){
 
  }finally{
 
-  button.disabled = false;
-
-  button.textContent = "Enviar pedido de ajuda";
+  button.disabled = !campaignsLoaded;
+  button.textContent = campaignsLoaded
+   ? "Enviar pedido de ajuda"
+   : "Envio temporariamente indisponível";
 
  }
 
@@ -578,7 +723,6 @@ document.getElementById("copyCode").addEventListener("click",async function(){
  try{
 
   await navigator.clipboard.writeText(currentCode);
-
   this.textContent = "Código copiado!";
 
  }catch(error){
@@ -598,14 +742,12 @@ document.getElementById("copyCode").addEventListener("click",async function(){
 function translateStatus(status){
 
  const states = {
-
   pending:"Pendente",
   approved:"Aprovado",
   rejected:"Rejeitado",
   pendente:"Pendente",
   aprovado:"Aprovado",
   rejeitado:"Rejeitado"
-
  };
 
  return states[String(status || "").toLowerCase()] || status || "Não indicado";
@@ -636,21 +778,17 @@ trackingForm.addEventListener("submit",async function(event){
  event.preventDefault();
 
  trackingBtn.disabled = true;
-
  trackingBtn.textContent = "A consultar...";
 
  document.getElementById("trackingResult").style.display = "none";
-
- trackingMessage.style.display = "none";
+ hideMessage(trackingMessage);
 
  try{
 
   const code = document.getElementById("trackingCode").value.trim();
 
   if(code.length < 20){
-
    throw new Error("O código introduzido não é válido.");
-
   }
 
   const {data,error} = await db.rpc(
@@ -697,7 +835,6 @@ trackingForm.addEventListener("submit",async function(event){
  }finally{
 
   trackingBtn.disabled = false;
-
   trackingBtn.textContent = "Consultar pedido";
 
  }
@@ -709,35 +846,27 @@ trackingForm.addEventListener("submit",async function(event){
 function displayRequest(data){
 
  const details = document.getElementById("requestDetails");
-
  const history = document.getElementById("decisionHistory");
 
  details.replaceChildren();
-
  history.replaceChildren();
 
  const status = String(data.status || "").toLowerCase();
 
  const fields = [
-
   ["Pedido",data.title],
-
   ["Estado",translateStatus(data.status)],
-
   ["Recebido",formatDate(data.created_at)]
-
  ];
 
  fields.forEach(([label,value])=>{
 
   const p = document.createElement("p");
-
   const strong = document.createElement("strong");
 
   strong.textContent = label + ": ";
 
   p.append(strong,document.createTextNode(value || "Não indicado"));
-
   details.appendChild(p);
 
  });
@@ -745,13 +874,10 @@ function displayRequest(data){
  if(status === "rejected" || status === "rejeitado"){
 
   const warning = document.createElement("div");
-
   warning.className = "reason";
 
   const heading = document.createElement("strong");
-
   heading.textContent = "Motivo da rejeição";
-
   warning.appendChild(heading);
 
   const rejectedDecision = (data.decisions || []).find(d=>
@@ -772,10 +898,9 @@ function displayRequest(data){
   if(rejectedDecision && rejectedDecision.created_at){
 
    const date = document.createElement("p");
-
    date.className = "small";
-
-   date.textContent = "Data da decisão: " + formatDate(rejectedDecision.created_at);
+   date.textContent =
+    "Data da decisão: " + formatDate(rejectedDecision.created_at);
 
    warning.appendChild(date);
 
@@ -798,17 +923,13 @@ function displayRequest(data){
   decisions.forEach(decision=>{
 
    const item = document.createElement("div");
-
    item.className = "history";
 
    const heading = document.createElement("strong");
-
    heading.textContent = translateStatus(decision.decision);
 
    const date = document.createElement("p");
-
    date.className = "small";
-
    date.textContent = formatDate(decision.created_at);
 
    item.append(heading,date);
@@ -816,9 +937,7 @@ function displayRequest(data){
    if(decision.reason){
 
     const reason = document.createElement("p");
-
     reason.textContent = "Justificação: " + decision.reason;
-
     item.appendChild(reason);
 
    }
@@ -830,6 +949,10 @@ function displayRequest(data){
  }
 
 }
+
+/* INICIAR SITE */
+
+loadCampaigns();
 
 </script>
 
