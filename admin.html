@@ -4,1076 +4,713 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123c35">
+<meta name="theme-color" content="#102b46">
 <title>Painel Administrativo | CIS SOLIDÁRIA</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#f1f5f9;
- color:#172b3a;
- font-family:Arial,sans-serif;
-}
-
-header{
- background:#123c35;
- color:white;
- padding:22px 17px;
-}
-
-header h2{margin:0;font-size:20px}
-header p{margin:7px 0 0;font-size:13px}
-
-main{max-width:1050px;margin:auto;padding:17px}
-
-.panel{
- background:white;
- padding:19px;
- border-radius:12px;
- margin-bottom:17px;
- box-shadow:0 2px 9px #0000000d;
-}
-
-h3{margin-top:0}
-
-input,button,textarea{
- width:100%;
- padding:13px;
- margin:6px 0;
- border-radius:7px;
- font-size:15px;
-}
-
-input,textarea{
- border:1px solid #cbd5e1;
- background:white;
- color:#172b3a;
-}
-
-textarea{
- min-height:105px;
- resize:vertical;
- font-family:Arial,sans-serif;
-}
-
-button{
- border:0;
- background:#147d58;
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-
-button:disabled{opacity:.5;cursor:not-allowed}
-
-.logout,.reject{background:#a83232}
-.edit-button{background:#2563a5}
-.cancel-edit{background:#64748b}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
-}
-
-.stat{
- background:#e8f3ee;
- padding:15px;
- border-radius:9px;
-}
-
-.stat strong{
- display:block;
- font-size:26px;
- color:#147d58;
-}
-
-.stat span{font-size:12px}
-
-.filters{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:8px;
- margin:12px 0;
-}
-
-.filter-btn{
- background:#e2e8f0;
- color:#263746;
- border:2px solid transparent;
- margin:0;
- min-height:48px;
-}
-
-.filter-btn.active{
- background:#123c35;
- color:white;
- border-color:#147d58;
-}
-
-.request{
- border:1px solid #e2e8f0;
- padding:15px;
- border-radius:9px;
- margin:12px 0;
- background:white;
-}
-
-.request h4{
- color:#147d58;
- margin:0 0 12px;
-}
-
-.request p{
- font-size:14px;
- line-height:1.5;
- overflow-wrap:anywhere;
-}
-
-.actions{
- display:flex;
- gap:9px;
-}
-
-.actions button{flex:1}
-
-.status{
- display:inline-block;
- padding:5px 9px;
- border-radius:20px;
- font-size:12px;
- background:#eee;
-}
-
-.pending{background:#fff0c2;color:#795600}
-.approved{background:#d8f5e4;color:#12633b}
-.rejected{background:#fee2e2;color:#991b1b}
-
-.history{
- background:#f1f5f9;
- border-radius:8px;
- padding:12px;
- margin-top:12px;
-}
-
-.history h5{
- margin:0 0 9px;
- color:#123c35;
-}
-
-.history-item{
- border-bottom:1px solid #dbe3ea;
- padding:9px 0;
- font-size:13px;
- line-height:1.5;
-}
-
-.history-item:last-child{border-bottom:0}
-
-.edit-form{
- background:#f1f5f9;
- padding:14px;
- border-radius:9px;
- margin-top:12px;
- border:1px solid #dbe3ea;
-}
-
-.edit-form h4{margin:0 0 12px}
-
-.edit-form label{
- display:block;
- font-size:13px;
- font-weight:bold;
- margin-top:10px;
-}
-
-.edit-form input,
-.edit-form textarea{
- width:100%;
- padding:12px;
- border:1px solid #cbd5e1;
- border-radius:7px;
- margin:5px 0;
- font-size:14px;
-}
-
-.edit-actions{
- display:flex;
- gap:8px;
- margin-top:10px;
-}
-
-.edit-actions button{flex:1}
-
+body{margin:0;background:#f2f5f8;color:#243447;font-family:Arial,sans-serif}
+header{background:#102b46;color:white;padding:20px 15px}
+header h1{font-size:21px;margin:0 0 6px}
+header p{margin:0;color:#e5c477;font-size:13px}
+main{max-width:1100px;margin:20px auto;padding:0 12px}
+.card{background:white;border-radius:12px;padding:17px;margin-bottom:15px;box-shadow:0 2px 10px #0000000b}
+h2{font-size:18px;color:#102b46;margin:0 0 14px}
+h3{font-size:16px;color:#102b46;margin:12px 0}
+label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5df;border-radius:7px;font-size:14px;background:white}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:7px;padding:11px 14px;background:#102b46;color:white;font-weight:bold;font-size:13px;cursor:pointer;margin:4px 3px 4px 0}
+button.gold{background:#b88b36}
+button.red{background:#a83232}
+button.gray{background:#667788}
+button.green{background:#28764d}
+button:disabled{opacity:.5}
+.small{font-size:12px;color:#687789}
 .hidden{display:none!important}
-
-.message{
- font-size:14px;
- line-height:1.5;
-}
-
-.muted{
- color:#64748b;
- font-size:13px;
-}
-
-.empty{
- text-align:center;
- padding:25px;
- color:#64748b;
-}
-
-@media(max-width:550px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .actions,.edit-actions{flex-direction:column}
- main{padding:12px}
- .panel{padding:15px}
- .filter-btn{font-size:13px;padding:11px 5px}
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.stat{background:#f3f6f9;border-radius:9px;padding:13px}
+.stat strong{display:block;font-size:24px;color:#102b46}
+.stat span{font-size:12px;color:#667788}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.tabs button{white-space:nowrap}
+.tabs button.active{background:#b88b36;color:#102b46}
+.request{border:1px solid #e0e6ed;border-radius:9px;padding:13px;margin:10px 0}
+.request h3{margin-top:0}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#eee}
+.pending{background:#fff1cc;color:#795600}
+.approved{background:#d9f3e3;color:#17633a}
+.rejected{background:#f8dddd;color:#982727}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.message{padding:11px;border-radius:7px;margin:10px 0;font-size:13px;white-space:pre-wrap}
+.ok{background:#e1f4e8;color:#17633a}
+.err{background:#fbe4e4;color:#922}
+.info{background:#e7eff8;color:#23496e}
+hr{border:0;border-top:1px solid #e5eaf0;margin:14px 0}
+.item{padding:10px;background:#f5f7fa;border-radius:7px;margin:7px 0;font-size:13px}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px}
+@media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 </style>
 </head>
-
 <body>
 
 <header>
-<h2>CIS SOLIDÁRIA INTERNATIONAL</h2>
-<p>Solidariedade sem fronteiras. Juntos podemos transformar vidas.</p>
+<h1>CIS SOLIDÁRIA INTERNATIONAL</h1>
+<p>Painel Administrativo • Solidariedade sem fronteiras</p>
 </header>
 
 <main>
 
-<section id="login" class="panel">
-<h3>Área administrativa</h3>
-<p>Entra com a tua conta de administrador.</p>
-
-<form id="loginForm">
-<input id="email" type="email"
- placeholder="E-mail do administrador" required>
-
-<input id="password" type="password"
- placeholder="Palavra-passe" required>
-
-<button id="loginButton" type="submit">Iniciar sessão</button>
-</form>
-
-<div id="loginMessage" class="message"></div>
+<section id="loginCard" class="card">
+<h2>Entrada administrativa</h2>
+<p class="small">Acesso reservado ao administrador autorizado.</p>
+<label>Email</label>
+<input id="email" type="email" autocomplete="username" placeholder="Email de administrador">
+<label>Palavra-passe</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Palavra-passe">
+<button class="gold" id="loginBtn" onclick="login()">Entrar no painel</button>
+<div id="loginMessage"></div>
 </section>
 
 <section id="dashboard" class="hidden">
 
-<div class="panel">
-<h3>Bem-vindo à administração!</h3>
-<p class="muted">Gestão dos pedidos de solidariedade.</p>
-
-<button id="refreshButton" type="button">Atualizar pedidos</button>
-<button id="logoutButton" class="logout" type="button">Terminar sessão</button>
+<div class="card">
+<div class="row" style="align-items:center">
+<div>
+<strong id="adminEmail"></strong>
+<div class="small">Sessão administrativa ativa</div>
 </div>
-
-<div class="panel">
-<h3>Resumo geral</h3>
-
-<div class="stats">
-<div class="stat">
-<strong id="total">0</strong>
-<span>Total de pedidos</span>
-</div>
-
-<div class="stat">
-<strong id="pending">0</strong>
-<span>Pendentes</span>
-</div>
-
-<div class="stat">
-<strong id="approved">0</strong>
-<span>Aprovados</span>
-</div>
-
-<div class="stat">
-<strong id="rejected">0</strong>
-<span>Rejeitados</span>
-</div>
+<button class="red" onclick="logout()">Terminar sessão</button>
 </div>
 </div>
 
-<div class="panel">
-<h3>Consultar pedidos</h3>
-
-<input id="search" type="search"
- placeholder="Pesquisar beneficiário, cidade ou categoria...">
-
-<p><b>Filtrar pedidos por estado:</b></p>
-
-<div class="filters">
-
-<button type="button" class="filter-btn active"
- data-filter="all" aria-pressed="true">
-Todos os estados
-</button>
-
-<button type="button" class="filter-btn"
- data-filter="pending" aria-pressed="false">
-Pendentes
-</button>
-
-<button type="button" class="filter-btn"
- data-filter="approved" aria-pressed="false">
-Aprovados
-</button>
-
-<button type="button" class="filter-btn"
- data-filter="rejected" aria-pressed="false">
-Rejeitados
-</button>
-
+<div class="card">
+<h2>Resumo dos pedidos</h2>
+<div class="grid">
+<div class="stat"><strong id="totalCount">0</strong><span>Total</span></div>
+<div class="stat"><strong id="pendingCount">0</strong><span>Pendentes</span></div>
+<div class="stat"><strong id="approvedCount">0</strong><span>Aprovados</span></div>
+<div class="stat"><strong id="rejectedCount">0</strong><span>Rejeitados</span></div>
+</div>
+<button class="gold" onclick="loadAll()">Atualizar dados</button>
+<div id="globalMessage"></div>
 </div>
 
-<div id="requestCount" class="muted"></div>
-<div id="requests">A carregar pedidos...</div>
-
+<div class="card">
+<div class="tabs">
+<button class="active" id="tabRequests" onclick="showSection('requests')">Pedidos</button>
+<button id="tabCampaigns" onclick="showSection('campaigns')">Campanhas</button>
+<button id="tabNotifications" onclick="showSection('notifications')">Notificações</button>
 </div>
+</div>
+
+<section id="requestsSection">
+<div class="card">
+<h2>Pedidos de ajuda</h2>
+<input id="searchRequests" placeholder="Pesquisar por nome, título, cidade ou telefone..." oninput="renderRequests()">
+<div class="row">
+<select id="filterStatus" onchange="renderRequests()">
+<option value="all">Todos os estados</option>
+<option value="pending">Pendentes</option>
+<option value="approved">Aprovados</option>
+<option value="rejected">Rejeitados</option>
+</select>
+<select id="filterCategory" onchange="renderRequests()">
+<option value="all">Todas as categorias</option>
+<option value="Alimentação">Alimentação</option>
+<option value="Saúde">Saúde</option>
+<option value="Educação">Educação</option>
+<option value="Vestuário">Vestuário</option>
+<option value="Água e saneamento">Água e saneamento</option>
+<option value="Apoio comunitário">Apoio comunitário</option>
+<option value="Outros">Outros</option>
+</select>
+</div>
+<div id="requestsList"></div>
+</div>
+
+<div class="card hidden" id="editCard">
+<h2>Editar pedido</h2>
+<input type="hidden" id="editId">
+
+<label>Título</label>
+<input id="editTitle">
+
+<label>Nome do requerente</label>
+<input id="editName">
+
+<label>Categoria</label>
+<input id="editCategory">
+
+<div class="row">
+<div><label>País</label><input id="editCountry"></div>
+<div><label>Cidade / Município</label><input id="editCity"></div>
+</div>
+
+<label>Telefone de contacto</label>
+<input id="editPhone">
+
+<div class="row">
+<div><label>Valor necessário</label><input id="editAmount" type="number" min="0"></div>
+<div><label>Moeda</label><input id="editCurrency" placeholder="AOA"></div>
+</div>
+
+<label>Descrição</label>
+<textarea id="editDescription"></textarea>
+
+<label>Campanha associada</label>
+<select id="editCampaign">
+<option value="">Sem campanha associada</option>
+</select>
+
+<button class="green" onclick="saveEdit()">Guardar alterações</button>
+<button class="gray" onclick="closeEdit()">Cancelar</button>
+<div id="editMessage"></div>
+</div>
+
+<div class="card hidden" id="detailCard">
+<h2>Detalhes e acompanhamento interno</h2>
+<div id="detailContent"></div>
+<hr>
+<h3>Nota privada do administrador</h3>
+<p class="small">Esta nota é interna e não aparece na consulta pública do beneficiário.</p>
+<textarea id="adminNote" placeholder="Escreva uma observação interna..."></textarea>
+<button class="gold" onclick="saveNote()">Guardar nota privada</button>
+<div id="noteMessage"></div>
+<hr>
+<h3>Histórico de decisões</h3>
+<div id="decisionHistory"></div>
+<button class="gray" onclick="closeDetails()">Fechar detalhes</button>
+</div>
+</section>
+
+<section id="campaignsSection" class="hidden">
+<div class="card">
+<h2>Gestão de campanhas</h2>
+<p class="small">Crie e atualize campanhas e o Fundo Geral. As campanhas ativas podem ser apresentadas no site público.</p>
+<input type="hidden" id="campaignId">
+
+<label>Nome da campanha</label>
+<input id="campaignTitle" placeholder="Nome da campanha">
+
+<label>Descrição</label>
+<textarea id="campaignDescription" placeholder="Objetivo e descrição da campanha"></textarea>
+
+<div class="row">
+<div><label>País</label><input id="campaignCountry" value="Angola"></div>
+<div><label>Meta financeira</label><input id="campaignGoal" type="number" min="0" placeholder="Opcional"></div>
+</div>
+
+<div class="row">
+<div><label>Moeda</label><input id="campaignCurrency" value="AOA"></div>
+<div>
+<label>Estado</label>
+<select id="campaignStatus">
+<option value="active">Ativa</option>
+<option value="inactive">Inativa</option>
+<option value="completed">Concluída</option>
+</select>
+</div>
+</div>
+
+<button class="green" onclick="saveCampaign()">Guardar campanha</button>
+<button class="gray" onclick="clearCampaignForm()">Limpar formulário</button>
+<div id="campaignMessage"></div>
+</div>
+
+<div class="card">
+<h2>Campanhas registadas</h2>
+<div id="campaignList"></div>
+</div>
+</section>
+
+<section id="notificationsSection" class="hidden">
+<div class="card">
+<h2>Registo de notificações</h2>
+<p class="small">Aqui são apresentadas as notificações registadas pelo sistema. O estado “pending” significa que aguardam integração de um serviço de envio. Não significa que a mensagem foi enviada.</p>
+<button class="gold" onclick="loadNotifications()">Atualizar notificações</button>
+<div id="notificationMessage"></div>
+<div id="notificationList"></div>
+</div>
+</section>
 
 </section>
 </main>
 
+<footer>
+CIS SOLIDÁRIA INTERNATIONAL<br>
+Solidariedade • Humanidade • Esperança
+</footer>
+
 <script>
-(function(){
+const SUPABASE_URL = "https://vpyowfzinjivwdsvqxah.supabase.co";
+const SUPABASE_KEY = "sb_publishable_m9VB9IsTyVjIDQiagIF0Sg_gQ5iQ2Yk";
+const ADMIN_ID = "0ea9dbff-9075-4258-9ed1-52ed2dd729e8";
 
-'use strict';
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_URL =
-'https://vpyowfzinjivwdsvqxah.supabase.co';
+let requests = [];
+let campaigns = [];
+let decisions = [];
+let selectedRequestId = null;
 
-const SUPABASE_KEY =
-'sb_publishable_m9VB9IsTyVjIDQiagIF0Sg_gQ5iQ2Yk';
+const $ = id => document.getElementById(id);
 
-const ADMIN_ID =
-'0ea9dbff-9075-4258-9ed1-52ed2dd729e8';
-
-const db=window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
-const $=id=>document.getElementById(id);
-
-let allRequests=[];
-let allDecisions=[];
-let busy=false;
-let currentFilter='all';
-
-function safe(value){
-
- return String(value??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- })[c]);
-
+function message(id,text,type="info"){
+ const el=$(id);
+ el.className="message "+type;
+ el.textContent=text;
 }
 
-function showLogin(message=''){
-
- $('login').classList.remove('hidden');
- $('dashboard').classList.add('hidden');
- $('loginMessage').textContent=message;
-
+function clearMessage(id){
+ $(id).textContent="";
+ $(id).className="";
 }
 
-function showDashboard(){
-
- $('login').classList.add('hidden');
- $('dashboard').classList.remove('hidden');
-
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
 }
 
-async function checkSession(){
+function statusName(status){
+ return ({pending:"Pendente",approved:"Aprovado",rejected:"Rejeitado"})[status] || status || "Não definido";
+}
 
- const {data,error}=await db.auth.getSession();
+function statusClass(status){
+ return ["pending","approved","rejected"].includes(status)?status:"";
+}
 
- if(error||!data.session){
-  showLogin();
+function dateText(value){
+ if(!value)return "Data não disponível";
+ return new Date(value).toLocaleString("pt-PT");
+}
+
+async function login(){
+ clearMessage("loginMessage");
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email || !password){
+  message("loginMessage","Introduza o email e a palavra-passe.","err");
   return;
  }
+ $("loginBtn").disabled=true;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ $("loginBtn").disabled=false;
+ if(error){
+  message("loginMessage","Não foi possível entrar: "+error.message,"err");
+  return;
+ }
+ await verifySession(data.user);
+}
 
- if(data.session.user.id!==ADMIN_ID){
-
+async function verifySession(user){
+ if(!user || user.id!==ADMIN_ID){
   await db.auth.signOut();
-
-  showLogin('Esta conta não tem autorização administrativa.');
-  return;
-
- }
-
- showDashboard();
- await loadRequests();
-
-}
-
-async function login(event){
-
- event.preventDefault();
-
- if(busy)return;
-
- busy=true;
-
- const button=$('loginButton');
-
- button.disabled=true;
- button.textContent='A verificar...';
-
- try{
-
-  const {data,error}=await db.auth.signInWithPassword({
-
-   email:$('email').value.trim(),
-   password:$('password').value
-
-  });
-
-  if(error){
-   $('loginMessage').textContent=
-    'Não foi possível entrar: '+error.message;
-   return;
-  }
-
-  if(!data.user||data.user.id!==ADMIN_ID){
-
-   await db.auth.signOut();
-
-   showLogin('Acesso não autorizado.');
-   return;
-
-  }
-
-  $('password').value='';
-
-  showDashboard();
-
-  await loadRequests();
-
- }catch(error){
-
-  $('loginMessage').textContent=
-   'Erro ao iniciar sessão: '+error.message;
-
- }finally{
-
-  busy=false;
-  button.disabled=false;
-  button.textContent='Iniciar sessão';
-
- }
-
-}
-
-async function loadRequests(){
-
- $('requests').textContent='A carregar pedidos...';
-
- try{
-
-  const {data,error}=await db
-   .from('help_requests')
-   .select('*')
-   .order('created_at',{ascending:false});
-
-  if(error){
-   $('requests').textContent=
-    'Erro ao carregar pedidos: '+error.message;
-   return;
-  }
-
-  allRequests=data||[];
-
-  const {data:decisions,error:historyError}=await db
-   .from('help_request_decisions')
-   .select('help_request_id,decision,reason,created_at')
-   .order('created_at',{ascending:false});
-
-  if(historyError){
-
-   allDecisions=[];
-
-   console.error(
-    'Erro ao carregar histórico:',
-    historyError.message
-   );
-
-  }else{
-
-   allDecisions=decisions||[];
-
-  }
-
-  $('total').textContent=allRequests.length;
-
-  $('pending').textContent=
-   allRequests.filter(r=>r.status==='pending').length;
-
-  $('approved').textContent=
-   allRequests.filter(r=>r.status==='approved').length;
-
-  $('rejected').textContent=
-   allRequests.filter(r=>r.status==='rejected').length;
-
-  renderRequests();
-
- }catch(error){
-
-  $('requests').textContent=
-   'Erro inesperado: '+error.message;
-
- }
-
-}
-
-function renderRequests(){
-
- const term=$('search').value.trim().toLowerCase();
-
- const filtered=allRequests.filter(r=>{
-
-  const searchable=[
-   r.title,
-   r.requester_name,
-   r.city,
-   r.country,
-   r.category,
-   r.description,
-   r.contact_phone
-  ].join(' ').toLowerCase();
-
-  return searchable.includes(term)&&
-   (currentFilter==='all'||r.status===currentFilter);
-
- });
-
- $('requestCount').textContent=
-  filtered.length+' pedido(s) encontrado(s)';
-
- if(!filtered.length){
-
-  $('requests').innerHTML=
-   '<div class="empty">Não existem pedidos para apresentar.</div>';
-
-  return;
-
- }
-
- $('requests').innerHTML=filtered.map(r=>{
-
-  const status=r.status||'pending';
-
-  const statusLabel={
-   pending:'Pendente',
-   approved:'Aprovado',
-   rejected:'Rejeitado'
-  }[status]||status;
-
-  const statusClass=
-   ['pending','approved','rejected'].includes(status)
-    ?status:'';
-
-  const date=r.created_at
-   ?new Date(r.created_at).toLocaleString('pt-PT')
-   :'Não disponível';
-
-  const amount=r.amount_required===null||
-   r.amount_required===undefined
-    ?'Não indicado'
-    :Number(r.amount_required).toLocaleString('pt-PT');
-
-  const decisions=allDecisions.filter(
-   d=>d.help_request_id===r.id
-  );
-
-  const historyHtml=decisions.length
-
-   ?decisions.map(d=>{
-
-     const decisionLabel=
-      d.decision==='approved'?'Aprovado':
-      d.decision==='rejected'?'Rejeitado':d.decision;
-
-     const decisionDate=d.created_at
-      ?new Date(d.created_at).toLocaleString('pt-PT')
-      :'Data não disponível';
-
-     return `
-      <div class="history-item">
-       <b>${safe(decisionLabel)}</b>
-       <br>
-       <span class="muted">${safe(decisionDate)}</span>
-       ${d.reason?`<p><b>Justificação:</b> ${safe(d.reason)}</p>`:''}
-      </div>
-     `;
-
-    }).join('')
-
-   :'<p class="muted">Ainda não existem decisões registadas.</p>';
-
-  return `
-
-   <article class="request">
-
-    <h4>${safe(r.title||'Pedido de ajuda')}</h4>
-
-    <p><b>Beneficiário:</b> ${safe(r.requester_name)}</p>
-
-    <p><b>Categoria:</b> ${safe(r.category)}</p>
-
-    <p><b>País:</b> ${safe(r.country)}</p>
-
-    <p><b>Cidade:</b> ${safe(r.city)}</p>
-
-    <p><b>Contacto:</b> ${safe(r.contact_phone)}</p>
-
-    <p><b>Valor solicitado:</b>
-    ${safe(amount)} ${safe(r.currency)}</p>
-
-    <p><b>Descrição:</b> ${safe(r.description)}</p>
-
-    <p><b>Estado:</b>
-     <span class="status ${statusClass}">
-      ${safe(statusLabel)}
-     </span>
-    </p>
-
-    <p class="muted">Recebido: ${safe(date)}</p>
-
-    <button type="button"
-     class="edit-button"
-     data-action="edit">
-     Editar pedido
-    </button>
-
-    <form class="edit-form hidden"
-     data-request-id="${safe(r.id)}">
-
-     <h4>Editar informações do pedido</h4>
-
-     <label>Título do pedido</label>
-     <input name="title"
-      value="${safe(r.title)}" required>
-
-     <label>Nome do beneficiário</label>
-     <input name="requester_name"
-      value="${safe(r.requester_name)}" required>
-
-     <label>Categoria</label>
-     <input name="category"
-      value="${safe(r.category)}" required>
-
-     <label>País</label>
-     <input name="country"
-      value="${safe(r.country)}" required>
-
-     <label>Cidade</label>
-     <input name="city"
-      value="${safe(r.city)}">
-
-     <label>Contacto</label>
-     <input name="contact_phone"
-      value="${safe(r.contact_phone)}">
-
-     <label>Valor solicitado</label>
-     <input name="amount_required"
-      type="number" min="0" step="any"
-      value="${r.amount_required==null?'':safe(r.amount_required)}">
-
-     <label>Moeda</label>
-     <input name="currency"
-      value="${safe(r.currency)}">
-
-     <label>Descrição</label>
-     <textarea name="description" required>${safe(r.description)}</textarea>
-
-     <div class="edit-actions">
-
-      <button type="submit">
-       Guardar alterações
-      </button>
-
-      <button type="button"
-       class="cancel-edit"
-       data-action="cancel">
-       Cancelar
-      </button>
-
-     </div>
-
-    </form>
-
-    ${status==='pending'?`
-
-     <div class="actions">
-
-      <button type="button"
-       data-id="${safe(r.id)}"
-       data-status="approved">
-       Aprovar pedido
-      </button>
-
-      <button type="button"
-       class="reject"
-       data-id="${safe(r.id)}"
-       data-status="rejected">
-       Rejeitar pedido
-      </button>
-
-     </div>
-
-    `:''}
-
-    <div class="history">
-
-     <h5>Histórico de decisões (${decisions.length})</h5>
-
-     ${historyHtml}
-
-    </div>
-
-   </article>
-
-  `;
-
- }).join('');
-
-}
-
-function setFilter(filter){
-
- currentFilter=filter;
-
- document.querySelectorAll('.filter-btn').forEach(button=>{
-
-  const active=button.dataset.filter===filter;
-
-  button.classList.toggle('active',active);
-
-  button.setAttribute('aria-pressed',String(active));
-
- });
-
- renderRequests();
-
-}
-
-async function changeStatus(id,status){
-
- if(busy)return;
-
- if(!['approved','rejected'].includes(status)){
-  alert('Estado inválido.');
+  $("dashboard").classList.add("hidden");
+  $("loginCard").classList.remove("hidden");
+  message("loginMessage","Acesso recusado. Esta conta não está autorizada como administrador.","err");
   return;
  }
-
- const request=allRequests.find(r=>r.id===id);
-
- if(!request||request.status!=='pending'){
-  alert('Este pedido já não está pendente. Atualiza a lista.');
-  return;
- }
-
- let reason=null;
-
- if(status==='rejected'){
-
-  reason=window.prompt(
-   'Indica a justificação para rejeitar este pedido:'
-  );
-
-  if(reason===null)return;
-
-  reason=reason.trim();
-
-  if(!reason){
-   alert('A justificação é obrigatória para rejeitar um pedido.');
-   return;
-  }
-
- }
-
- const action=status==='approved'?'aprovar':'rejeitar';
-
- if(!confirm('Confirmas que pretendes '+action+' este pedido?')){
-  return;
- }
-
- busy=true;
- $('requests').style.opacity='.5';
-
- try{
-
-  const {data,error}=await db.rpc(
-   'admin_update_request_status',
-   {
-    p_request_id:id,
-    p_new_status:status,
-    p_reason:reason
-   }
-  );
-
-  if(error){
-   alert('Não foi possível atualizar o pedido: '+error.message);
-   return;
-  }
-
-  if(!data||data.success!==true){
-   alert('Não foi possível confirmar a atualização.');
-   return;
-  }
-
-  alert(
-   status==='approved'
-    ?'Pedido aprovado e decisão registada com sucesso!'
-    :'Pedido rejeitado e justificação registada com sucesso!'
-  );
-
-  await loadRequests();
-
- }catch(error){
-
-  alert('Ocorreu um erro: '+error.message);
-
- }finally{
-
-  busy=false;
-  $('requests').style.opacity='1';
-
- }
-
-}
-
-async function saveEdit(event){
-
- event.preventDefault();
-
- const form=event.target;
-
- if(!form.matches('.edit-form')||busy)return;
-
- const article=form.closest('.request');
-
- if(!article)return;
-
- const editButton=article.querySelector('.edit-button');
-
- // O ID vem diretamente do formulário do pedido.
- const id=form.dataset.requestId;
-
- if(!id||!allRequests.some(r=>r.id===id)){
-  alert('Não foi possível identificar o pedido. Atualiza a lista.');
-  return;
- }
-
- const values=new FormData(form);
-
- const amount=String(
-  values.get('amount_required')??''
- ).trim();
-
- const updated={
-
-  title:String(values.get('title')??'').trim(),
-
-  requester_name:String(values.get('requester_name')??'').trim(),
-
-  category:String(values.get('category')??'').trim(),
-
-  country:String(values.get('country')??'').trim(),
-
-  city:String(values.get('city')??'').trim(),
-
-  contact_phone:String(values.get('contact_phone')??'').trim(),
-
-  amount_required:amount===''?null:Number(amount),
-
-  currency:String(values.get('currency')??'').trim(),
-
-  description:String(values.get('description')??'').trim()
-
- };
-
- if(!updated.title||
-    !updated.requester_name||
-    !updated.category||
-    !updated.country||
-    !updated.description){
-
-  alert('Preenche todos os campos obrigatórios.');
-  return;
-
- }
-
- if(updated.amount_required!==null&&
-    (!Number.isFinite(updated.amount_required)||
-     updated.amount_required<0)){
-
-  alert('Indica um valor válido.');
-  return;
-
- }
-
- const original=allRequests.find(r=>r.id===id);
-
- if(!original){
-  alert('Pedido não encontrado.');
-  return;
- }
-
- if(!confirm('Confirmas que pretendes guardar estas alterações?')){
-  return;
- }
-
- busy=true;
-
- if(editButton)editButton.disabled=true;
-
- const submitButton=form.querySelector('button[type="submit"]');
-
- if(submitButton){
-  submitButton.disabled=true;
-  submitButton.textContent='A guardar...';
- }
-
- try{
-
-  const {data,error}=await db
-   .from('help_requests')
-   .update(updated)
-   .eq('id',id)
-   .select('id');
-
-  if(error){
-
-   alert('Erro ao guardar alterações: '+error.message);
-   return;
-
-  }
-
-  if(!data||data.length!==1){
-
-   alert(
-    'A alteração não foi confirmada. Verifica as permissões administrativas no Supabase.'
-   );
-
-   return;
-
-  }
-
-  alert('Pedido atualizado com sucesso!');
-
-  await loadRequests();
-
- }catch(error){
-
-  alert('Ocorreu um erro: '+error.message);
-
- }finally{
-
-  busy=false;
-
-  if(editButton)editButton.disabled=false;
-
-  if(submitButton){
-   submitButton.disabled=false;
-   submitButton.textContent='Guardar alterações';
-  }
-
- }
-
+ $("loginCard").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ $("adminEmail").textContent=user.email || "Administrador";
+ await loadAll();
 }
 
 async function logout(){
-
- if(!confirm('Pretendes terminar a sessão?'))return;
-
  await db.auth.signOut();
-
- showLogin('Sessão terminada.');
-
+ $("dashboard").classList.add("hidden");
+ $("loginCard").classList.remove("hidden");
+ $("password").value="";
 }
 
-$('loginForm').addEventListener('submit',login);
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  $("dashboard").classList.add("hidden");
+  $("loginCard").classList.remove("hidden");
+ }
+});
 
-$('refreshButton').addEventListener('click',loadRequests);
+async function checkExistingSession(){
+ const {data}=await db.auth.getSession();
+ if(data.session) await verifySession(data.session.user);
+}
+checkExistingSession();
 
-$('logoutButton').addEventListener('click',logout);
+function showSection(section){
+ ["requests","campaigns","notifications"].forEach(name=>{
+  $(name+"Section").classList.toggle("hidden",name!==section);
+  $("tab"+name.charAt(0).toUpperCase()+name.slice(1)).classList.toggle("active",name===section);
+ });
+ if(section==="notifications")loadNotifications();
+ if(section==="campaigns")renderCampaigns();
+}
 
-$('search').addEventListener('input',renderRequests);
+async function loadAll(){
+ message("globalMessage","A atualizar dados...");
+ const results=await Promise.all([
+  db.from("help_requests").select("*").order("created_at",{ascending:false}),
+  db.from("help_request_decisions").select("help_request_id,decision,reason,created_at,admin_id").order("created_at",{ascending:false}),
+  db.from("campaigns").select("*").order("created_at",{ascending:false})
+ ]);
+ const requestResult=results[0];
+ const decisionResult=results[1];
+ const campaignResult=results[2];
 
-document.querySelectorAll('.filter-btn').forEach(button=>{
+ if(requestResult.error){
+  message("globalMessage","Erro ao carregar pedidos: "+requestResult.error.message,"err");
+  return;
+ }
+ if(decisionResult.error){
+  message("globalMessage","Erro ao carregar histórico: "+decisionResult.error.message,"err");
+  return;
+ }
+ if(campaignResult.error){
+  message("globalMessage","Erro ao carregar campanhas: "+campaignResult.error.message,"err");
+  return;
+ }
 
- button.addEventListener('click',()=>{
-  setFilter(button.dataset.filter);
+ requests=requestResult.data || [];
+ decisions=decisionResult.data || [];
+ campaigns=campaignResult.data || [];
+
+ $("totalCount").textContent=requests.length;
+ $("pendingCount").textContent=requests.filter(r=>r.status==="pending").length;
+ $("approvedCount").textContent=requests.filter(r=>r.status==="approved").length;
+ $("rejectedCount").textContent=requests.filter(r=>r.status==="rejected").length;
+
+ renderRequests();
+ renderCampaigns();
+ updateCampaignSelect();
+ message("globalMessage","Dados atualizados com sucesso.","ok");
+}
+
+function campaignName(id){
+ if(!id)return "Sem campanha associada";
+ const c=campaigns.find(item=>item.id===id);
+ return c ? c.title : "Campanha não encontrada";
+}
+
+function renderRequests(){
+ const query=$("searchRequests").value.toLowerCase().trim();
+ const status=$("filterStatus").value;
+ const category=$("filterCategory").value;
+
+ const filtered=requests.filter(r=>{
+  const text=[r.title,r.requester_name,r.city,r.country,r.contact_phone,r.description].join(" ").toLowerCase();
+  return (!query || text.includes(query))
+   && (status==="all" || r.status===status)
+   && (category==="all" || r.category===category);
  });
 
-});
-
-$('requests').addEventListener('click',event=>{
-
- const button=event.target.closest('button');
-
- if(!button)return;
-
- if(button.dataset.action==='edit'){
-
-  const form=button.closest('.request')
-   ?.querySelector('.edit-form');
-
-  if(form){
-   form.classList.toggle('hidden');
-  }
-
+ if(!filtered.length){
+  $("requestsList").innerHTML='<p class="small">Não foram encontrados pedidos.</p>';
   return;
-
  }
 
- if(button.dataset.action==='cancel'){
+ $("requestsList").innerHTML=filtered.map(r=>`
+ <div class="request">
+  <div class="row" style="align-items:center">
+   <h3>${escapeHTML(r.title)}</h3>
+   <span class="status ${statusClass(r.status)}">${escapeHTML(statusName(r.status))}</span>
+  </div>
+  <p><strong>Requerente:</strong> ${escapeHTML(r.requester_name || "Não indicado")}</p>
+  <p><strong>Categoria:</strong> ${escapeHTML(r.category)}</p>
+  <p><strong>Local:</strong> ${escapeHTML([r.city,r.country].filter(Boolean).join(", "))}</p>
+  <p><strong>Contacto:</strong> ${escapeHTML(r.contact_phone || "Não indicado")}</p>
+  <p><strong>Campanha:</strong> ${escapeHTML(campaignName(r.campaign_id))}</p>
+  <p class="small">Recebido: ${escapeHTML(dateText(r.created_at))}</p>
+  <button class="gold" onclick="openDetails('${r.id}')">Detalhes e notas</button>
+  <button onclick="openEdit('${r.id}')">Editar</button>
+  ${r.status==="pending"?`
+   <button class="green" onclick="decideRequest('${r.id}','approved')">Aprovar</button>
+   <button class="red" onclick="decideRequest('${r.id}','rejected')">Rejeitar</button>
+  `:""}
+ </div>`).join("");
+}
 
-  const form=button.closest('.edit-form');
+function updateCampaignSelect(){
+ const select=$("editCampaign");
+ const current=select.value;
+ select.innerHTML='<option value="">Sem campanha associada</option>'+campaigns.map(c=>
+  `<option value="${c.id}">${escapeHTML(c.title)}</option>`
+ ).join("");
+ select.value=current;
+}
 
-  if(form){
-   form.classList.add('hidden');
-  }
+function openEdit(id){
+ const r=requests.find(item=>item.id===id);
+ if(!r)return;
+ $("editId").value=r.id;
+ $("editTitle").value=r.title || "";
+ $("editName").value=r.requester_name || "";
+ $("editCategory").value=r.category || "";
+ $("editCountry").value=r.country || "";
+ $("editCity").value=r.city || "";
+ $("editPhone").value=r.contact_phone || "";
+ $("editAmount").value=r.amount_required ?? "";
+ $("editCurrency").value=r.currency || "AOA";
+ $("editDescription").value=r.description || "";
+ updateCampaignSelect();
+ $("editCampaign").value=r.campaign_id || "";
+ $("editCard").classList.remove("hidden");
+ $("detailCard").classList.add("hidden");
+ $("editCard").scrollIntoView({behavior:"smooth"});
+}
 
+function closeEdit(){
+ $("editCard").classList.add("hidden");
+}
+
+async function saveEdit(){
+ const id=$("editId").value;
+ if(!id)return;
+ const amount=$("editAmount").value;
+ const updated={
+  title:$("editTitle").value.trim(),
+  requester_name:$("editName").value.trim() || null,
+  category:$("editCategory").value.trim(),
+  country:$("editCountry").value.trim(),
+  city:$("editCity").value.trim() || null,
+  contact_phone:$("editPhone").value.trim() || null,
+  amount_required:amount===""?null:Number(amount),
+  currency:$("editCurrency").value.trim() || null,
+  description:$("editDescription").value.trim(),
+  campaign_id:$("editCampaign").value || null
+ };
+ if(!updated.title || !updated.category || !updated.country || !updated.description){
+  message("editMessage","Preencha título, categoria, país e descrição.","err");
   return;
-
  }
-
- if(button.dataset.status){
-
-  changeStatus(
-   button.dataset.id,
-   button.dataset.status
-  );
-
+ const {data,error}=await db.from("help_requests").update(updated).eq("id",id).select("id");
+ if(error){
+  message("editMessage","Erro ao guardar: "+error.message,"err");
+  return;
  }
-
-});
-
-$('requests').addEventListener('submit',saveEdit);
-
-db.auth.onAuthStateChange((event,session)=>{
-
- if(event==='SIGNED_OUT'){
-  showLogin();
+ if(!data || !data.length){
+  message("editMessage","Nenhuma alteração foi confirmada. Verifique as permissões.","err");
+  return;
  }
+ message("editMessage","Pedido atualizado com sucesso.","ok");
+ await loadAll();
+}
 
-});
+async function decideRequest(id,newStatus){
+ const r=requests.find(item=>item.id===id);
+ if(!r)return;
+ let reason=null;
+ if(newStatus==="rejected"){
+  reason=prompt("Indique o motivo da rejeição. Este motivo ficará visível na consulta do pedido:");
+  if(reason===null)return;
+  reason=reason.trim();
+  if(!reason){
+   alert("O motivo da rejeição é obrigatório.");
+   return;
+  }
+ }else{
+  if(!confirm("Confirma a aprovação deste pedido? A aprovação não significa que o apoio já foi entregue."))return;
+ }
+ const {data,error}=await db.rpc("admin_update_request_status",{
+  p_request_id:id,
+  p_new_status:newStatus,
+  p_reason:reason
+ });
+ if(error){
+  alert("Não foi possível atualizar o estado: "+error.message);
+  return;
+ }
+ const result=typeof data==="string"?JSON.parse(data):data;
+ if(!result || !result.success){
+  alert(result?.message || "A operação não foi concluída.");
+  return;
+ }
+ let notice="Pedido "+(newStatus==="approved"?"aprovado":"rejeitado")+". Histórico guardado.";
+ if(result.notification_registered){
+  notice+=" Notificação registada para envio.";
+  if(result.notification_status)notice+=" Estado: "+result.notification_status+".";
+ }else{
+  notice+=" Não foi registada notificação.";
+ }
+ alert(notice);
+ await loadAll();
+}
 
-checkSession();
+function openDetails(id){
+ const r=requests.find(item=>item.id===id);
+ if(!r)return;
+ selectedRequestId=id;
+ $("detailContent").innerHTML=`
+ <p><strong>${escapeHTML(r.title)}</strong></p>
+ <p><strong>Requerente:</strong> ${escapeHTML(r.requester_name || "Não indicado")}</p>
+ <p><strong>Estado:</strong> ${escapeHTML(statusName(r.status))}</p>
+ <p><strong>Descrição:</strong><br>${escapeHTML(r.description)}</p>
+ <p><strong>Campanha:</strong> ${escapeHTML(campaignName(r.campaign_id))}</p>
+ <p><strong>Data:</strong> ${escapeHTML(dateText(r.created_at))}</p>
+ `;
+ $("adminNote").value=r.admin_notes || "";
+ const history=decisions.filter(d=>d.help_request_id===id);
+ $("decisionHistory").innerHTML=history.length?history.map(d=>`
+  <div class="item">
+   <strong>${escapeHTML(statusName(d.decision))}</strong><br>
+   ${escapeHTML(dateText(d.created_at))}
+   ${d.reason?`<p><strong>Motivo:</strong> ${escapeHTML(d.reason)}</p>`:""}
+  </div>
+ `).join(""):'<p class="small">Ainda não existem decisões registadas.</p>';
+ $("detailCard").classList.remove("hidden");
+ $("editCard").classList.add("hidden");
+ $("detailCard").scrollIntoView({behavior:"smooth"});
+}
 
-})();
+function closeDetails(){
+ $("detailCard").classList.add("hidden");
+ selectedRequestId=null;
+}
+
+async function saveNote(){
+ if(!selectedRequestId)return;
+ const note=$("adminNote").value;
+ const {data,error}=await db.rpc("admin_save_request_note",{
+  p_request_id:selectedRequestId,
+  p_note:note
+ });
+ if(error){
+  message("noteMessage","Erro ao guardar nota: "+error.message,"err");
+  return;
+ }
+ const result=typeof data==="string"?JSON.parse(data):data;
+ if(!result || !result.success){
+  message("noteMessage",result?.message || "Não foi possível guardar a nota.","err");
+  return;
+ }
+ message("noteMessage","Nota privada guardada com sucesso.","ok");
+ const r=requests.find(item=>item.id===selectedRequestId);
+ if(r)r.admin_notes=note.trim() || null;
+}
+
+function clearCampaignForm(){
+ $("campaignId").value="";
+ $("campaignTitle").value="";
+ $("campaignDescription").value="";
+ $("campaignCountry").value="Angola";
+ $("campaignGoal").value="";
+ $("campaignCurrency").value="AOA";
+ $("campaignStatus").value="active";
+ clearMessage("campaignMessage");
+}
+
+function slugify(text){
+ return text.toLowerCase().normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9]+/g,"-")
+  .replace(/^-|-$/g,"");
+}
+
+async function saveCampaign(){
+ const id=$("campaignId").value;
+ const title=$("campaignTitle").value.trim();
+ const description=$("campaignDescription").value.trim();
+ const country=$("campaignCountry").value.trim() || "Angola";
+ const goal=$("campaignGoal").value;
+ const currency=$("campaignCurrency").value.trim() || "AOA";
+ const status=$("campaignStatus").value;
+
+ if(!title){
+  message("campaignMessage","O nome da campanha é obrigatório.","err");
+  return;
+ }
+ const payload={
+  title,
+  description:description || null,
+  country,
+  goal_amount:goal===""?null:Number(goal),
+  currency,
+  status,
+  slug:slugify(title)
+ };
+ let result;
+ if(id){
+  result=await db.from("campaigns").update(payload).eq("id",id).select("id");
+ }else{
+  result=await db.from("campaigns").insert([payload]).select("id");
+ }
+ if(result.error){
+  message("campaignMessage","Erro ao guardar campanha: "+result.error.message,"err");
+  return;
+ }
+ if(!result.data || !result.data.length){
+  message("campaignMessage","Não foi possível confirmar a gravação.","err");
+  return;
+ }
+ message("campaignMessage","Campanha guardada com sucesso.","ok");
+ clearCampaignForm();
+ await loadAll();
+}
+
+function renderCampaigns(){
+ if(!campaigns.length){
+  $("campaignList").innerHTML='<p class="small">Ainda não existem campanhas.</p>';
+  return;
+ }
+ $("campaignList").innerHTML=campaigns.map(c=>`
+ <div class="request">
+  <h3>${escapeHTML(c.title)}</h3>
+  <p>${escapeHTML(c.description || "Sem descrição")}</p>
+  <p><strong>Estado:</strong> ${escapeHTML(c.status || "Não definido")}</p>
+  <p><strong>País:</strong> ${escapeHTML(c.country || "Não indicado")}</p>
+  <p><strong>Meta:</strong> ${c.goal_amount==null?"Não definida":escapeHTML(c.goal_amount)+" "+escapeHTML(c.currency || "")}</p>
+  <p class="small">Código: ${escapeHTML(c.slug || "")}</p>
+  <button onclick="editCampaign('${c.id}')">Editar</button>
+ </div>
+ `).join("");
+}
+
+function editCampaign(id){
+ const c=campaigns.find(item=>item.id===id);
+ if(!c)return;
+ $("campaignId").value=c.id;
+ $("campaignTitle").value=c.title || "";
+ $("campaignDescription").value=c.description || "";
+ $("campaignCountry").value=c.country || "Angola";
+ $("campaignGoal").value=c.goal_amount ?? "";
+ $("campaignCurrency").value=c.currency || "AOA";
+ $("campaignStatus").value=c.status || "active";
+ $("campaignMessage").textContent="";
+ $("campaignTitle").scrollIntoView({behavior:"smooth"});
+}
+
+async function loadNotifications(){
+ message("notificationMessage","A carregar notificações...");
+ const {data,error}=await db.from("notification_outbox")
+  .select("id,help_request_id,channel,destination,message,status,created_at,sent_at,error_message")
+  .order("created_at",{ascending:false})
+  .limit(100);
+
+ if(error){
+  message("notificationMessage","Não foi possível consultar notificações: "+error.message,"err");
+  $("notificationList").innerHTML="";
+  return;
+ }
+ message("notificationMessage","Registos encontrados: "+(data||[]).length,"ok");
+ if(!data || !data.length){
+  $("notificationList").innerHTML='<p class="small">Ainda não existem notificações registadas.</p>';
+  return;
+ }
+ $("notificationList").innerHTML=data.map(n=>`
+ <div class="item">
+  <strong>Canal:</strong> ${escapeHTML(n.channel)}<br>
+  <strong>Estado:</strong> ${escapeHTML(n.status)}<br>
+  <strong>Destino:</strong> ${escapeHTML(n.destination || "Não indicado")}<br>
+  <strong>Pedido:</strong> ${escapeHTML(n.help_request_id)}<br>
+  <strong>Data:</strong> ${escapeHTML(dateText(n.created_at))}<br>
+  <strong>Mensagem:</strong><br>${escapeHTML(n.message)}
+  ${n.sent_at?`<p><strong>Enviada em:</strong> ${escapeHTML(dateText(n.sent_at))}</p>`:""}
+  ${n.error_message?`<p><strong>Erro:</strong> ${escapeHTML(n.error_message)}</p>`:""}
+ </div>
+ `).join("");
+}
+
 </script>
-
 </body>
 </html>
